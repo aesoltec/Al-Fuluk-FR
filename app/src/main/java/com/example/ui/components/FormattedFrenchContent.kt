@@ -1,0 +1,312 @@
+package com.example.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.data.format.FormattedBlock
+import com.example.data.format.MarkdownDocumentParser
+import com.example.ui.theme.DisplaySerifFamily
+import com.example.ui.theme.ManuscriptSerifFamily
+import com.example.ui.theme.MonoGlyphFamily
+import com.example.ui.theme.UiSansFamily
+
+@Composable
+fun FormattedFrenchContent(
+    markdown: String,
+    modifier: Modifier = Modifier
+) {
+    val blocks = remember(markdown) { MarkdownDocumentParser.parse(markdown) }
+
+    SelectionContainer(modifier = modifier) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            blocks.forEach { block ->
+                when (block) {
+                    is FormattedBlock.Heading -> HeadingView(block)
+                    is FormattedBlock.Paragraph -> ParagraphView(block)
+                    is FormattedBlock.Quote -> QuoteView(block)
+                    is FormattedBlock.Diagram -> DiagramView(block)
+                    is FormattedBlock.ListItem -> ListItemView(block)
+                    is FormattedBlock.Table -> TableView(block)
+                    FormattedBlock.Divider -> {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(vertical = 4.dp),
+                            color = MaterialTheme.colorScheme.outlineVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeadingView(block: FormattedBlock.Heading) {
+    Column(modifier = Modifier.fillMaxWidth().padding(top = if (block.level == 1) 6.dp else 4.dp)) {
+        val style = when (block.level) {
+            1 -> MaterialTheme.typography.headlineSmall.copy(
+                fontFamily = DisplaySerifFamily,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+            2 -> MaterialTheme.typography.titleLarge.copy(
+                fontFamily = DisplaySerifFamily,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.tertiary
+            )
+            else -> MaterialTheme.typography.titleMedium.copy(
+                fontFamily = UiSansFamily,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+        Text(
+            text = rememberInlineAnnotatedString(block.text),
+            style = style
+        )
+        if (block.level == 1) {
+            Spacer(modifier = Modifier.height(6.dp))
+            Box(
+                modifier = Modifier
+                    .width(96.dp)
+                    .height(2.dp)
+                    .background(MaterialTheme.colorScheme.secondary)
+            )
+        }
+    }
+}
+
+@Composable
+private fun ParagraphView(block: FormattedBlock.Paragraph) {
+    Text(
+        text = rememberInlineAnnotatedString(block.text),
+        style = MaterialTheme.typography.bodyLarge.copy(
+            fontFamily = ManuscriptSerifFamily,
+            lineHeight = 25.sp
+        ),
+        color = MaterialTheme.colorScheme.onSurface
+    )
+}
+
+@Composable
+private fun QuoteView(block: FormattedBlock.Quote) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(topEnd = 10.dp, bottomEnd = 10.dp)
+    ) {
+        Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .fillMaxHeight()
+                    .background(MaterialTheme.colorScheme.secondary)
+            )
+            Column(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                block.lines.forEach { line ->
+                    Text(
+                        text = rememberInlineAnnotatedString(line),
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontFamily = ManuscriptSerifFamily,
+                            fontStyle = FontStyle.Italic,
+                            lineHeight = 24.sp
+                        ),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DiagramView(block: FormattedBlock.Diagram) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(10.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(
+            modifier = Modifier
+                .horizontalScroll(rememberScrollState())
+                .padding(14.dp)
+        ) {
+            Text(
+                text = block.lines.joinToString("\n"),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontFamily = MonoGlyphFamily,
+                    lineHeight = 20.sp
+                ),
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
+    }
+}
+
+@Composable
+private fun ListItemView(block: FormattedBlock.ListItem) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text(
+            text = block.marker,
+            style = MaterialTheme.typography.bodyLarge.copy(
+                fontFamily = UiSansFamily,
+                fontWeight = FontWeight.Bold
+            ),
+            color = MaterialTheme.colorScheme.primary
+        )
+        Text(
+            text = rememberInlineAnnotatedString(block.text),
+            style = MaterialTheme.typography.bodyLarge.copy(
+                fontFamily = ManuscriptSerifFamily,
+                lineHeight = 24.sp
+            ),
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Composable
+private fun TableView(block: FormattedBlock.Table) {
+    val colCount = block.headers.size.coerceAtLeast(1)
+    val colWidth = if (colCount <= 3) 145.dp else 125.dp
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .clip(RoundedCornerShape(10.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(10.dp))
+    ) {
+        Row(
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .height(IntrinsicSize.Min)
+        ) {
+            block.headers.forEachIndexed { idx, header ->
+                Box(
+                    modifier = Modifier
+                        .width(colWidth)
+                        .fillMaxHeight()
+                        .padding(10.dp)
+                ) {
+                    Text(
+                        text = rememberInlineAnnotatedString(header),
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontFamily = UiSansFamily,
+                            fontWeight = FontWeight.Bold
+                        ),
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+                if (idx < block.headers.lastIndex) {
+                    Box(
+                        modifier = Modifier
+                            .width(1.dp)
+                            .fillMaxHeight()
+                            .background(MaterialTheme.colorScheme.outlineVariant)
+                    )
+                }
+            }
+        }
+
+        block.rows.forEachIndexed { rowIdx, row ->
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            val rowBg = if (rowIdx % 2 == 1) {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            } else {
+                MaterialTheme.colorScheme.surface
+            }
+            Row(
+                modifier = Modifier
+                    .background(rowBg)
+                    .height(IntrinsicSize.Min)
+            ) {
+                row.forEachIndexed { idx, cell ->
+                    Box(
+                        modifier = Modifier
+                            .width(colWidth)
+                            .fillMaxHeight()
+                            .padding(10.dp)
+                    ) {
+                        Text(
+                            text = rememberInlineAnnotatedString(cell),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontFamily = ManuscriptSerifFamily
+                            ),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    if (idx < row.lastIndex) {
+                        Box(
+                            modifier = Modifier
+                                .width(1.dp)
+                                .fillMaxHeight()
+                                .background(MaterialTheme.colorScheme.outlineVariant)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun rememberInlineAnnotatedString(text: String): AnnotatedString {
+    return remember(text) {
+        val segments = MarkdownDocumentParser.parseInlineSegments(text)
+        buildAnnotatedString {
+            segments.forEach { seg ->
+                when {
+                    seg.isBold -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                        append(seg.text)
+                    }
+                    seg.isItalic -> withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
+                        append(seg.text)
+                    }
+                    else -> append(seg.text)
+                }
+            }
+        }
+    }
+}

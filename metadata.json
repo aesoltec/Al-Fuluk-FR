@@ -1,0 +1,6 @@
+{
+  "name": "Al-Fuluk FR",
+  "description": "Lecteur, traducteur arabe-français par IA et exportateur PDF du traité Al-Fuluk al-Mashḥūn",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">Al-Fuluk FR</string>
+
+    <!-- Navigation -->
+    <string name="nav_reader">Lecteur</string>
+    <string name="nav_library">Sommaire</string>
+    <string name="nav_export">Export PDF</string>
+
+    <!-- Reader & Translation -->
+    <string name="default_book_title">L’Arche chargée dans la science de la géomancie</string>
+    <string name="default_book_subtitle">Al-Fuluk al-Mashḥūn — Cheikh Muḥammad al-Baḥrī al-Azdī</string>
+    <string name="action_translate_page">Traduire en français</string>
+    <string name="action_retranslate_page">Retraduire</string>
+    <string name="action_translate_range">Traduire une plage</string>
+    <string name="action_open_pdf">Ouvrir un PDF</string>
+    <string name="action_export_page">Exporter PDF</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_go_to_page">Aller à la page</string>
+    <string name="mode_split">Double vue</string>
+    <string name="mode_french">Français</string>
+    <string name="mode_original">Original</string>
+    <string name="translating_status">Traduction fidèle en cours…</string>
+    <string name="page_not_translated_title">Page non encore traduite</string>
+    <string name="page_not_translated_desc">Appuyez sur « Traduire en français » pour convertir cette page arabe en français tout en préservant ses titres, tableaux, vers et figures géomantiques.</string>
+
+    <!-- Library & TOC -->
+    <string name="search_placeholder">Rechercher un chapitre ou un mot traduit…</string>
+    <string name="tab_chapters">Table des matières</string>
+    <string name="tab_translated_pages">Pages traduites</string>
+    <string name="tab_favorites">Favoris</string>
+    <string name="tab_history">Historique</string>
+    <string name="no_translated_pages">Aucune page traduite pour ce document. Ouvrez une page dans le lecteur pour lancer la traduction.</string>
+    <string name="no_favorite_pages">Aucun favori enregistré. Appuyez sur l’icône marque-page d’une traduction pour y accéder rapidement hors-ligne.</string>
+    <string name="no_history_entries">Votre historique Room est vide. Traduisez une page pour enregistrer automatiquement son historique ici.</string>
+    <string name="action_clear_history">Vider l’historique</string>
+    <string name="action_add_favorite">Enregistrer en favori</string>
+    <string name="action_remove_favorite">Retirer des favoris</string>
+
+    <!-- PDF Export -->
+    <string name="export_studio_title">Exportation PDF mise en page</string>
+    <string name="export_studio_subtitle">Générez un document PDF conservant les titres, citations, figures géomantiques et tableaux de la traduction française.</string>
+    <string name="export_save_pdf">Enregistrer en PDF</string>
+    <string name="export_share_pdf">Partager le PDF</string>
+    <string name="export_include_cover">Inclure une page de garde</string>
+    <string name="export_include_orig_pages">Afficher la pagination d’origine</string>
+    <string name="export_classic_style">Style Manuscrit Classique (Serif)</string>
+    <string name="export_modern_style">Style Éditorial Moderne (Sans)</string>
+</resources>
