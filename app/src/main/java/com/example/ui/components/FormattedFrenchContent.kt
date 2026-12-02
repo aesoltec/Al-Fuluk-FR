@@ -44,9 +44,11 @@ import com.example.ui.theme.UiSansFamily
 @Composable
 fun FormattedFrenchContent(
     markdown: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    fontScale: Float = 1.0f
 ) {
     val blocks = remember(markdown) { MarkdownDocumentParser.parse(markdown) }
+    val scale = fontScale.coerceIn(0.85f, 1.45f)
 
     SelectionContainer(modifier = modifier) {
         Column(
@@ -55,12 +57,12 @@ fun FormattedFrenchContent(
         ) {
             blocks.forEach { block ->
                 when (block) {
-                    is FormattedBlock.Heading -> HeadingView(block)
-                    is FormattedBlock.Paragraph -> ParagraphView(block)
-                    is FormattedBlock.Quote -> QuoteView(block)
-                    is FormattedBlock.Diagram -> DiagramView(block)
-                    is FormattedBlock.ListItem -> ListItemView(block)
-                    is FormattedBlock.Table -> TableView(block)
+                    is FormattedBlock.Heading -> HeadingView(block, scale)
+                    is FormattedBlock.Paragraph -> ParagraphView(block, scale)
+                    is FormattedBlock.Quote -> QuoteView(block, scale)
+                    is FormattedBlock.Diagram -> DiagramView(block, scale)
+                    is FormattedBlock.ListItem -> ListItemView(block, scale)
+                    is FormattedBlock.Table -> TableView(block, scale)
                     FormattedBlock.Divider -> {
                         HorizontalDivider(
                             modifier = Modifier.padding(vertical = 4.dp),
@@ -74,22 +76,28 @@ fun FormattedFrenchContent(
 }
 
 @Composable
-private fun HeadingView(block: FormattedBlock.Heading) {
+private fun HeadingView(block: FormattedBlock.Heading, scale: Float) {
     Column(modifier = Modifier.fillMaxWidth().padding(top = if (block.level == 1) 6.dp else 4.dp)) {
         val style = when (block.level) {
             1 -> MaterialTheme.typography.headlineSmall.copy(
                 fontFamily = DisplaySerifFamily,
                 fontWeight = FontWeight.Bold,
+                fontSize = (20f * scale).sp,
+                lineHeight = (28f * scale).sp,
                 color = MaterialTheme.colorScheme.primary
             )
             2 -> MaterialTheme.typography.titleLarge.copy(
                 fontFamily = DisplaySerifFamily,
                 fontWeight = FontWeight.SemiBold,
+                fontSize = (18.5f * scale).sp,
+                lineHeight = (25f * scale).sp,
                 color = MaterialTheme.colorScheme.tertiary
             )
             else -> MaterialTheme.typography.titleMedium.copy(
                 fontFamily = UiSansFamily,
                 fontWeight = FontWeight.Bold,
+                fontSize = (16f * scale).sp,
+                lineHeight = (22f * scale).sp,
                 color = MaterialTheme.colorScheme.onSurface
             )
         }
@@ -110,19 +118,20 @@ private fun HeadingView(block: FormattedBlock.Heading) {
 }
 
 @Composable
-private fun ParagraphView(block: FormattedBlock.Paragraph) {
+private fun ParagraphView(block: FormattedBlock.Paragraph, scale: Float) {
     Text(
         text = rememberInlineAnnotatedString(block.text),
         style = MaterialTheme.typography.bodyLarge.copy(
             fontFamily = ManuscriptSerifFamily,
-            lineHeight = 25.sp
+            fontSize = (16f * scale).sp,
+            lineHeight = (25f * scale).sp
         ),
         color = MaterialTheme.colorScheme.onSurface
     )
 }
 
 @Composable
-private fun QuoteView(block: FormattedBlock.Quote) {
+private fun QuoteView(block: FormattedBlock.Quote, scale: Float) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -145,7 +154,8 @@ private fun QuoteView(block: FormattedBlock.Quote) {
                         style = MaterialTheme.typography.bodyLarge.copy(
                             fontFamily = ManuscriptSerifFamily,
                             fontStyle = FontStyle.Italic,
-                            lineHeight = 24.sp
+                            fontSize = (15.5f * scale).sp,
+                            lineHeight = (24f * scale).sp
                         ),
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -156,7 +166,7 @@ private fun QuoteView(block: FormattedBlock.Quote) {
 }
 
 @Composable
-private fun DiagramView(block: FormattedBlock.Diagram) {
+private fun DiagramView(block: FormattedBlock.Diagram, scale: Float) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -172,7 +182,8 @@ private fun DiagramView(block: FormattedBlock.Diagram) {
                 text = block.lines.joinToString("\n"),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontFamily = MonoGlyphFamily,
-                    lineHeight = 20.sp
+                    fontSize = (14f * scale).sp,
+                    lineHeight = (20f * scale).sp
                 ),
                 color = MaterialTheme.colorScheme.primary
             )
@@ -181,7 +192,7 @@ private fun DiagramView(block: FormattedBlock.Diagram) {
 }
 
 @Composable
-private fun ListItemView(block: FormattedBlock.ListItem) {
+private fun ListItemView(block: FormattedBlock.ListItem, scale: Float) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -190,7 +201,9 @@ private fun ListItemView(block: FormattedBlock.ListItem) {
             text = block.marker,
             style = MaterialTheme.typography.bodyLarge.copy(
                 fontFamily = UiSansFamily,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                fontSize = (15.5f * scale).sp,
+                lineHeight = (24f * scale).sp
             ),
             color = MaterialTheme.colorScheme.primary
         )
@@ -198,7 +211,8 @@ private fun ListItemView(block: FormattedBlock.ListItem) {
             text = rememberInlineAnnotatedString(block.text),
             style = MaterialTheme.typography.bodyLarge.copy(
                 fontFamily = ManuscriptSerifFamily,
-                lineHeight = 24.sp
+                fontSize = (16f * scale).sp,
+                lineHeight = (24f * scale).sp
             ),
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f)
@@ -207,7 +221,7 @@ private fun ListItemView(block: FormattedBlock.ListItem) {
 }
 
 @Composable
-private fun TableView(block: FormattedBlock.Table) {
+private fun TableView(block: FormattedBlock.Table, scale: Float) {
     val colCount = block.headers.size.coerceAtLeast(1)
     val colWidth = if (colCount <= 3) 145.dp else 125.dp
 
@@ -234,7 +248,9 @@ private fun TableView(block: FormattedBlock.Table) {
                         text = rememberInlineAnnotatedString(header),
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontFamily = UiSansFamily,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            fontSize = (13.5f * scale).sp,
+                            lineHeight = (19f * scale).sp
                         ),
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -272,7 +288,9 @@ private fun TableView(block: FormattedBlock.Table) {
                         Text(
                             text = rememberInlineAnnotatedString(cell),
                             style = MaterialTheme.typography.bodyMedium.copy(
-                                fontFamily = ManuscriptSerifFamily
+                                fontFamily = ManuscriptSerifFamily,
+                                fontSize = (14f * scale).sp,
+                                lineHeight = (20f * scale).sp
                             ),
                             color = MaterialTheme.colorScheme.onSurface
                         )

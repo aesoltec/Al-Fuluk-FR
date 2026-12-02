@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ListAlt
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.PictureAsPdf
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -50,6 +51,8 @@ import com.example.data.model.PdfExportStyle
 import com.example.ui.screens.ExportScreen
 import com.example.ui.screens.LibraryScreen
 import com.example.ui.screens.ReaderScreen
+import com.example.ui.screens.SettingsScreen
+import com.example.ui.theme.AlFulukTheme
 import kotlinx.coroutines.launch
 
 @Composable
@@ -65,6 +68,7 @@ fun AlFulukApp(
     val favoritePages by viewModel.favoritePages.collectAsStateWithLifecycle()
     val translationHistory by viewModel.translationHistory.collectAsStateWithLifecycle()
     val currentTranslation by viewModel.currentPageTranslation.collectAsStateWithLifecycle()
+    val readerPreferences by viewModel.readerPreferences.collectAsStateWithLifecycle()
 
     var pendingExportOptions by remember { mutableStateOf<PdfExportOptions?>(null) }
 
@@ -124,8 +128,9 @@ fun AlFulukApp(
         }
     }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val useNavigationRail = maxWidth >= 600.dp
+    AlFulukTheme(zenSepiaMode = readerPreferences.zenSepiaMode) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val useNavigationRail = maxWidth >= 600.dp
 
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
@@ -168,6 +173,18 @@ fun AlFulukApp(
                             },
                             label = { Text(stringResource(R.string.nav_export)) },
                             modifier = Modifier.testTag("nav_export")
+                        )
+                        NavigationBarItem(
+                            selected = uiState.currentTab == MainTab.SETTINGS,
+                            onClick = { viewModel.selectTab(MainTab.SETTINGS) },
+                            icon = {
+                                Icon(
+                                    imageVector = Icons.Default.Settings,
+                                    contentDescription = stringResource(R.string.nav_settings)
+                                )
+                            },
+                            label = { Text(stringResource(R.string.nav_settings)) },
+                            modifier = Modifier.testTag("nav_settings")
                         )
                     }
                 }
@@ -215,6 +232,18 @@ fun AlFulukApp(
                             },
                             label = { Text(stringResource(R.string.nav_export)) },
                             modifier = Modifier.testTag("nav_export")
+                        )
+                        NavigationRailItem(
+                            selected = uiState.currentTab == MainTab.SETTINGS,
+                            onClick = { viewModel.selectTab(MainTab.SETTINGS) },
+                            icon = {
+                                Icon(
+                                    imageVector = Icons.Default.Settings,
+                                    contentDescription = stringResource(R.string.nav_settings)
+                                )
+                            },
+                            label = { Text(stringResource(R.string.nav_settings)) },
+                            modifier = Modifier.testTag("nav_settings")
                         )
                     }
                 }
@@ -274,7 +303,9 @@ fun AlFulukApp(
                                                     )
                                                 }
                                             }
-                                        }
+                                        },
+                                        fontScale = readerPreferences.fontSizeScale,
+                                        onOpenSettings = { viewModel.selectTab(MainTab.SETTINGS) }
                                     )
                                 }
 
@@ -333,7 +364,8 @@ fun AlFulukApp(
                                         onOpenExternalPdf = {
                                             openPdfLauncher.launch(arrayOf("application/pdf"))
                                         },
-                                        onRestoreBundledTreatise = viewModel::openBundledTreatise
+                                        onRestoreBundledTreatise = viewModel::openBundledTreatise,
+                                        fontScale = readerPreferences.fontSizeScale
                                     )
                                 }
 
@@ -349,11 +381,23 @@ fun AlFulukApp(
                                         onDismissStatus = viewModel::clearExportStatus
                                     )
                                 }
+
+                                MainTab.SETTINGS -> {
+                                    SettingsScreen(
+                                        readerPreferences = readerPreferences,
+                                        autoTranslateEnabled = uiState.autoTranslateEnabled,
+                                        onFontScaleChange = viewModel::setFontSizeScale,
+                                        onZenSepiaModeChange = viewModel::setZenSepiaMode,
+                                        onToggleAutoTranslate = viewModel::toggleAutoTranslate,
+                                        onResetPreferences = viewModel::resetReaderPreferences
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
+        }
         }
     }
 }

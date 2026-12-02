@@ -5,6 +5,7 @@
     <string name="nav_reader">Lecteur</string>
     <string name="nav_library">Sommaire</string>
     <string name="nav_export">Export PDF</string>
+    <string name="nav_settings">Paramètres</string>
 
     <!-- Reader & Translation -->
     <string name="default_book_title">L’Arche chargée dans la science de la géomancie</string>

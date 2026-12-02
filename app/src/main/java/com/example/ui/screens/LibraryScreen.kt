@@ -98,6 +98,7 @@ fun LibraryScreen(
     onClearAllHistory: () -> Unit,
     onOpenExternalPdf: () -> Unit,
     onRestoreBundledTreatise: () -> Unit,
+    fontScale: Float = 1.0f,
     modifier: Modifier = Modifier
 ) {
     val isBundled = activeDocument?.isBundledTreatise == true
@@ -434,6 +435,7 @@ fun LibraryScreen(
     offlinePreviewFavorite?.let { fav ->
         OfflineFavoriteDialog(
             favorite = fav,
+            fontScale = fontScale,
             onExport = {
                 offlinePreviewFavorite = null
                 onExportSinglePage(fav)
@@ -783,6 +785,7 @@ private fun FavoritePageCard(
 @Composable
 private fun OfflineFavoriteDialog(
     favorite: TranslatedPageEntity,
+    fontScale: Float,
     onExport: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -810,7 +813,10 @@ private fun OfflineFavoriteDialog(
                     .heightIn(max = 420.dp)
                     .verticalScroll(rememberScrollState())
             ) {
-                FormattedFrenchContent(markdown = favorite.frenchMarkdown)
+                FormattedFrenchContent(
+                    markdown = favorite.frenchMarkdown,
+                    fontScale = fontScale
+                )
             }
         },
         confirmButton = {

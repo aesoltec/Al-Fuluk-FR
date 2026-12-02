@@ -20,6 +20,8 @@ import com.example.data.model.MainTab
 import com.example.data.model.TreatiseCatalog
 import com.example.data.model.ViewMode
 import com.example.data.pdf.PdfDocumentManager
+import com.example.data.preferences.ReaderPreferences
+import com.example.data.preferences.ReaderPreferencesRepository
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -87,6 +89,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
     private val translationRepo = TranslationRepository()
     private val pdfExporter = FrenchPdfExporter(application)
+    private val preferencesRepo = ReaderPreferencesRepository(application)
+
+    val readerPreferences: StateFlow<ReaderPreferences> =
+        preferencesRepo.preferences.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = ReaderPreferences()
+        )
 
     private val _uiState = MutableStateFlow(MainUiState())
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
@@ -199,6 +209,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setViewMode(mode: ViewMode) {
         _uiState.update { it.copy(viewMode = mode) }
+    }
+
+    fun setFontSizeScale(scale: Float) {
+        viewModelScope.launch {
+            preferencesRepo.setFontSizeScale(scale)
+        }
+    }
+
+    fun setZenSepiaMode(enabled: Boolean) {
+        viewModelScope.launch {
+            preferencesRepo.setZenSepiaMode(enabled)
+        }
+    }
+
+    fun resetReaderPreferences() {
+        viewModelScope.launch {
+            preferencesRepo.resetDefaults()
+        }
     }
 
     fun toggleAutoTranslate() {

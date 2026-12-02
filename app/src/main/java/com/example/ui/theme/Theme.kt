@@ -60,12 +60,44 @@ private val LightColorScheme = lightColorScheme(
     outlineVariant = ParchmentOutlineVariant
 )
 
+private val SepiaZenColorScheme = lightColorScheme(
+    primary = SepiaPrimary,
+    onPrimary = OnSepiaPrimary,
+    primaryContainer = SepiaPrimaryContainer,
+    onPrimaryContainer = OnSepiaPrimaryContainer,
+    secondary = SepiaSecondary,
+    onSecondary = OnSepiaSecondary,
+    secondaryContainer = SepiaSecondaryContainer,
+    onSecondaryContainer = OnSepiaSecondaryContainer,
+    tertiary = SepiaTertiary,
+    onTertiary = OnSepiaTertiary,
+    tertiaryContainer = SepiaTertiaryContainer,
+    onTertiaryContainer = OnSepiaTertiaryContainer,
+    background = SepiaBackground,
+    onBackground = InkOnSepia,
+    surface = SepiaSurface,
+    onSurface = InkOnSepia,
+    surfaceVariant = SepiaSurfaceContainer,
+    onSurfaceVariant = MutedInkOnSepia,
+    surfaceContainerLowest = SepiaSurface,
+    surfaceContainerLow = SepiaSurfaceLow,
+    surfaceContainer = SepiaSurfaceContainer,
+    surfaceContainerHigh = SepiaSurfaceHigh,
+    outline = SepiaOutline,
+    outlineVariant = SepiaOutlineVariant
+)
+
 @Composable
 fun AlFulukTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    zenSepiaMode: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val colorScheme = when {
+        zenSepiaMode -> SepiaZenColorScheme
+        darkTheme -> DarkColorScheme
+        else -> LightColorScheme
+    }
 
     MaterialTheme(
         colorScheme = colorScheme,

@@ -18,7 +18,8 @@ enum class ViewMode {
 enum class MainTab {
     READER,
     LIBRARY,
-    EXPORT
+    EXPORT,
+    SETTINGS
 }
 
 enum class PdfExportStyle {

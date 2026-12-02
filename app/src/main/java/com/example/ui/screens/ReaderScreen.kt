@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.ZoomOutMap
 import androidx.compose.material3.AlertDialog
@@ -102,6 +103,8 @@ fun ReaderScreen(
     onToggleFavorite: () -> Unit,
     onOpenExternalPdf: () -> Unit,
     onExportCurrentPagePdf: () -> Unit,
+    fontScale: Float = 1.0f,
+    onOpenSettings: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val doc = uiState.activeDocument
@@ -172,6 +175,15 @@ fun ReaderScreen(
                     Icon(
                         imageVector = Icons.Default.PictureAsPdf,
                         contentDescription = stringResource(R.string.action_export_page)
+                    )
+                }
+                IconButton(
+                    onClick = onOpenSettings,
+                    modifier = Modifier.testTag("reader_settings_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = stringResource(R.string.nav_settings)
                     )
                 }
             }
@@ -269,6 +281,7 @@ fun ReaderScreen(
                         pageNumber = uiState.currentPage,
                         cachedPage = cachedPage,
                         translationState = uiState.translationState,
+                        fontScale = fontScale,
                         onTranslatePage = onTranslatePage,
                         onCancelTranslation = onCancelTranslation,
                         onToggleFavorite = onToggleFavorite,
@@ -294,6 +307,7 @@ fun ReaderScreen(
                                 pageNumber = uiState.currentPage,
                                 cachedPage = cachedPage,
                                 translationState = uiState.translationState,
+                                fontScale = fontScale,
                                 onTranslatePage = onTranslatePage,
                                 onCancelTranslation = onCancelTranslation,
                                 onToggleFavorite = onToggleFavorite,
@@ -319,6 +333,7 @@ fun ReaderScreen(
                                 pageNumber = uiState.currentPage,
                                 cachedPage = cachedPage,
                                 translationState = uiState.translationState,
+                                fontScale = fontScale,
                                 onTranslatePage = onTranslatePage,
                                 onCancelTranslation = onCancelTranslation,
                                 onToggleFavorite = onToggleFavorite,
@@ -584,6 +599,7 @@ private fun FrenchTranslationCard(
     pageNumber: Int,
     cachedPage: TranslatedPageEntity?,
     translationState: PageTranslationState,
+    fontScale: Float,
     onTranslatePage: () -> Unit,
     onCancelTranslation: () -> Unit,
     onToggleFavorite: () -> Unit,
@@ -699,7 +715,10 @@ private fun FrenchTranslationCard(
                                 )
                             }
                         } else {
-                            FormattedFrenchContent(markdown = translationState.partialMarkdown)
+                            FormattedFrenchContent(
+                                markdown = translationState.partialMarkdown,
+                                fontScale = fontScale
+                            )
                         }
                     }
 
@@ -720,7 +739,10 @@ private fun FrenchTranslationCard(
                     }
 
                     cachedPage != null -> {
-                        FormattedFrenchContent(markdown = cachedPage.frenchMarkdown)
+                        FormattedFrenchContent(
+                            markdown = cachedPage.frenchMarkdown,
+                            fontScale = fontScale
+                        )
                     }
 
                     else -> {
