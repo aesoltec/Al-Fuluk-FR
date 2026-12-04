@@ -1,8 +1,10 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,22 +25,20 @@ import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.export.PdfExportOptions
@@ -66,6 +67,7 @@ fun ExportScreen(
     uiState: MainUiState,
     translatedPages: List<TranslatedPageEntity>,
     onTranslateRange: (Int, Int) -> Unit,
+    onTranslateSections: (Set<String>) -> Unit = {},
     onRequestSavePdf: (suggestedName: String, options: PdfExportOptions) -> Unit,
     onRequestSharePdf: (suggestedName: String, options: PdfExportOptions) -> Unit,
     onDismissStatus: () -> Unit,
@@ -75,9 +77,11 @@ fun ExportScreen(
     val maxPage = doc?.pageCount ?: 1
     val isBundled = doc?.isBundledTreatise == true
 
-    var scope by remember {
+    var scope by remember(doc?.id) {
         mutableStateOf(
-            if (translatedPages.size > 1) ExportScope.ALL_TRANSLATED else ExportScope.CURRENT_PAGE
+            if (isBundled) ExportScope.SELECTED_CHAPTER
+            else if (translatedPages.size > 1) ExportScope.ALL_TRANSLATED
+            else ExportScope.CURRENT_PAGE
         )
     }
     var customStartInput by remember(uiState.currentPage) {
@@ -86,8 +90,16 @@ fun ExportScreen(
     var customEndInput by remember(uiState.currentPage, maxPage) {
         mutableStateOf((uiState.currentPage + 3).coerceAtMost(maxPage).toString())
     }
-    var selectedSectionId by remember { mutableStateOf(TreatiseCatalog.sections[2].id) }
-    var sectionMenuExpanded by remember { mutableStateOf(false) }
+    val initialSectionId = remember(uiState.currentPage, isBundled) {
+        if (isBundled) {
+            TreatiseCatalog.findSectionForPage(uiState.currentPage)?.id ?: TreatiseCatalog.sections[4].id
+        } else {
+            TreatiseCatalog.sections[2].id
+        }
+    }
+    var selectedSectionIds by remember(doc?.id) {
+        mutableStateOf(setOf(initialSectionId))
+    }
 
     var includeCover by remember { mutableStateOf(true) }
     var includeOrigMarkers by remember { mutableStateOf(true) }
@@ -96,55 +108,64 @@ fun ExportScreen(
     val customStart = (customStartInput.toIntOrNull() ?: uiState.currentPage).coerceIn(1, maxPage)
     val customEnd = (customEndInput.toIntOrNull() ?: customStart).coerceIn(customStart, maxPage)
 
+    val translatedPageNumberSet = remember(translatedPages) {
+        translatedPages.map { it.pageNumber }.toSet()
+    }
+    val selectedChapterSections = remember(selectedSectionIds, isBundled) {
+        if (isBundled) TreatiseCatalog.findSectionsByIds(selectedSectionIds) else emptyList()
+    }
+    val selectedChapterPageNumbers = remember(selectedSectionIds, isBundled) {
+        if (isBundled) TreatiseCatalog.resolvePageNumbersForSections(selectedSectionIds) else emptySet()
+    }
+
     val pagesToExport = remember(
         scope,
         translatedPages,
         uiState.currentPage,
         customStart,
         customEnd,
-        selectedSectionId
+        selectedChapterPageNumbers
     ) {
         val sorted = translatedPages.sortedBy { it.pageNumber }
         when (scope) {
             ExportScope.CURRENT_PAGE -> sorted.filter { it.pageNumber == uiState.currentPage }
             ExportScope.CUSTOM_RANGE -> sorted.filter { it.pageNumber in customStart..customEnd }
-            ExportScope.SELECTED_CHAPTER -> {
-                val sec = TreatiseCatalog.sections.firstOrNull { it.id == selectedSectionId }
-                if (sec != null) {
-                    sorted.filter { it.pageNumber in sec.startPdfPage..sec.endPdfPage }
-                } else {
-                    emptyList()
-                }
-            }
+            ExportScope.SELECTED_CHAPTER -> sorted.filter { it.pageNumber in selectedChapterPageNumbers }
             ExportScope.ALL_TRANSLATED -> sorted
         }
     }
 
-    val missingPagesCount = remember(scope, customStart, customEnd, selectedSectionId, uiState.currentPage, translatedPages) {
-        val translatedNums = translatedPages.map { it.pageNumber }.toSet()
+    val missingPagesCount = remember(
+        scope,
+        customStart,
+        customEnd,
+        selectedChapterPageNumbers,
+        uiState.currentPage,
+        translatedPageNumberSet
+    ) {
         when (scope) {
-            ExportScope.CURRENT_PAGE -> if (uiState.currentPage in translatedNums) 0 else 1
-            ExportScope.CUSTOM_RANGE -> (customStart..customEnd).count { it !in translatedNums }
-            ExportScope.SELECTED_CHAPTER -> {
-                val sec = TreatiseCatalog.sections.firstOrNull { it.id == selectedSectionId }
-                if (sec != null) {
-                    (sec.startPdfPage..sec.endPdfPage).count { it !in translatedNums }
-                } else {
-                    0
-                }
-            }
+            ExportScope.CURRENT_PAGE -> if (uiState.currentPage in translatedPageNumberSet) 0 else 1
+            ExportScope.CUSTOM_RANGE -> (customStart..customEnd).count { it !in translatedPageNumberSet }
+            ExportScope.SELECTED_CHAPTER -> selectedChapterPageNumbers.count { it !in translatedPageNumberSet }
             ExportScope.ALL_TRANSLATED -> 0
         }
     }
 
-    val suggestedFileName = remember(doc, pagesToExport, scope) {
+    val suggestedFileName = remember(doc, pagesToExport, scope, selectedChapterSections) {
         val base = (doc?.id ?: "al_fuluk").take(20)
-        if (pagesToExport.isEmpty()) {
-            "${base}_fr.pdf"
-        } else {
-            val minP = pagesToExport.minOf { it.pageNumber }
-            val maxP = pagesToExport.maxOf { it.pageNumber }
-            if (minP == maxP) "${base}_fr_p$minP.pdf" else "${base}_fr_p${minP}_$maxP.pdf"
+        when {
+            scope == ExportScope.SELECTED_CHAPTER && selectedChapterSections.size == 1 -> {
+                "${base}_${selectedChapterSections.first().id}_fr.pdf"
+            }
+            scope == ExportScope.SELECTED_CHAPTER && selectedChapterSections.size > 1 -> {
+                "${base}_${selectedChapterSections.size}_chapitres_fr.pdf"
+            }
+            pagesToExport.isEmpty() -> "${base}_fr.pdf"
+            else -> {
+                val minP = pagesToExport.minOf { it.pageNumber }
+                val maxP = pagesToExport.maxOf { it.pageNumber }
+                if (minP == maxP) "${base}_fr_p$minP.pdf" else "${base}_fr_p${minP}_$maxP.pdf"
+            }
         }
     }
 
@@ -154,7 +175,12 @@ fun ExportScreen(
         pages = pagesToExport,
         includeCoverPage = includeCover,
         includeOriginalPageMarkers = includeOrigMarkers,
-        style = exportStyle
+        style = exportStyle,
+        includedChapterTitles = if (scope == ExportScope.SELECTED_CHAPTER) {
+            selectedChapterSections.map { it.titleFr }
+        } else {
+            emptyList()
+        }
     )
 
     Column(
@@ -335,44 +361,112 @@ fun ExportScreen(
                 if (isBundled) {
                     ScopeOptionRow(
                         selected = scope == ExportScope.SELECTED_CHAPTER,
-                        title = "Par chapitre du traité",
+                        title = "Chapitres spécifiques (${selectedChapterSections.size}/${TreatiseCatalog.sections.size})",
                         onClick = { scope = ExportScope.SELECTED_CHAPTER },
                         tag = "scope_chapter"
                     )
 
                     if (scope == ExportScope.SELECTED_CHAPTER) {
-                        val activeSec = TreatiseCatalog.sections.firstOrNull { it.id == selectedSectionId }
-                            ?: TreatiseCatalog.sections.first()
-                        ExposedDropdownMenuBox(
-                            expanded = sectionMenuExpanded,
-                            onExpandedChange = { sectionMenuExpanded = it },
-                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            OutlinedTextField(
-                                value = "${activeSec.titleFr} (pp. ${activeSec.startPdfPage}–${activeSec.endPdfPage})",
-                                onValueChange = {},
-                                readOnly = true,
-                                trailingIcon = {
-                                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = sectionMenuExpanded)
-                                },
-                                modifier = Modifier
-                                    .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-                                    .fillMaxWidth()
-                            )
-                            ExposedDropdownMenu(
-                                expanded = sectionMenuExpanded,
-                                onDismissRequest = { sectionMenuExpanded = false }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                TreatiseCatalog.sections.forEach { sec ->
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text("${sec.titleFr} (pp. ${sec.startPdfPage}–${sec.endPdfPage})")
-                                        },
+                                Text(
+                                    text = "${selectedChapterSections.size} chapitre(s) • ${pagesToExport.size} page(s)",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    TextButton(
                                         onClick = {
-                                            selectedSectionId = sec.id
-                                            sectionMenuExpanded = false
+                                            selectedSectionIds = TreatiseCatalog.sections.map { it.id }.toSet()
+                                        },
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                                        modifier = Modifier.testTag("export_select_all_chapters_button")
+                                    ) {
+                                        Text("Tout choisir")
+                                    }
+                                    TextButton(
+                                        onClick = { selectedSectionIds = emptySet() },
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                                        modifier = Modifier.testTag("export_clear_chapters_button")
+                                    ) {
+                                        Text("Tout effacer")
+                                    }
+                                }
+                            }
+
+                            TreatiseCatalog.sections.forEach { sec ->
+                                val isChecked = sec.id in selectedSectionIds
+                                val totalSecPages = (sec.endPdfPage - sec.startPdfPage) + 1
+                                val readySecPages = (sec.startPdfPage..sec.endPdfPage)
+                                    .count { it in translatedPageNumberSet }
+                                Surface(
+                                    color = if (isChecked) {
+                                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+                                    } else {
+                                        MaterialTheme.colorScheme.surfaceContainerLow
+                                    },
+                                    shape = RoundedCornerShape(10.dp),
+                                    border = BorderStroke(
+                                        width = if (isChecked) 1.dp else 0.7.dp,
+                                        color = if (isChecked) {
+                                            MaterialTheme.colorScheme.primary
+                                        } else {
+                                            MaterialTheme.colorScheme.outlineVariant
                                         }
-                                    )
+                                    ),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable {
+                                            selectedSectionIds = if (isChecked) {
+                                                selectedSectionIds - sec.id
+                                            } else {
+                                                selectedSectionIds + sec.id
+                                            }
+                                        }
+                                        .testTag("chapter_export_checkbox_${sec.id}")
+                                ) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 6.dp, vertical = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Checkbox(
+                                            checked = isChecked,
+                                            onCheckedChange = { checked ->
+                                                selectedSectionIds = if (checked) {
+                                                    selectedSectionIds + sec.id
+                                                } else {
+                                                    selectedSectionIds - sec.id
+                                                }
+                                            }
+                                        )
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = sec.titleFr,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                fontWeight = if (isChecked) FontWeight.SemiBold else FontWeight.Normal,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                            Text(
+                                                text = "${sec.arabicTitle} • pp. ${sec.startPdfPage}–${sec.endPdfPage} ($readySecPages/$totalSecPages prêt)",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -394,12 +488,22 @@ fun ExportScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
-                            if (scope == ExportScope.CURRENT_PAGE || scope == ExportScope.CUSTOM_RANGE) {
+                            if (scope == ExportScope.CURRENT_PAGE ||
+                                scope == ExportScope.CUSTOM_RANGE ||
+                                scope == ExportScope.SELECTED_CHAPTER
+                            ) {
                                 FilledTonalButton(
                                     onClick = {
-                                        val from = if (scope == ExportScope.CURRENT_PAGE) uiState.currentPage else customStart
-                                        val to = if (scope == ExportScope.CURRENT_PAGE) uiState.currentPage else customEnd
-                                        onTranslateRange(from, to)
+                                        when (scope) {
+                                            ExportScope.CURRENT_PAGE -> onTranslateRange(uiState.currentPage, uiState.currentPage)
+                                            ExportScope.CUSTOM_RANGE -> onTranslateRange(customStart, customEnd)
+                                            ExportScope.SELECTED_CHAPTER -> {
+                                                if (selectedSectionIds.isNotEmpty()) {
+                                                    onTranslateSections(selectedSectionIds)
+                                                }
+                                            }
+                                            ExportScope.ALL_TRANSLATED -> Unit
+                                        }
                                     },
                                     modifier = Modifier.testTag("translate_missing_before_export_button")
                                 ) {

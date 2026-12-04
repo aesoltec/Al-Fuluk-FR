@@ -37,10 +37,20 @@ class TranslationHistoryRepositoryTest {
         override suspend fun getPagesInList(documentId: String, pages: List<Int>): List<TranslatedPageEntity> =
             items.value.filter { it.documentId == documentId && it.pageNumber in pages }.sortedBy { it.pageNumber }
 
+        override suspend fun getAllForDocument(documentId: String): List<TranslatedPageEntity> =
+            items.value.filter { it.documentId == documentId }
+
         override suspend fun upsertPage(page: TranslatedPageEntity) {
             items.value = items.value.filterNot {
                 it.documentId == page.documentId && it.pageNumber == page.pageNumber
             } + page
+        }
+
+        override suspend fun upsertPages(pages: List<TranslatedPageEntity>) {
+            val keys = pages.map { it.documentId to it.pageNumber }.toSet()
+            items.value = items.value.filterNot {
+                (it.documentId to it.pageNumber) in keys
+            } + pages
         }
 
         override suspend fun updateFavorite(
@@ -144,5 +154,55 @@ class TranslationHistoryRepositoryTest {
         repo.saveHistoryEntryAsFavorite(repo.allHistory.first().first())
         assertEquals(1, repo.allFavorites.first().size)
         assertTrue(repo.getCachedPage(doc.id, 17)!!.isFavorite)
+    }
+
+    @Test
+    fun `seeding verified bundled pages preserves favorites without polluting history`() = runTest {
+        val repo = TranslationHistoryRepository(FakeTranslatedPageDao(), FakeTranslationHistoryDao())
+        val doc = ActiveDocument(
+            id = "al_fuluk_al_mashhun",
+            title = "L’Arche chargée",
+            subtitle = "Traité",
+            localFilePath = "/tmp/al_fuluk.pdf",
+            pageCount = 407,
+            isBundledTreatise = true
+        )
+
+        repo.saveTranslation(
+            document = doc,
+            pageNumber = 380,
+            frenchTitle = "Ancienne page",
+            frenchMarkdown = "# Ancienne\n\nTexte.",
+            summaryFr = "Ancien résumé.",
+            isBatchTranslation = false
+        )
+        repo.setFavorite(doc.id, 380, true)
+
+        repo.seedVerifiedBundledPages(
+            document = doc,
+            verifiedPages = listOf(
+                com.example.data.local.VerifiedTreatisePage(
+                    pageNumber = 372,
+                    title = "Jadwal al-Jadāwil",
+                    summary = "Matrice 16x16",
+                    markdown = "# Jadwal al-Jadāwil\n\nContenu vérifié."
+                ),
+                com.example.data.local.VerifiedTreatisePage(
+                    pageNumber = 380,
+                    title = "Table de la lettre Khā’ (خ)",
+                    summary = "Table rétablie",
+                    markdown = "# Khā’\n\nTexte vérifié."
+                )
+            )
+        )
+
+        val p380 = repo.getCachedPage(doc.id, 380)
+        assertNotNull(p380)
+        assertEquals("Table de la lettre Khā’ (خ)", p380!!.frenchTitle)
+        assertTrue(p380.isFavorite)
+        assertNotNull(p380.favoritedAt)
+        assertNotNull(repo.getCachedPage(doc.id, 372))
+        // History should still contain only the single manual saveTranslation call
+        assertEquals(1, repo.allHistory.first().size)
     }
 }

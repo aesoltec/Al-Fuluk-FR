@@ -38,6 +38,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -62,11 +63,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.local.BookmarkEntity
+import com.example.data.local.BookmarkType
 import com.example.data.local.TranslatedPageEntity
 import com.example.data.local.TranslationHistoryEntryEntity
 import com.example.data.model.ActiveDocument
 import com.example.data.model.BookSection
 import com.example.data.model.TreatiseCatalog
+import com.example.ui.components.BookmarkItemCard
 import com.example.ui.components.FormattedFrenchContent
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -79,11 +83,18 @@ private enum class LibrarySubTab {
     HISTORY
 }
 
+private enum class LibraryBookmarkFilter {
+    ALL,
+    PASSAGES,
+    CHAPTERS
+}
+
 @Composable
 fun LibraryScreen(
     activeDocument: ActiveDocument?,
     translatedPages: List<TranslatedPageEntity>,
     favoritePages: List<TranslatedPageEntity>,
+    bookmarks: List<BookmarkEntity> = emptyList(),
     translationHistory: List<TranslationHistoryEntryEntity>,
     onOpenPage: (Int) -> Unit,
     onTranslateSectionStart: (BookSection) -> Unit,
@@ -91,6 +102,9 @@ fun LibraryScreen(
     onExportSinglePage: (TranslatedPageEntity) -> Unit,
     onToggleFavorite: (TranslatedPageEntity) -> Unit,
     onOpenFavorite: (TranslatedPageEntity, onOfflineFallback: (TranslatedPageEntity) -> Unit) -> Unit,
+    onToggleChapterBookmark: (BookSection) -> Unit = {},
+    onOpenBookmark: (BookmarkEntity) -> Unit = {},
+    onDeleteBookmark: (BookmarkEntity) -> Unit = {},
     onBookmarkHistoryEntry: (TranslationHistoryEntryEntity) -> Unit,
     onOpenHistoryEntry: (TranslationHistoryEntryEntity) -> Unit,
     onExportHistoryEntry: (TranslationHistoryEntryEntity) -> Unit,
@@ -99,6 +113,10 @@ fun LibraryScreen(
     onOpenExternalPdf: () -> Unit,
     onRestoreBundledTreatise: () -> Unit,
     fontScale: Float = 1.0f,
+    searchQuery: String = "",
+    selectedChapterFilterId: String? = null,
+    onSearchQueryChange: ((String) -> Unit)? = null,
+    onClearChapterFilter: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val isBundled = activeDocument?.isBundledTreatise == true
@@ -120,9 +138,21 @@ fun LibraryScreen(
     }
     var selectedIndex by remember(isBundled) { mutableIntStateOf(0) }
     val activeSubTab = availableTabs.getOrElse(selectedIndex) { availableTabs.first() }
-    var searchQuery by remember { mutableStateOf("") }
+    var localSearchQuery by remember { mutableStateOf("") }
+    val effectiveQuery = if (onSearchQueryChange != null) searchQuery else localSearchQuery
+    val updateQuery: (String) -> Unit = { q ->
+        if (onSearchQueryChange != null) onSearchQueryChange(q) else localSearchQuery = q
+    }
     var showClearHistoryConfirm by remember { mutableStateOf(false) }
     var offlinePreviewFavorite by remember { mutableStateOf<TranslatedPageEntity?>(null) }
+
+    val activeChapterFilter = remember(selectedChapterFilterId, isBundled) {
+        if (isBundled && selectedChapterFilterId != null) {
+            TreatiseCatalog.sections.firstOrNull { it.id == selectedChapterFilterId }
+        } else {
+            null
+        }
+    }
 
     val translatedPageSet = remember(translatedPages) {
         translatedPages.map { it.pageNumber }.toSet()
@@ -130,6 +160,21 @@ fun LibraryScreen(
     val favoriteKeySet = remember(favoritePages) {
         favoritePages.map { it.documentId to it.pageNumber }.toSet()
     }
+    val bookmarkedChapterIds = remember(bookmarks, activeDocument?.id) {
+        bookmarks
+            .filter { it.documentId == activeDocument?.id && it.bookmarkType == BookmarkType.CHAPTER }
+            .mapNotNull { it.chapterId }
+            .toSet()
+    }
+    val unmirroredFavorites = remember(favoritePages, bookmarks) {
+        val passageKeys = bookmarks
+            .filter { it.bookmarkType == BookmarkType.PASSAGE }
+            .map { it.documentId to it.pageNumber }
+            .toSet()
+        favoritePages.filter { (it.documentId to it.pageNumber) !in passageKeys }
+    }
+    val totalBookmarksCount = bookmarks.size + unmirroredFavorites.size
+    var bookmarkFilter by remember { mutableStateOf(LibraryBookmarkFilter.ALL) }
 
     Column(
         modifier = modifier
@@ -154,7 +199,7 @@ fun LibraryScreen(
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "${translatedPages.size} page(s) traduite(s) • ${favoritePages.size} favori(s) hors-ligne • ${translationHistory.size} historique",
+                    text = "${translatedPages.size} page(s) traduite(s) • $totalBookmarksCount signet(s) • ${translationHistory.size} historique",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -193,18 +238,26 @@ fun LibraryScreen(
 
         // Search box
         OutlinedTextField(
-            value = searchQuery,
-            onValueChange = { searchQuery = it },
+            value = effectiveQuery,
+            onValueChange = updateQuery,
             placeholder = { Text(stringResource(R.string.search_placeholder)) },
             leadingIcon = {
                 Icon(imageVector = Icons.Default.Search, contentDescription = null)
             },
             trailingIcon = {
-                if (searchQuery.isNotEmpty()) {
-                    IconButton(onClick = { searchQuery = "" }) {
+                if (effectiveQuery.isNotEmpty() || activeChapterFilter != null) {
+                    IconButton(
+                        onClick = {
+                            updateQuery("")
+                            onClearChapterFilter?.invoke()
+                        }
+                    ) {
                         Icon(imageVector = Icons.Default.Close, contentDescription = "Effacer")
                     }
                 }
+            },
+            supportingText = activeChapterFilter?.let { sec ->
+                { Text("Filtre chapitre actif : ${sec.titleFr}") }
             },
             singleLine = true,
             shape = RoundedCornerShape(12.dp),
@@ -223,7 +276,7 @@ fun LibraryScreen(
                 val label = when (subTab) {
                     LibrarySubTab.CHAPTERS -> stringResource(R.string.tab_chapters)
                     LibrarySubTab.TRANSLATED_PAGES -> "Pages (${translatedPages.size})"
-                    LibrarySubTab.FAVORITES -> "${stringResource(R.string.tab_favorites)} (${favoritePages.size})"
+                    LibrarySubTab.FAVORITES -> "${stringResource(R.string.tab_favorites)} ($totalBookmarksCount)"
                     LibrarySubTab.HISTORY -> "${stringResource(R.string.tab_history)} (${translationHistory.size})"
                 }
                 Tab(
@@ -237,16 +290,15 @@ fun LibraryScreen(
 
         when (activeSubTab) {
             LibrarySubTab.CHAPTERS -> {
-                val filteredSections = remember(searchQuery) {
-                    val q = searchQuery.trim().lowercase()
-                    if (q.isEmpty()) {
-                        TreatiseCatalog.sections
-                    } else {
-                        TreatiseCatalog.sections.filter {
-                            it.titleFr.lowercase().contains(q) ||
-                                it.arabicTitle.lowercase().contains(q) ||
-                                it.descriptionFr.lowercase().contains(q)
-                        }
+                val filteredSections = remember(effectiveQuery, activeChapterFilter) {
+                    val q = effectiveQuery.trim().lowercase()
+                    TreatiseCatalog.sections.filter { sec ->
+                        val matchesChap = activeChapterFilter == null || sec.id == activeChapterFilter.id
+                        val matchesText = q.isEmpty() ||
+                            sec.titleFr.lowercase().contains(q) ||
+                            sec.arabicTitle.lowercase().contains(q) ||
+                            sec.descriptionFr.lowercase().contains(q)
+                        matchesChap && matchesText
                     }
                 }
 
@@ -264,6 +316,8 @@ fun LibraryScreen(
                             section = section,
                             translatedCount = translatedInSection,
                             totalCount = sectionCount,
+                            isBookmarked = section.id in bookmarkedChapterIds,
+                            onToggleBookmark = { onToggleChapterBookmark(section) },
                             onRead = { onOpenPage(section.startPdfPage) },
                             onTranslateStart = { onTranslateSectionStart(section) }
                         )
@@ -272,12 +326,19 @@ fun LibraryScreen(
             }
 
             LibrarySubTab.TRANSLATED_PAGES -> {
-                val filteredPages = remember(translatedPages, searchQuery) {
-                    val q = searchQuery.trim().lowercase()
-                    if (q.isEmpty()) {
-                        translatedPages
-                    } else {
+                val filteredPages = remember(translatedPages, effectiveQuery, activeChapterFilter) {
+                    val q = effectiveQuery.trim().lowercase()
+                    val scoped = if (activeChapterFilter != null) {
                         translatedPages.filter {
+                            it.pageNumber in activeChapterFilter.startPdfPage..activeChapterFilter.endPdfPage
+                        }
+                    } else {
+                        translatedPages
+                    }
+                    if (q.isEmpty()) {
+                        scoped
+                    } else {
+                        scoped.filter {
                             it.frenchTitle.lowercase().contains(q) ||
                                 it.frenchMarkdown.lowercase().contains(q) ||
                                 it.pageNumber.toString() == q
@@ -307,21 +368,81 @@ fun LibraryScreen(
             }
 
             LibrarySubTab.FAVORITES -> {
-                val filteredFavorites = remember(favoritePages, searchQuery) {
-                    val q = searchQuery.trim().lowercase()
-                    if (q.isEmpty()) {
-                        favoritePages
+                val filteredBookmarks = remember(bookmarks, effectiveQuery, activeChapterFilter, bookmarkFilter) {
+                    val q = effectiveQuery.trim().lowercase()
+                    bookmarks.filter { b ->
+                        val matchesFilter = when (bookmarkFilter) {
+                            LibraryBookmarkFilter.ALL -> true
+                            LibraryBookmarkFilter.PASSAGES -> b.bookmarkType == BookmarkType.PASSAGE
+                            LibraryBookmarkFilter.CHAPTERS -> b.bookmarkType == BookmarkType.CHAPTER
+                        }
+                        val matchesChap = activeChapterFilter == null ||
+                            b.chapterId == activeChapterFilter.id ||
+                            b.pageNumber in activeChapterFilter.startPdfPage..activeChapterFilter.endPdfPage
+                        val matchesText = q.isEmpty() ||
+                            b.title.lowercase().contains(q) ||
+                            b.excerpt.lowercase().contains(q) ||
+                            b.note.lowercase().contains(q) ||
+                            b.pageNumber.toString() == q
+                        matchesFilter && matchesChap && matchesText
+                    }
+                }
+
+                val filteredUnmirroredFavorites = remember(
+                    unmirroredFavorites,
+                    effectiveQuery,
+                    activeChapterFilter,
+                    bookmarkFilter
+                ) {
+                    if (bookmarkFilter == LibraryBookmarkFilter.CHAPTERS) {
+                        emptyList()
                     } else {
-                        favoritePages.filter {
-                            it.frenchTitle.lowercase().contains(q) ||
-                                it.documentTitle.lowercase().contains(q) ||
-                                it.frenchMarkdown.lowercase().contains(q) ||
-                                it.pageNumber.toString() == q
+                        val q = effectiveQuery.trim().lowercase()
+                        unmirroredFavorites.filter { fav ->
+                            val matchesChap = activeChapterFilter == null ||
+                                fav.pageNumber in activeChapterFilter.startPdfPage..activeChapterFilter.endPdfPage
+                            val matchesText = q.isEmpty() ||
+                                fav.frenchTitle.lowercase().contains(q) ||
+                                fav.documentTitle.lowercase().contains(q) ||
+                                fav.frenchMarkdown.lowercase().contains(q) ||
+                                fav.pageNumber.toString() == q
+                            matchesChap && matchesText
                         }
                     }
                 }
 
-                if (filteredFavorites.isEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    FilterChip(
+                        selected = bookmarkFilter == LibraryBookmarkFilter.ALL,
+                        onClick = { bookmarkFilter = LibraryBookmarkFilter.ALL },
+                        label = { Text("Tous ($totalBookmarksCount)") },
+                        modifier = Modifier.testTag("lib_bookmark_filter_all")
+                    )
+                    FilterChip(
+                        selected = bookmarkFilter == LibraryBookmarkFilter.PASSAGES,
+                        onClick = { bookmarkFilter = LibraryBookmarkFilter.PASSAGES },
+                        label = {
+                            val pCount = bookmarks.count { it.bookmarkType == BookmarkType.PASSAGE } +
+                                unmirroredFavorites.size
+                            Text("Passages ($pCount)")
+                        },
+                        modifier = Modifier.testTag("lib_bookmark_filter_passages")
+                    )
+                    FilterChip(
+                        selected = bookmarkFilter == LibraryBookmarkFilter.CHAPTERS,
+                        onClick = { bookmarkFilter = LibraryBookmarkFilter.CHAPTERS },
+                        label = {
+                            val cCount = bookmarks.count { it.bookmarkType == BookmarkType.CHAPTER }
+                            Text("Chapitres ($cCount)")
+                        },
+                        modifier = Modifier.testTag("lib_bookmark_filter_chapters")
+                    )
+                }
+
+                if (filteredBookmarks.isEmpty() && filteredUnmirroredFavorites.isEmpty()) {
                     EmptyNoticeCard(text = stringResource(R.string.no_favorite_pages))
                 } else {
                     LazyColumn(
@@ -329,7 +450,14 @@ fun LibraryScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                         contentPadding = PaddingValues(bottom = 16.dp)
                     ) {
-                        items(filteredFavorites, key = { "fav_${it.documentId}_${it.pageNumber}" }) { fav ->
+                        items(filteredBookmarks, key = { "bm_${it.id}" }) { bookmark ->
+                            BookmarkItemCard(
+                                bookmark = bookmark,
+                                onOpen = { onOpenBookmark(bookmark) },
+                                onDelete = { onDeleteBookmark(bookmark) }
+                            )
+                        }
+                        items(filteredUnmirroredFavorites, key = { "fav_${it.documentId}_${it.pageNumber}" }) { fav ->
                             FavoritePageCard(
                                 favorite = fav,
                                 onOpenInReader = {
@@ -347,12 +475,19 @@ fun LibraryScreen(
             }
 
             LibrarySubTab.HISTORY -> {
-                val filteredHistory = remember(translationHistory, searchQuery) {
-                    val q = searchQuery.trim().lowercase()
-                    if (q.isEmpty()) {
-                        translationHistory
-                    } else {
+                val filteredHistory = remember(translationHistory, effectiveQuery, activeChapterFilter) {
+                    val q = effectiveQuery.trim().lowercase()
+                    val scoped = if (activeChapterFilter != null) {
                         translationHistory.filter {
+                            it.pageNumber in activeChapterFilter.startPdfPage..activeChapterFilter.endPdfPage
+                        }
+                    } else {
+                        translationHistory
+                    }
+                    if (q.isEmpty()) {
+                        scoped
+                    } else {
+                        scoped.filter {
                             it.frenchTitle.lowercase().contains(q) ||
                                 it.documentTitle.lowercase().contains(q) ||
                                 it.frenchMarkdown.lowercase().contains(q) ||
@@ -466,6 +601,8 @@ private fun SectionCard(
     section: BookSection,
     translatedCount: Int,
     totalCount: Int,
+    isBookmarked: Boolean,
+    onToggleBookmark: () -> Unit,
     onRead: () -> Unit,
     onTranslateStart: () -> Unit
 ) {
@@ -492,24 +629,54 @@ private fun SectionCard(
                     color = MaterialTheme.colorScheme.secondary,
                     fontWeight = FontWeight.Bold
                 )
-                Surface(
-                    color = if (translatedCount > 0) {
-                        MaterialTheme.colorScheme.primaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerHigh
-                    },
-                    shape = RoundedCornerShape(8.dp)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(
-                        text = "$translatedCount / $totalCount trad.",
-                        style = MaterialTheme.typography.labelSmall,
+                    Surface(
                         color = if (translatedCount > 0) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
+                            MaterialTheme.colorScheme.primaryContainer
                         } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
+                            MaterialTheme.colorScheme.surfaceContainerHigh
                         },
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                    )
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text(
+                            text = "$translatedCount / $totalCount trad.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (translatedCount > 0) {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                    IconButton(
+                        onClick = onToggleBookmark,
+                        modifier = Modifier
+                            .size(36.dp)
+                            .testTag("bookmark_chapter_${section.id}")
+                    ) {
+                        Icon(
+                            imageVector = if (isBookmarked) {
+                                Icons.Default.Bookmark
+                            } else {
+                                Icons.Default.BookmarkBorder
+                            },
+                            contentDescription = if (isBookmarked) {
+                                stringResource(R.string.action_remove_favorite)
+                            } else {
+                                stringResource(R.string.action_add_favorite)
+                            },
+                            tint = if (isBookmarked) {
+                                MaterialTheme.colorScheme.secondary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 }
             }
 

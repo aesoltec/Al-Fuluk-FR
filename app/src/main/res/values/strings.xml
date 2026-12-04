@@ -23,28 +23,45 @@
     <string name="mode_original">Original</string>
     <string name="translating_status">Traduction fidèle en cours…</string>
     <string name="page_not_translated_title">Page non encore traduite</string>
-    <string name="page_not_translated_desc">Appuyez sur « Traduire en français » pour convertir cette page arabe en français tout en préservant ses titres, tableaux, vers et figures géomantiques.</string>
+    <string name="page_not_translated_desc">Appuyez sur « Traduire en français » pour lire ce feuillet en français, avec ses titres, tableaux, vers et figures géomantiques tracées debout.</string>
+    <string name="chapter_progress_label">Progression du chapitre • Feuillet %1$d/%2$d</string>
+    <string name="audio_listen_arabic">Écouter le texte arabe</string>
+    <string name="audio_pause">Mettre en pause la lecture arabe</string>
+    <string name="audio_stop">Arrêter la lecture arabe</string>
+    <string name="audio_extracting_arabic">Extraction du texte arabe (page %1$d)…</string>
+    <string name="audio_speaking_page">Lecture arabe • p. %1$d (%2$d/%3$d)</string>
+    <string name="audio_paused_page">En pause • p. %1$d (%2$d/%3$d)</string>
+    <string name="audio_ready_cached">Texte arabe prêt pour la lecture vocale (p. %1$d)</string>
+    <string name="audio_install_voice">Voix TTS</string>
+    <string name="audio_speed_label">Vitesse :</string>
 
     <!-- Library & TOC -->
+    <string name="top_search_hint">Rechercher par mots-clés, chapitres ou page…</string>
+    <string name="top_search_filter_chapters">Filtrer par chapitre</string>
     <string name="search_placeholder">Rechercher un chapitre ou un mot traduit…</string>
     <string name="tab_chapters">Table des matières</string>
     <string name="tab_translated_pages">Pages traduites</string>
-    <string name="tab_favorites">Favoris</string>
+    <string name="tab_favorites">Signets</string>
     <string name="tab_history">Historique</string>
     <string name="no_translated_pages">Aucune page traduite pour ce document. Ouvrez une page dans le lecteur pour lancer la traduction.</string>
-    <string name="no_favorite_pages">Aucun favori enregistré. Appuyez sur l’icône marque-page d’une traduction pour y accéder rapidement hors-ligne.</string>
+    <string name="no_favorite_pages">Aucun signet enregistré. Ajoutez un passage ou un chapitre depuis le lecteur ou la table des matières pour y revenir en un geste.</string>
+    <string name="no_bookmarks_message">Aucun signet dans cette catégorie. Appuyez sur « + Marquer ici » pour sauvegarder un passage précis ou un chapitre.</string>
     <string name="no_history_entries">Votre historique Room est vide. Traduisez une page pour enregistrer automatiquement son historique ici.</string>
     <string name="action_clear_history">Vider l’historique</string>
-    <string name="action_add_favorite">Enregistrer en favori</string>
-    <string name="action_remove_favorite">Retirer des favoris</string>
+    <string name="action_add_favorite">Ajouter un signet</string>
+    <string name="action_remove_favorite">Retirer des signets</string>
+    <string name="action_open_bookmarks">Mes signets</string>
+    <string name="bookmark_dialog_title">Enregistrer un signet</string>
+    <string name="bookmarks_sheet_title">Signets &amp; Passages</string>
+    <string name="action_save_bookmark">Enregistrer</string>
 
     <!-- PDF Export -->
     <string name="export_studio_title">Exportation PDF mise en page</string>
-    <string name="export_studio_subtitle">Générez un document PDF conservant les titres, citations, figures géomantiques et tableaux de la traduction française.</string>
+    <string name="export_studio_subtitle">Composez un recueil PDF sur mesure avec les chapitres de ton choix, mes titres, citations, figures géomantiques debout et tableaux.</string>
     <string name="export_save_pdf">Enregistrer en PDF</string>
     <string name="export_share_pdf">Partager le PDF</string>
     <string name="export_include_cover">Inclure une page de garde</string>
-    <string name="export_include_orig_pages">Afficher la pagination d’origine</string>
+    <string name="export_include_orig_pages">Afficher les feuillets d’origine</string>
     <string name="export_classic_style">Style Manuscrit Classique (Serif)</string>
     <string name="export_modern_style">Style Éditorial Moderne (Sans)</string>
 </resources>

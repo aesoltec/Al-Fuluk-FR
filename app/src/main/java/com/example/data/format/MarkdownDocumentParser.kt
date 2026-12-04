@@ -13,7 +13,8 @@ sealed interface FormattedBlock {
 data class InlineSegment(
     val text: String,
     val isBold: Boolean = false,
-    val isItalic: Boolean = false
+    val isItalic: Boolean = false,
+    val isCode: Boolean = false
 )
 
 object MarkdownDocumentParser {
@@ -127,6 +128,7 @@ object MarkdownDocumentParser {
                     candidate.startsWith("|") ||
                     candidate == "---" ||
                     candidate == "***" ||
+                    candidate == "___" ||
                     Regex("^[-*•]\\s+.+$").matches(candidate) ||
                     Regex("^\\d+[.)]\\s+.+$").matches(candidate)
                 ) {
@@ -170,19 +172,39 @@ object MarkdownDocumentParser {
 
     fun parseInlineSegments(input: String): List<InlineSegment> {
         val segments = mutableListOf<InlineSegment>()
-        val tokenRegex = Regex("(\\*\\*[^*]+\\*\\*|\\*[^*]+\\*)")
+        val tokenRegex = Regex("(\\*\\*\\*[^*]+\\*\\*\\*|\\*\\*[^*]+\\*\\*|\\*[^*]+\\*|`[^`]+`)")
         var cursor = 0
         for (match in tokenRegex.findAll(input)) {
             if (match.range.first > cursor) {
                 segments.add(InlineSegment(input.substring(cursor, match.range.first)))
             }
             val token = match.value
-            if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
-                segments.add(InlineSegment(token.substring(2, token.length - 2), isBold = true))
-            } else if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
-                segments.add(InlineSegment(token.substring(1, token.length - 1), isItalic = true))
-            } else {
-                segments.add(InlineSegment(token))
+            when {
+                token.startsWith("***") && token.endsWith("***") && token.length > 6 -> {
+                    segments.add(
+                        InlineSegment(
+                            token.substring(3, token.length - 3),
+                            isBold = true,
+                            isItalic = true
+                        )
+                    )
+                }
+                token.startsWith("**") && token.endsWith("**") && token.length > 4 -> {
+                    segments.add(
+                        InlineSegment(token.substring(2, token.length - 2), isBold = true)
+                    )
+                }
+                token.startsWith("*") && token.endsWith("*") && token.length > 2 -> {
+                    segments.add(
+                        InlineSegment(token.substring(1, token.length - 1), isItalic = true)
+                    )
+                }
+                token.startsWith("`") && token.endsWith("`") && token.length > 2 -> {
+                    segments.add(
+                        InlineSegment(token.substring(1, token.length - 1), isCode = true)
+                    )
+                }
+                else -> segments.add(InlineSegment(token))
             }
             cursor = match.range.last + 1
         }

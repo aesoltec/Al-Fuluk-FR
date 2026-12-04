@@ -111,7 +111,7 @@ class PdfDocumentManager(private val context: Context) {
     suspend fun renderPageForTranslation(
         filePath: String,
         pageNumber1Based: Int,
-        targetWidthPx: Int = 1200
+        targetWidthPx: Int = 960
     ): Bitmap = renderPageInternal(filePath, pageNumber1Based, targetWidthPx, cacheResult = false)
 
     private suspend fun renderPageInternal(

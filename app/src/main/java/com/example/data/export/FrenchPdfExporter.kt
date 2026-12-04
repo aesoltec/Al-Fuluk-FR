@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import android.net.Uri
@@ -14,12 +15,20 @@ import android.text.Spanned
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.style.StyleSpan
+import android.text.style.TypefaceSpan
 import androidx.core.content.res.ResourcesCompat
 import com.example.R
 import com.example.data.format.FormattedBlock
+import com.example.data.format.GeomanticElement
+import com.example.data.format.GeomanticFigureShape
+import com.example.data.format.GeomanticGlyphs
 import com.example.data.format.MarkdownDocumentParser
+import com.example.data.format.ParsedGeomanticDiagram
+import com.example.data.format.TakhtHouse
+import com.example.data.format.TakhtTaskinType
 import com.example.data.local.TranslatedPageEntity
 import com.example.data.model.PdfExportStyle
+import com.example.data.model.TreatiseCatalog
 import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStream
@@ -35,7 +44,8 @@ data class PdfExportOptions(
     val pages: List<TranslatedPageEntity>,
     val includeCoverPage: Boolean = true,
     val includeOriginalPageMarkers: Boolean = true,
-    val style: PdfExportStyle = PdfExportStyle.CLASSIC_SERIF
+    val style: PdfExportStyle = PdfExportStyle.CLASSIC_SERIF,
+    val includedChapterTitles: List<String> = emptyList()
 )
 
 data class PdfExportResult(
@@ -58,8 +68,30 @@ class FrenchPdfExporter(private val context: Context) {
     private val inkColor = Color.rgb(25, 34, 32)
     private val mutedColor = Color.rgb(92, 104, 100)
     private val parchmentTint = Color.rgb(248, 243, 232)
+    private val takhtBackdropTint = Color.rgb(243, 235, 217)
+    private val takhtCardTint = Color.rgb(251, 247, 238)
     private val tableHeaderTint = Color.rgb(235, 227, 210)
     private val borderRuleColor = Color.rgb(206, 196, 174)
+
+    private fun elementColorRgb(index: Int): Int = when (index) {
+        0 -> Color.rgb(222, 87, 0)   // Feu (Orange)
+        1 -> Color.rgb(29, 122, 76)  // Air (Vert)
+        2 -> Color.rgb(29, 95, 209)  // Eau (Bleu)
+        else -> Color.rgb(138, 82, 28) // Terre (Marron)
+    }
+
+    private fun elementColor(element: GeomanticElement): Int = elementColorRgb(element.index)
+
+    private fun withAlpha(color: Int, alpha: Int): Int =
+        Color.argb(alpha.coerceIn(0, 255), Color.red(color), Color.green(color), Color.blue(color))
+
+    private fun composite28PercentOverCard(fgColor: Int): Int {
+        val alpha = 0.28f
+        val r = (Color.red(fgColor) * alpha + Color.red(takhtCardTint) * (1f - alpha)).toInt()
+        val g = (Color.green(fgColor) * alpha + Color.green(takhtCardTint) * (1f - alpha)).toInt()
+        val b = (Color.blue(fgColor) * alpha + Color.blue(takhtCardTint) * (1f - alpha)).toInt()
+        return Color.rgb(r, g, b)
+    }
 
     suspend fun exportToUri(uri: Uri, options: PdfExportOptions): PdfExportResult =
         withContext(Dispatchers.IO) {
@@ -108,18 +140,19 @@ class FrenchPdfExporter(private val context: Context) {
             }
 
             var activePage: PdfDocument.Page? = null
-            var canvas: Canvas? = null
+            var activeCanvas: Canvas? = null
             var cursorY = marginTop
 
-            fun startNewContentPage(origPageHint: Int) {
+            fun startNewContentPage(origPageHint: Int): Canvas {
                 activePage?.let { pdf.finishPage(it) }
                 currentPdfPageNum++
                 val info = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, currentPdfPageNum).create()
                 val page = pdf.startPage(info)
                 activePage = page
-                canvas = page.canvas
+                val c = page.canvas
+                activeCanvas = c
                 drawRunningHeaderAndFooter(
-                    canvas = page.canvas,
+                    canvas = c,
                     docTitle = options.documentTitle,
                     pdfPageNumber = currentPdfPageNum,
                     origPageHint = origPageHint,
@@ -127,20 +160,27 @@ class FrenchPdfExporter(private val context: Context) {
                     sansTf = sansTf
                 )
                 cursorY = marginTop + 8f
+                return c
             }
 
-            fun ensureSpace(neededHeight: Float, origPageHint: Int) {
-                if (canvas == null || cursorY + neededHeight > pageHeight - marginBottom) {
+            fun ensureSpace(neededHeight: Float, origPageHint: Int): Canvas {
+                val existing = activeCanvas
+                return if (existing == null || cursorY + neededHeight > pageHeight - marginBottom) {
                     startNewContentPage(origPageHint)
+                } else {
+                    existing
                 }
             }
 
+            fun currentCanvas(origPageHint: Int): Canvas =
+                activeCanvas ?: startNewContentPage(origPageHint)
+
             val sortedPages = options.pages.sortedBy { it.pageNumber }
+            var lastSectionId: String? = null
             sortedPages.forEachIndexed { pageIdx, entity ->
-                if (canvas == null) {
+                if (activeCanvas == null) {
                     startNewContentPage(entity.pageNumber)
                 } else if (pageIdx > 0) {
-                    // Add visual section break or start fresh page if near bottom
                     if (cursorY > pageHeight - marginBottom - 140f) {
                         startNewContentPage(entity.pageNumber)
                     } else {
@@ -148,9 +188,26 @@ class FrenchPdfExporter(private val context: Context) {
                     }
                 }
 
+                if (options.includedChapterTitles.isNotEmpty()) {
+                    val section = TreatiseCatalog.findSectionForPage(entity.pageNumber)
+                    if (section != null && section.id != lastSectionId) {
+                        lastSectionId = section.id
+                        val c = ensureSpace(46f, entity.pageNumber)
+                        drawChapterDividerBanner(
+                            canvas = c,
+                            titleFr = section.titleFr,
+                            pageRange = "pp. ${section.startPdfPage}–${section.endPdfPage}",
+                            headingTf = headingTf,
+                            sansTf = sansTf,
+                            y = cursorY
+                        )
+                        cursorY += 38f
+                    }
+                }
+
                 if (options.includeOriginalPageMarkers) {
-                    ensureSpace(34f, entity.pageNumber)
-                    drawSourcePageBadge(canvas!!, entity.pageNumber, entity.frenchTitle, sansTf, cursorY)
+                    val c = ensureSpace(34f, entity.pageNumber)
+                    drawSourcePageBadge(c, entity.pageNumber, entity.frenchTitle, sansTf, cursorY)
                     cursorY += 28f
                 }
 
@@ -174,18 +231,18 @@ class FrenchPdfExporter(private val context: Context) {
                                 this.color = color
                             }
                             val layout = buildStaticLayout(
-                                buildStyledText(block.text, paint.typeface),
+                                buildStyledText(block.text),
                                 paint,
                                 contentWidth
                             )
                             val extraKeepWithNext = if (blockIdx + 1 < blocks.size) 36f else 0f
-                            ensureSpace(layout.height + 18f + extraKeepWithNext, entity.pageNumber)
+                            val c = ensureSpace(layout.height + 18f + extraKeepWithNext, entity.pageNumber)
 
                             cursorY += if (block.level == 1) 8f else 5f
-                            canvas!!.save()
-                            canvas!!.translate(marginH, cursorY)
-                            layout.draw(canvas!!)
-                            canvas!!.restore()
+                            c.save()
+                            c.translate(marginH, cursorY)
+                            layout.draw(c)
+                            c.restore()
                             cursorY += layout.height.toFloat()
 
                             if (block.level == 1) {
@@ -194,7 +251,7 @@ class FrenchPdfExporter(private val context: Context) {
                                     this.color = goldColor
                                     strokeWidth = 1.4f
                                 }
-                                canvas!!.drawLine(
+                                c.drawLine(
                                     marginH,
                                     cursorY,
                                     marginH + 140f,
@@ -214,16 +271,16 @@ class FrenchPdfExporter(private val context: Context) {
                                 color = inkColor
                             }
                             val layout = buildStaticLayout(
-                                buildStyledText(block.text, bodyTf),
+                                buildStyledText(block.text),
                                 paint,
                                 contentWidth,
                                 lineSpacingMult = 1.32f
                             )
-                            ensureSpace(layout.height + 10f, entity.pageNumber)
-                            canvas!!.save()
-                            canvas!!.translate(marginH, cursorY)
-                            layout.draw(canvas!!)
-                            canvas!!.restore()
+                            val c = ensureSpace(layout.height + 10f, entity.pageNumber)
+                            c.save()
+                            c.translate(marginH, cursorY)
+                            layout.draw(c)
+                            c.restore()
                             cursorY += layout.height + 9f
                         }
 
@@ -236,16 +293,16 @@ class FrenchPdfExporter(private val context: Context) {
                             val joined = block.lines.joinToString("\n")
                             val quoteWidth = (contentWidth - 26).coerceAtLeast(100)
                             val layout = buildStaticLayout(
-                                buildStyledText(joined, paint.typeface),
+                                buildStyledText(joined),
                                 paint,
                                 quoteWidth,
                                 lineSpacingMult = 1.32f
                             )
                             val boxHeight = layout.height + 16f
-                            ensureSpace(boxHeight + 8f, entity.pageNumber)
+                            val c = ensureSpace(boxHeight + 8f, entity.pageNumber)
 
                             val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = parchmentTint }
-                            canvas!!.drawRect(
+                            c.drawRect(
                                 marginH,
                                 cursorY,
                                 marginH + contentWidth,
@@ -253,57 +310,33 @@ class FrenchPdfExporter(private val context: Context) {
                                 bgPaint
                             )
                             val barPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = goldColor }
-                            canvas!!.drawRect(
+                            c.drawRect(
                                 marginH,
                                 cursorY,
                                 marginH + 3.5f,
                                 cursorY + boxHeight,
                                 barPaint
                             )
-                            canvas!!.save()
-                            canvas!!.translate(marginH + 14f, cursorY + 8f)
-                            layout.draw(canvas!!)
-                            canvas!!.restore()
+                            c.save()
+                            c.translate(marginH + 14f, cursorY + 8f)
+                            layout.draw(c)
+                            c.restore()
                             cursorY += boxHeight + 9f
                         }
 
                         is FormattedBlock.Diagram -> {
-                            val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-                                typeface = monoTf
-                                textSize = 9.8f
-                                color = emeraldColor
-                            }
-                            val joined = block.lines.joinToString("\n")
-                            val diagWidth = (contentWidth - 24).coerceAtLeast(100)
-                            val layout = buildStaticLayout(joined, paint, diagWidth, lineSpacingMult = 1.25f)
-                            val boxHeight = layout.height + 16f
-                            ensureSpace(boxHeight + 8f, entity.pageNumber)
-
-                            val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = parchmentTint }
-                            val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                                style = Paint.Style.STROKE
-                                color = borderRuleColor
-                                strokeWidth = 0.9f
-                            }
-                            canvas!!.drawRect(
-                                marginH,
-                                cursorY,
-                                marginH + contentWidth,
-                                cursorY + boxHeight,
-                                bgPaint
+                            cursorY = drawDiagramBlock(
+                                diagram = block,
+                                startY = cursorY,
+                                headingTf = headingTf,
+                                bodyTf = bodyTf,
+                                sansTf = sansTf,
+                                monoTf = monoTf,
+                                ensurePageSpace = { needed ->
+                                    ensureSpace(needed, entity.pageNumber)
+                                }
                             )
-                            canvas!!.drawRect(
-                                marginH,
-                                cursorY,
-                                marginH + contentWidth,
-                                cursorY + boxHeight,
-                                strokePaint
-                            )
-                            canvas!!.save()
-                            canvas!!.translate(marginH + 12f, cursorY + 8f)
-                            layout.draw(canvas!!)
-                            canvas!!.restore()
-                            cursorY += boxHeight + 9f
+                            cursorY += 9f
                         }
 
                         is FormattedBlock.ListItem -> {
@@ -319,17 +352,17 @@ class FrenchPdfExporter(private val context: Context) {
                             }
                             val itemWidth = (contentWidth - 20).coerceAtLeast(100)
                             val layout = buildStaticLayout(
-                                buildStyledText(block.text, bodyTf),
+                                buildStyledText(block.text),
                                 textPaint,
                                 itemWidth,
                                 lineSpacingMult = 1.28f
                             )
-                            ensureSpace(layout.height + 6f, entity.pageNumber)
-                            canvas!!.drawText(block.marker, marginH + 2f, cursorY + 11f, markerPaint)
-                            canvas!!.save()
-                            canvas!!.translate(marginH + 18f, cursorY)
-                            layout.draw(canvas!!)
-                            canvas!!.restore()
+                            val c = ensureSpace(layout.height + 6f, entity.pageNumber)
+                            c.drawText(block.marker, marginH + 2f, cursorY + 11f, markerPaint)
+                            c.save()
+                            c.translate(marginH + 18f, cursorY)
+                            layout.draw(c)
+                            c.restore()
                             cursorY += layout.height + 5f
                         }
 
@@ -337,10 +370,9 @@ class FrenchPdfExporter(private val context: Context) {
                             cursorY = drawTable(
                                 table = block,
                                 startY = cursorY,
-                                origPageHint = entity.pageNumber,
                                 headerTf = sansTf,
                                 cellTf = bodyTf,
-                                getCanvas = { canvas!! },
+                                getCanvas = { currentCanvas(entity.pageNumber) },
                                 ensurePageSpace = { needed ->
                                     ensureSpace(needed, entity.pageNumber)
                                 },
@@ -353,12 +385,12 @@ class FrenchPdfExporter(private val context: Context) {
                         }
 
                         FormattedBlock.Divider -> {
-                            ensureSpace(14f, entity.pageNumber)
+                            val c = ensureSpace(14f, entity.pageNumber)
                             val rulePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                                 color = borderRuleColor
                                 strokeWidth = 0.8f
                             }
-                            canvas!!.drawLine(
+                            c.drawLine(
                                 marginH + 40f,
                                 cursorY + 5f,
                                 marginH + contentWidth - 40f,
@@ -431,7 +463,7 @@ class FrenchPdfExporter(private val context: Context) {
             color = goldColor
             letterSpacing = 0.14f
         }
-        val label = "TRADUCTION FRANÇAISE INTÉGRALE"
+        val label = "TRAITÉ COMPLET DE GÉOMANCIE"
         val labelW = labelPaint.measureText(label)
         canvas.drawText(label, cx - labelW / 2f, 235f, labelPaint)
 
@@ -473,32 +505,84 @@ class FrenchPdfExporter(private val context: Context) {
         val maxPage = options.pages.maxOf { it.pageNumber }
         val dateStr = SimpleDateFormat("dd MMMM yyyy", Locale.FRENCH).format(Date())
 
-        val metaY = pageHeight - 210f
+        val hasChapters = options.includedChapterTitles.isNotEmpty()
+        val chapterSummary = if (hasChapters) {
+            val preview = options.includedChapterTitles.take(4).joinToString(" • ")
+            val extra = if (options.includedChapterTitles.size > 4) {
+                " (+${options.includedChapterTitles.size - 4} autres)"
+            } else {
+                ""
+            }
+            "Chapitres (${options.includedChapterTitles.size}) : $preview$extra"
+        } else {
+            null
+        }
+        val boxHeight = if (hasChapters) 130f else 96f
+        val metaY = pageHeight - (if (hasChapters) 235f else 210f)
         val boxPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = parchmentTint }
-        canvas.drawRect(88f, metaY, pageWidth - 88f, metaY + 96f, boxPaint)
-        canvas.drawRect(88f, metaY, pageWidth - 88f, metaY + 96f, innerBorder)
+        canvas.drawRect(88f, metaY, pageWidth - 88f, metaY + boxHeight, boxPaint)
+        canvas.drawRect(88f, metaY, pageWidth - 88f, metaY + boxHeight, innerBorder)
 
         val metaPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = sansTf
-            textSize = 10.5f
+            textSize = 10.2f
             color = inkColor
         }
         val metaText = buildString {
-            appendLine("Pages originales incluses : $minPage à $maxPage (${options.pages.size} page(s) traduite(s))")
-            appendLine("Mise en forme : titres, vers, tableaux et schémas géomantiques préservés")
-            append("Édité le $dateStr via Al-Fuluk FR")
+            if (chapterSummary != null) {
+                appendLine(chapterSummary)
+            }
+            appendLine("Feuillets inclus : $minPage à $maxPage (${options.pages.size} feuillet(s))")
+            appendLine("Présentation : titres, vers, tableaux et figures tracées debout")
+            append("Édité le $dateStr — Cheikh Muḥammad ibn Shammās al-Baḥrī")
         }
         val metaLayout = buildStaticLayout(
             metaText,
             metaPaint,
             (pageWidth - 208),
             alignment = Layout.Alignment.ALIGN_CENTER,
-            lineSpacingMult = 1.4f
+            lineSpacingMult = 1.35f
         )
         canvas.save()
-        canvas.translate(104f, metaY + 20f)
+        canvas.translate(104f, metaY + 16f)
         metaLayout.draw(canvas)
         canvas.restore()
+    }
+
+    private fun drawChapterDividerBanner(
+        canvas: Canvas,
+        titleFr: String,
+        pageRange: String,
+        headingTf: Typeface,
+        sansTf: Typeface,
+        y: Float
+    ) {
+        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = parchmentTint }
+        val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            color = goldColor
+            strokeWidth = 1.1f
+        }
+        canvas.drawRect(marginH, y, marginH + contentWidth, y + 30f, bgPaint)
+        canvas.drawRect(marginH, y, marginH + contentWidth, y + 30f, borderPaint)
+
+        val accentPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = emeraldColor }
+        canvas.drawRect(marginH, y, marginH + 4f, y + 30f, accentPaint)
+
+        val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create(headingTf, Typeface.BOLD)
+            textSize = 11.2f
+            color = emeraldColor
+        }
+        val rangePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create(sansTf, Typeface.BOLD)
+            textSize = 8.8f
+            color = goldColor
+        }
+        val rangeW = rangePaint.measureText(pageRange)
+        val clipped = if (titleFr.length > 48) titleFr.take(45) + "…" else titleFr
+        canvas.drawText(clipped, marginH + 12f, y + 19f, titlePaint)
+        canvas.drawText(pageRange, marginH + contentWidth - 10f - rangeW, y + 19f, rangePaint)
     }
 
     private fun drawRunningHeaderAndFooter(
@@ -557,7 +641,6 @@ class FrenchPdfExporter(private val context: Context) {
     private fun drawTable(
         table: FormattedBlock.Table,
         startY: Float,
-        origPageHint: Int,
         headerTf: Typeface,
         cellTf: Typeface,
         getCanvas: () -> Canvas,
@@ -587,69 +670,504 @@ class FrenchPdfExporter(private val context: Context) {
             color = inkColor
         }
 
-        fun measureRow(cells: List<String>, paint: TextPaint): Pair<Float, List<StaticLayout>> {
+        fun measureRow(cells: List<String>, paint: TextPaint, allowGlyphs: Boolean): Pair<Float, List<MeasuredCell>> {
             val innerW = (colWidth - cellPadH * 2).toInt().coerceAtLeast(24)
-            val layouts = cells.map { cell ->
-                buildStaticLayout(buildStyledText(cell, paint.typeface), paint, innerW, lineSpacingMult = 1.2f)
+            val measured = cells.map { cell ->
+                val shape = if (allowGlyphs) GeomanticGlyphs.parseCellToken(cell) else null
+                if (shape != null) {
+                    MeasuredCell.GlyphCell(shape)
+                } else {
+                    MeasuredCell.TextCell(
+                        buildStaticLayout(buildStyledText(cell), paint, innerW, lineSpacingMult = 1.2f)
+                    )
+                }
             }
-            val maxH = (layouts.maxOfOrNull { it.height } ?: 14) + cellPadV * 2
-            return maxH to layouts
+            val maxH = (measured.maxOfOrNull { it.height } ?: 14f) + cellPadV * 2
+            return maxH to measured
+        }
+
+        fun drawUprightGlyph(canvas: Canvas, shape: GeomanticFigureShape, cellX: Float, cellY: Float, rowH: Float) {
+            val areaH = 34f
+            val areaW = 24f
+            drawElementalDotGlyph(
+                canvas = canvas,
+                shape = shape,
+                centerX = cellX + colWidth / 2f,
+                topY = cellY + (rowH - areaH) / 2f,
+                glyphW = areaW,
+                glyphH = areaH
+            )
         }
 
         fun renderRow(
             y: Float,
             rowH: Float,
-            layouts: List<StaticLayout>,
+            cells: List<MeasuredCell>,
             bgPaint: Paint?
         ) {
             val c = getCanvas()
             if (bgPaint != null) {
                 c.drawRect(marginH, y, marginH + contentWidth, y + rowH, bgPaint)
             }
-            layouts.forEachIndexed { idx, layout ->
+            cells.forEachIndexed { idx, cell ->
                 val x = marginH + idx * colWidth
                 c.drawRect(x, y, x + colWidth, y + rowH, borderPaint)
-                c.save()
-                c.translate(x + cellPadH, y + cellPadV)
-                layout.draw(c)
-                c.restore()
+                when (cell) {
+                    is MeasuredCell.TextCell -> {
+                        c.save()
+                        c.translate(x + cellPadH, y + cellPadV)
+                        cell.layout.draw(c)
+                        c.restore()
+                    }
+                    is MeasuredCell.GlyphCell -> {
+                        drawUprightGlyph(c, cell.shape, x, y, rowH)
+                    }
+                }
             }
         }
 
-        val (headerH, headerLayouts) = measureRow(table.headers, headerTextPaint)
+        val (headerH, headerCells) = measureRow(table.headers, headerTextPaint, allowGlyphs = false)
         ensurePageSpace(headerH + 24f)
         var curY = startY
         if (curY + headerH > pageHeight - marginBottom) {
             curY = startFreshPage()
         }
-        renderRow(curY, headerH, headerLayouts, headerBgPaint)
+        renderRow(curY, headerH, headerCells, headerBgPaint)
         curY += headerH
 
         table.rows.forEachIndexed { rowIdx, row ->
-            val (rowH, rowLayouts) = measureRow(row, cellTextPaint)
+            val (rowH, rowCells) = measureRow(row, cellTextPaint, allowGlyphs = true)
             if (curY + rowH > pageHeight - marginBottom) {
                 curY = startFreshPage()
-                renderRow(curY, headerH, headerLayouts, headerBgPaint)
+                renderRow(curY, headerH, headerCells, headerBgPaint)
                 curY += headerH
             }
             val bg = if (rowIdx % 2 == 1) altRowBgPaint else null
-            renderRow(curY, rowH, rowLayouts, bg)
+            renderRow(curY, rowH, rowCells, bg)
             curY += rowH
         }
         return curY
     }
 
-    private fun buildStyledText(text: String, baseTypeface: Typeface): CharSequence {
+    private fun drawElementalDotGlyph(
+        canvas: Canvas,
+        shape: GeomanticFigureShape,
+        centerX: Float,
+        topY: Float,
+        glyphW: Float,
+        glyphH: Float,
+        uniformColor: Int? = null
+    ) {
+        val stepY = glyphH / 4f
+        val dotRadius = minOf(glyphW * 0.145f, stepY * 0.30f).coerceAtLeast(1.8f)
+        val haloRadius = dotRadius * 1.62f
+        val pairOffset = (glyphW * 0.255f).coerceAtLeast(dotRadius * 1.65f)
+        val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+
+        shape.levelsOpen.forEachIndexed { idx, isOpen ->
+            val y = topY + stepY * (idx + 0.5f)
+            val color = uniformColor ?: elementColorRgb(idx)
+            val haloColor = withAlpha(color, 58)
+            if (isOpen) {
+                fillPaint.color = haloColor
+                canvas.drawCircle(centerX, y, haloRadius, fillPaint)
+                fillPaint.color = color
+                canvas.drawCircle(centerX, y, dotRadius, fillPaint)
+            } else {
+                val leftX = centerX - pairOffset
+                val rightX = centerX + pairOffset
+                fillPaint.color = haloColor
+                canvas.drawCircle(leftX, y, haloRadius, fillPaint)
+                canvas.drawCircle(rightX, y, haloRadius, fillPaint)
+                fillPaint.color = color
+                canvas.drawCircle(leftX, y, dotRadius, fillPaint)
+                canvas.drawCircle(rightX, y, dotRadius, fillPaint)
+            }
+        }
+    }
+
+    private fun drawDiagramBlock(
+        diagram: FormattedBlock.Diagram,
+        startY: Float,
+        headingTf: Typeface,
+        bodyTf: Typeface,
+        sansTf: Typeface,
+        monoTf: Typeface,
+        ensurePageSpace: (Float) -> Canvas
+    ): Float {
+        return when (val parsed = GeomanticGlyphs.parseDiagram(diagram.lines)) {
+            is ParsedGeomanticDiagram.Takht -> drawPdfTakht(parsed, startY, sansTf, ensurePageSpace)
+            is ParsedGeomanticDiagram.FigureGrid -> drawPdfFigureGrid(parsed, startY, sansTf, bodyTf, ensurePageSpace)
+            is ParsedGeomanticDiagram.SingleFigure -> drawPdfSingleFigure(parsed, startY, headingTf, bodyTf, ensurePageSpace)
+            is ParsedGeomanticDiagram.Raw -> {
+                val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+                    typeface = monoTf
+                    textSize = 9.8f
+                    color = emeraldColor
+                }
+                val joined = parsed.lines.joinToString("\n")
+                val diagWidth = (contentWidth - 24).coerceAtLeast(100)
+                val layout = buildStaticLayout(joined, paint, diagWidth, lineSpacingMult = 1.25f)
+                val boxHeight = layout.height + 16f
+                val neededTop = startY + boxHeight + 8f > pageHeight - marginBottom
+                val c = ensurePageSpace(boxHeight + 8f)
+                val topY = if (neededTop) marginTop + 8f else startY
+                val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = parchmentTint }
+                val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE
+                    color = borderRuleColor
+                    strokeWidth = 0.9f
+                }
+                c.drawRect(marginH, topY, marginH + contentWidth, topY + boxHeight, bgPaint)
+                c.drawRect(marginH, topY, marginH + contentWidth, topY + boxHeight, strokePaint)
+                c.save()
+                c.translate(marginH + 12f, topY + 8f)
+                layout.draw(c)
+                c.restore()
+                topY + boxHeight
+            }
+        }
+    }
+
+    private fun drawPdfTakht(
+        takht: ParsedGeomanticDiagram.Takht,
+        startY: Float,
+        sansTf: Typeface,
+        ensurePageSpace: (Float) -> Canvas
+    ): Float {
+        val headerH = 20f
+        val row1H = 54f
+        val row24H = 56f
+        val rowGap = 7f
+        val pad = 10f
+        val hasRow4 = takht.houses.any { it.houseNumber == 15 || it.houseNumber == 16 }
+        val totalH = pad * 2 + headerH + row1H + rowGap + row24H + rowGap + row24H +
+            (if (hasRow4) rowGap + row24H else 0f)
+
+        val neededTop = startY + totalH > pageHeight - marginBottom
+        val canvas = ensurePageSpace(totalH + 6f)
+        val topY = if (neededTop) marginTop + 8f else startY
+
+        val outerRect = RectF(marginH, topY, marginH + contentWidth, topY + totalH)
+        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = takhtBackdropTint }
+        val outerBorder = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            color = withAlpha(elementColorRgb(3), 100)
+            strokeWidth = 1.0f
+        }
+        canvas.drawRoundRect(outerRect, 10f, 10f, bgPaint)
+        canvas.drawRoundRect(outerRect, 10f, 10f, outerBorder)
+
+        val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create(sansTf, Typeface.BOLD)
+            textSize = 9.2f
+            color = inkColor
+        }
+        canvas.drawText("Thème du Takht (droite → gauche)", marginH + pad, topY + pad + 10f, titlePaint)
+
+        val houseMap = takht.houses.associateBy { it.houseNumber }
+        val innerLeft = marginH + pad
+        val innerW = contentWidth - pad * 2
+        var curY = topY + pad + headerH
+
+        // Tier 1: M8 .. M1 (8 equal cards, R -> L)
+        val gap1 = 4f
+        val cardW1 = (innerW - gap1 * 7f) / 8f
+        for (idx in 0 until 8) {
+            val houseNum = 8 - idx
+            houseMap[houseNum]?.let { house ->
+                val x = innerLeft + idx * (cardW1 + gap1)
+                drawPdfTakhtHouseCard(canvas, house, x, curY, cardW1, row1H, sansTf, compact = true)
+            }
+        }
+        curY += row1H + rowGap
+
+        // Tier 2: M12 .. M9 (4 wider cards spanning full inner width, R -> L)
+        val gap2 = 6f
+        val cardW2 = (innerW - gap2 * 3f) / 4f
+        for (idx in 0 until 4) {
+            val houseNum = 12 - idx
+            houseMap[houseNum]?.let { house ->
+                val x = innerLeft + idx * (cardW2 + gap2)
+                drawPdfTakhtHouseCard(canvas, house, x, curY, cardW2, row24H, sansTf, compact = false)
+            }
+        }
+        curY += row24H + rowGap
+
+        // Tier 3: M14, M13 (2 wide cards centered under M12..M9, R -> L)
+        val gap3 = 8f
+        val inset3 = innerW * 0.08f
+        val cardW3 = (innerW - inset3 * 2f - gap3) / 2f
+        for (idx in 0 until 2) {
+            val houseNum = 14 - idx
+            houseMap[houseNum]?.let { house ->
+                val x = innerLeft + inset3 + idx * (cardW3 + gap3)
+                drawPdfTakhtHouseCard(canvas, house, x, curY, cardW3, row24H, sansTf, compact = false)
+            }
+        }
+        curY += row24H + rowGap
+
+        // Tier 4 (8/4/2/2): M15 centered + M16 on right
+        if (hasRow4) {
+            val cardW4 = innerW * 0.235f
+            houseMap[15]?.let { m15 ->
+                val x15 = innerLeft + (innerW - cardW4) / 2f
+                drawPdfTakhtHouseCard(canvas, m15, x15, curY, cardW4, row24H, sansTf, compact = false)
+            }
+            houseMap[16]?.let { m16 ->
+                val x16 = innerLeft + innerW - cardW4 - innerW * 0.055f
+                drawPdfTakhtHouseCard(canvas, m16, x16, curY, cardW4, row24H, sansTf, compact = false)
+            }
+        }
+
+        return topY + totalH
+    }
+
+    private fun drawPdfTakhtHouseCard(
+        canvas: Canvas,
+        house: TakhtHouse,
+        x: Float,
+        y: Float,
+        w: Float,
+        h: Float,
+        sansTf: Typeface,
+        compact: Boolean
+    ) {
+        val restingElement = GeomanticGlyphs.restingElementForHouse(
+            house.houseNumber,
+            TakhtTaskinType.HURUF
+        )
+        val houseElemColor = elementColor(restingElement)
+        val occupyingElement = house.canonicalFigure?.primaryElement ?: restingElement
+        val figElemColor = elementColor(occupyingElement)
+
+        val rect = RectF(x, y, x + w, y + h)
+        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = composite28PercentOverCard(houseElemColor)
+        }
+        val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            color = withAlpha(houseElemColor, 140)
+            strokeWidth = 0.85f
+        }
+        canvas.drawRoundRect(rect, 6f, 6f, bgPaint)
+        canvas.drawRoundRect(rect, 6f, 6f, borderPaint)
+
+        val numPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create(sansTf, Typeface.BOLD)
+            textSize = if (compact) 7.5f else 8.5f
+            color = houseElemColor
+        }
+        val numText = "M${house.houseNumber}"
+        val numW = numPaint.measureText(numText)
+        canvas.drawText(numText, x + (w - numW) / 2f, y + 11f, numPaint)
+
+        drawElementalDotGlyph(
+            canvas = canvas,
+            shape = house.shape,
+            centerX = x + w / 2f,
+            topY = y + 14f,
+            glyphW = if (compact) 16f else 22f,
+            glyphH = if (compact) 25f else 28f,
+            uniformColor = figElemColor
+        )
+
+        val namePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create(sansTf, Typeface.BOLD)
+            textSize = if (compact) 6.6f else 8.0f
+            color = figElemColor
+        }
+        val maxNameChars = if (compact) 8 else 14
+        val nameText = if (house.figureName.length > maxNameChars) {
+            house.figureName.take(maxNameChars - 1) + "…"
+        } else {
+            house.figureName
+        }
+        val nameW = namePaint.measureText(nameText)
+        canvas.drawText(nameText, x + (w - nameW) / 2f, y + h - 4.5f, namePaint)
+    }
+
+    private fun drawPdfFigureGrid(
+        grid: ParsedGeomanticDiagram.FigureGrid,
+        startY: Float,
+        sansTf: Typeface,
+        bodyTf: Typeface,
+        ensurePageSpace: (Float) -> Canvas
+    ): Float {
+        val rows = grid.figures.chunked(4)
+        val pad = 10f
+        val gap = 7f
+        val cardH = 68f
+        val totalH = pad * 2 + rows.size * cardH + (rows.size - 1).coerceAtLeast(0) * gap
+
+        val neededTop = startY + totalH > pageHeight - marginBottom
+        val canvas = ensurePageSpace(totalH + 6f)
+        val topY = if (neededTop) marginTop + 8f else startY
+
+        val outerRect = RectF(marginH, topY, marginH + contentWidth, topY + totalH)
+        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = takhtBackdropTint }
+        val outerBorder = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            color = withAlpha(elementColorRgb(3), 100)
+            strokeWidth = 1.0f
+        }
+        canvas.drawRoundRect(outerRect, 10f, 10f, bgPaint)
+        canvas.drawRoundRect(outerRect, 10f, 10f, outerBorder)
+
+        val innerLeft = marginH + pad
+        val innerW = contentWidth - pad * 2
+        val cardW = (innerW - gap * 3f) / 4f
+
+        rows.forEachIndexed { rIdx, rowItems ->
+            val rowY = topY + pad + rIdx * (cardH + gap)
+            rowItems.forEachIndexed { cIdx, item ->
+                val x = innerLeft + cIdx * (cardW + gap)
+                val accent = elementColor(item.canonicalFigure?.primaryElement ?: GeomanticElement.TERRE)
+                val cardRect = RectF(x, rowY, x + cardW, rowY + cardH)
+                val cardBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = composite28PercentOverCard(accent) }
+                val cardBorder = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE
+                    color = withAlpha(accent, 130)
+                    strokeWidth = 0.85f
+                }
+                canvas.drawRoundRect(cardRect, 7f, 7f, cardBg)
+                canvas.drawRoundRect(cardRect, 7f, 7f, cardBorder)
+
+                val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+                    typeface = Typeface.create(sansTf, Typeface.BOLD)
+                    textSize = 8.0f
+                    color = accent
+                }
+                val titleText = item.rankNumber?.let { "$it. ${item.label}" } ?: item.label
+                val clippedTitle = if (titleText.length > 16) titleText.take(15) + "…" else titleText
+                val tw = titlePaint.measureText(clippedTitle)
+                canvas.drawText(clippedTitle, x + (cardW - tw) / 2f, rowY + 12f, titlePaint)
+
+                drawElementalDotGlyph(
+                    canvas = canvas,
+                    shape = item.shape,
+                    centerX = x + cardW / 2f,
+                    topY = rowY + 16f,
+                    glyphW = 24f,
+                    glyphH = 34f,
+                    uniformColor = accent
+                )
+
+                val sub = item.canonicalFigure?.arabicTranslit.orEmpty()
+                if (sub.isNotBlank()) {
+                    val subPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+                        typeface = Typeface.create(bodyTf, Typeface.ITALIC)
+                        textSize = 7.0f
+                        color = mutedColor
+                    }
+                    val clippedSub = if (sub.length > 18) sub.take(17) + "…" else sub
+                    val sw = subPaint.measureText(clippedSub)
+                    canvas.drawText(clippedSub, x + (cardW - sw) / 2f, rowY + cardH - 5f, subPaint)
+                }
+            }
+        }
+        return topY + totalH
+    }
+
+    private fun drawPdfSingleFigure(
+        figure: ParsedGeomanticDiagram.SingleFigure,
+        startY: Float,
+        headingTf: Typeface,
+        bodyTf: Typeface,
+        ensurePageSpace: (Float) -> Canvas
+    ): Float {
+        val boxH = 74f
+        val neededTop = startY + boxH > pageHeight - marginBottom
+        val canvas = ensurePageSpace(boxH + 6f)
+        val topY = if (neededTop) marginTop + 8f else startY
+
+        val canonical = figure.canonicalFigure
+        val accent = elementColor(canonical?.primaryElement ?: GeomanticElement.TERRE)
+
+        val rect = RectF(marginH, topY, marginH + contentWidth, topY + boxH)
+        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = takhtCardTint }
+        val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            color = withAlpha(accent, 120)
+            strokeWidth = 0.95f
+        }
+        canvas.drawRoundRect(rect, 9f, 9f, bgPaint)
+        canvas.drawRoundRect(rect, 9f, 9f, borderPaint)
+
+        val glyphBoxRect = RectF(marginH + 10f, topY + 9f, marginH + 54f, topY + boxH - 9f)
+        val glyphBoxBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = takhtBackdropTint }
+        canvas.drawRoundRect(glyphBoxRect, 7f, 7f, glyphBoxBg)
+
+        drawElementalDotGlyph(
+            canvas = canvas,
+            shape = figure.shape,
+            centerX = marginH + 32f,
+            topY = topY + 13f,
+            glyphW = 28f,
+            glyphH = boxH - 26f
+        )
+
+        val textStartX = marginH + 68f
+        val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create(headingTf, Typeface.BOLD)
+            textSize = 11.2f
+            color = accent
+        }
+        val heading = when {
+            canonical != null -> "${canonical.westAfricanName} · ${canonical.arabicTranslit}"
+            !figure.headerLabel.isNullOrBlank() -> figure.headerLabel
+            else -> "Figure tracée debout"
+        }
+        canvas.drawText(heading, textStartX, topY + 20f, titlePaint)
+
+        val rankPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = bodyTf
+            textSize = 8.9f
+            color = inkColor
+        }
+        val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+        figure.rankLines.forEachIndexed { idx, line ->
+            val ry = topY + 33f + idx * 10.5f
+            dotPaint.color = elementColor(line.element)
+            canvas.drawCircle(textStartX + 3f, ry - 3f, 2.5f, dotPaint)
+            canvas.drawText(line.annotation, textStartX + 11f, ry, rankPaint)
+        }
+
+        return topY + boxH
+    }
+
+    private fun buildStyledText(text: String): CharSequence {
         val segments = MarkdownDocumentParser.parseInlineSegments(text)
         val ssb = SpannableStringBuilder()
         for (seg in segments) {
             val start = ssb.length
             ssb.append(seg.text)
             val end = ssb.length
-            if (seg.isBold) {
-                ssb.setSpan(StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            } else if (seg.isItalic) {
-                ssb.setSpan(StyleSpan(Typeface.ITALIC), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            when {
+                seg.isBold && seg.isItalic -> ssb.setSpan(
+                    StyleSpan(Typeface.BOLD_ITALIC),
+                    start,
+                    end,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                seg.isBold -> ssb.setSpan(
+                    StyleSpan(Typeface.BOLD),
+                    start,
+                    end,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                seg.isItalic -> ssb.setSpan(
+                    StyleSpan(Typeface.ITALIC),
+                    start,
+                    end,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                seg.isCode -> ssb.setSpan(
+                    TypefaceSpan("monospace"),
+                    start,
+                    end,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
             }
         }
         return ssb
@@ -668,5 +1186,17 @@ class FrenchPdfExporter(private val context: Context) {
             .setLineSpacing(0f, lineSpacingMult)
             .setIncludePad(false)
             .build()
+    }
+
+    private sealed interface MeasuredCell {
+        val height: Float
+
+        data class TextCell(val layout: StaticLayout) : MeasuredCell {
+            override val height: Float get() = layout.height.toFloat()
+        }
+
+        data class GlyphCell(val shape: GeomanticFigureShape) : MeasuredCell {
+            override val height: Float = 36f
+        }
     }
 }

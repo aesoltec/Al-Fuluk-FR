@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import android.graphics.Bitmap
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -27,12 +28,16 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Bookmarks
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
@@ -56,7 +61,11 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -77,19 +86,30 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.local.BookmarkEntity
+import com.example.data.local.BookmarkType
 import com.example.data.local.TranslatedPageEntity
+import com.example.data.model.BookSection
 import com.example.data.model.TreatiseCatalog
 import com.example.data.model.ViewMode
+import com.example.data.model.calculateChapterScrollProgress
+import com.example.ui.ArabicAudioStatus
+import com.example.ui.ArabicAudioUiState
 import com.example.ui.BatchTranslationProgress
 import com.example.ui.MainUiState
 import com.example.ui.PageBitmapState
 import com.example.ui.PageTranslationState
+import com.example.ui.components.AddBookmarkDialog
+import com.example.ui.components.ArabicAudioCompanionBar
+import com.example.ui.components.BookmarksDrawerSheet
+import com.example.ui.components.ChapterScrollProgressBar
 import com.example.ui.components.FormattedFrenchContent
 
 @Composable
 fun ReaderScreen(
     uiState: MainUiState,
     cachedPage: TranslatedPageEntity?,
+    bookmarks: List<BookmarkEntity> = emptyList(),
     onSetViewMode: (ViewMode) -> Unit,
     onPreviousPage: () -> Unit,
     onNextPage: () -> Unit,
@@ -101,15 +121,73 @@ fun ReaderScreen(
     onClearBatchError: () -> Unit,
     onToggleAutoTranslate: () -> Unit,
     onToggleFavorite: () -> Unit,
+    onSavePassageBookmark: (pageNumber: Int, title: String, excerpt: String, note: String) -> Unit = { _, _, _, _ -> },
+    onSaveChapterBookmark: (section: BookSection, note: String) -> Unit = { _, _ -> },
+    onOpenBookmark: (BookmarkEntity) -> Unit = {},
+    onDeleteBookmark: (BookmarkEntity) -> Unit = {},
     onOpenExternalPdf: () -> Unit,
     onExportCurrentPagePdf: () -> Unit,
     fontScale: Float = 1.0f,
+    arabicAudioState: ArabicAudioUiState = ArabicAudioUiState(),
+    onToggleArabicAudio: () -> Unit = {},
+    onStopArabicAudio: () -> Unit = {},
+    onSelectArabicSpeechRate: (Float) -> Unit = {},
+    onDismissArabicAudioError: () -> Unit = {},
+    onOpenTtsSettings: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val doc = uiState.activeDocument
+    val currentSection = if (doc?.isBundledTreatise == true) {
+        TreatiseCatalog.findSectionForPage(uiState.currentPage)
+    } else {
+        null
+    }
+    val isCurrentPageBookmarked = remember(bookmarks, doc?.id, uiState.currentPage, currentSection?.id, cachedPage?.isFavorite) {
+        cachedPage?.isFavorite == true || bookmarks.any { b ->
+            b.documentId == doc?.id && (
+                (b.bookmarkType == BookmarkType.PASSAGE && b.pageNumber == uiState.currentPage) ||
+                    (b.bookmarkType == BookmarkType.CHAPTER && currentSection != null && b.chapterId == currentSection.id)
+                )
+        }
+    }
     var showJumpDialog by remember { mutableStateOf(false) }
     var showBatchDialog by remember { mutableStateOf(false) }
+    var showAddBookmarkDialog by remember { mutableStateOf(false) }
+    var showBookmarksSheet by remember { mutableStateOf(false) }
+
+    val translationScrollState = rememberScrollState()
+    LaunchedEffect(uiState.currentPage) {
+        translationScrollState.scrollTo(0)
+    }
+
+    val isScrollableContentVisible = uiState.viewMode != ViewMode.ORIGINAL && (
+        cachedPage != null ||
+            (uiState.translationState is PageTranslationState.Translating &&
+                uiState.translationState.partialMarkdown.isNotBlank())
+        )
+    val chapterProgress by remember(
+        uiState.currentPage,
+        doc?.pageCount,
+        doc?.title,
+        currentSection,
+        isScrollableContentVisible,
+        uiState.viewMode,
+        translationScrollState
+    ) {
+        derivedStateOf {
+            calculateChapterScrollProgress(
+                currentPage = uiState.currentPage,
+                totalDocumentPages = doc?.pageCount ?: 1,
+                currentSection = currentSection,
+                documentTitle = doc?.title ?: "",
+                scrollValue = translationScrollState.value,
+                scrollMaxValue = translationScrollState.maxValue,
+                hasScrollableText = isScrollableContentVisible,
+                isOriginalOnlyMode = uiState.viewMode == ViewMode.ORIGINAL
+            )
+        }
+    }
 
     Column(
         modifier = modifier
@@ -148,6 +226,39 @@ fun ReaderScreen(
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                IconButton(
+                    onClick = { showBookmarksSheet = true },
+                    modifier = Modifier.testTag("open_bookmarks_sheet_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Bookmarks,
+                        contentDescription = stringResource(R.string.action_open_bookmarks),
+                        tint = if (bookmarks.isNotEmpty()) {
+                            MaterialTheme.colorScheme.secondary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
+                }
+                IconButton(
+                    onClick = { showAddBookmarkDialog = true },
+                    enabled = doc != null,
+                    modifier = Modifier.testTag("add_bookmark_header_button")
+                ) {
+                    Icon(
+                        imageVector = if (isCurrentPageBookmarked) {
+                            Icons.Default.Bookmark
+                        } else {
+                            Icons.Default.BookmarkAdd
+                        },
+                        contentDescription = stringResource(R.string.action_add_favorite),
+                        tint = if (isCurrentPageBookmarked) {
+                            MaterialTheme.colorScheme.secondary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
+                }
                 IconButton(
                     onClick = onOpenExternalPdf,
                     modifier = Modifier.testTag("open_pdf_button")
@@ -189,6 +300,9 @@ fun ReaderScreen(
             }
         }
 
+        // Visual chapter reading progress indicator based on scroll position
+        ChapterScrollProgressBar(progress = chapterProgress)
+
         // View mode switcher + Auto-translation toggle
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -227,6 +341,17 @@ fun ReaderScreen(
                 modifier = Modifier.testTag("auto_translate_chip")
             )
         }
+
+        // Arabic TextToSpeech companion bar (visible while extracting, speaking, paused, errored, or cached)
+        ArabicAudioCompanionBar(
+            audioState = arabicAudioState,
+            currentPage = uiState.currentPage,
+            onPlayOrPause = onToggleArabicAudio,
+            onStop = onStopArabicAudio,
+            onSelectSpeechRate = onSelectArabicSpeechRate,
+            onOpenTtsSettings = onOpenTtsSettings,
+            onDismissError = onDismissArabicAudioError
+        )
 
         // Batch translation progress banner if active
         uiState.batchProgress?.let { progress ->
@@ -282,6 +407,7 @@ fun ReaderScreen(
                         cachedPage = cachedPage,
                         translationState = uiState.translationState,
                         fontScale = fontScale,
+                        scrollState = translationScrollState,
                         onTranslatePage = onTranslatePage,
                         onCancelTranslation = onCancelTranslation,
                         onToggleFavorite = onToggleFavorite,
@@ -308,6 +434,7 @@ fun ReaderScreen(
                                 cachedPage = cachedPage,
                                 translationState = uiState.translationState,
                                 fontScale = fontScale,
+                                scrollState = translationScrollState,
                                 onTranslatePage = onTranslatePage,
                                 onCancelTranslation = onCancelTranslation,
                                 onToggleFavorite = onToggleFavorite,
@@ -334,6 +461,7 @@ fun ReaderScreen(
                                 cachedPage = cachedPage,
                                 translationState = uiState.translationState,
                                 fontScale = fontScale,
+                                scrollState = translationScrollState,
                                 onTranslatePage = onTranslatePage,
                                 onCancelTranslation = onCancelTranslation,
                                 onToggleFavorite = onToggleFavorite,
@@ -397,47 +525,92 @@ fun ReaderScreen(
                     }
                 }
 
-                when (uiState.translationState) {
-                    is PageTranslationState.Translating -> {
-                        OutlinedButton(
-                            onClick = onCancelTranslation,
-                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
-                            modifier = Modifier.testTag("cancel_translation_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = null,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    val isSpeakingCurrent = arabicAudioState.status is ArabicAudioStatus.Speaking &&
+                        arabicAudioState.activePageNumber == uiState.currentPage
+                    val isPreparingCurrent = arabicAudioState.status is ArabicAudioStatus.PreparingArabic &&
+                        arabicAudioState.activePageNumber == uiState.currentPage
+                    FilledTonalIconButton(
+                        onClick = onToggleArabicAudio,
+                        enabled = doc != null && !isPreparingCurrent,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = if (isSpeakingCurrent) {
+                                MaterialTheme.colorScheme.secondaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.surfaceContainerHigh
+                            },
+                            contentColor = if (isSpeakingCurrent) {
+                                MaterialTheme.colorScheme.onSecondaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.primary
+                            }
+                        ),
+                        modifier = Modifier.testTag("toggle_arabic_tts_button")
+                    ) {
+                        if (isPreparingCurrent) {
+                            CircularProgressIndicator(
+                                strokeWidth = 2.dp,
                                 modifier = Modifier.size(18.dp)
                             )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.action_cancel))
+                        } else {
+                            Icon(
+                                imageVector = if (isSpeakingCurrent) {
+                                    Icons.Default.Pause
+                                } else {
+                                    Icons.AutoMirrored.Filled.VolumeUp
+                                },
+                                contentDescription = stringResource(
+                                    if (isSpeakingCurrent) R.string.audio_pause else R.string.audio_listen_arabic
+                                )
+                            )
                         }
                     }
 
-                    else -> {
-                        Button(
-                            onClick = onTranslatePage,
-                            enabled = doc != null,
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                            modifier = Modifier.testTag("translate_page_button")
-                        ) {
-                            Icon(
-                                imageVector = if (cachedPage == null) {
-                                    Icons.Default.Translate
-                                } else {
-                                    Icons.Default.Refresh
-                                },
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = if (cachedPage == null) {
-                                    "Traduire"
-                                } else {
-                                    stringResource(R.string.action_retranslate_page)
-                                }
-                            )
+                    when (uiState.translationState) {
+                        is PageTranslationState.Translating -> {
+                            OutlinedButton(
+                                onClick = onCancelTranslation,
+                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+                                modifier = Modifier.testTag("cancel_translation_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(stringResource(R.string.action_cancel))
+                            }
+                        }
+
+                        else -> {
+                            Button(
+                                onClick = onTranslatePage,
+                                enabled = doc != null,
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                                modifier = Modifier.testTag("translate_page_button")
+                            ) {
+                                Icon(
+                                    imageVector = if (cachedPage == null) {
+                                        Icons.Default.Translate
+                                    } else {
+                                        Icons.Default.Refresh
+                                    },
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = if (cachedPage == null) {
+                                        "Traduire"
+                                    } else {
+                                        stringResource(R.string.action_retranslate_page)
+                                    }
+                                )
+                            }
                         }
                     }
                 }
@@ -466,6 +639,33 @@ fun ReaderScreen(
                 onTranslateRange(from, to)
             },
             onDismiss = { showBatchDialog = false }
+        )
+    }
+
+    if (showAddBookmarkDialog && doc != null) {
+        AddBookmarkDialog(
+            pageNumber = uiState.currentPage,
+            cachedPage = cachedPage,
+            currentSection = currentSection,
+            onSavePassage = { title, excerpt, note ->
+                showAddBookmarkDialog = false
+                onSavePassageBookmark(uiState.currentPage, title, excerpt, note)
+            },
+            onSaveChapter = { section, note ->
+                showAddBookmarkDialog = false
+                onSaveChapterBookmark(section, note)
+            },
+            onDismiss = { showAddBookmarkDialog = false }
+        )
+    }
+
+    if (showBookmarksSheet) {
+        BookmarksDrawerSheet(
+            bookmarks = bookmarks,
+            onOpenBookmark = onOpenBookmark,
+            onDeleteBookmark = onDeleteBookmark,
+            onAddCurrentBookmark = { showAddBookmarkDialog = true },
+            onDismiss = { showBookmarksSheet = false }
         )
     }
 }
@@ -600,6 +800,7 @@ private fun FrenchTranslationCard(
     cachedPage: TranslatedPageEntity?,
     translationState: PageTranslationState,
     fontScale: Float,
+    scrollState: ScrollState,
     onTranslatePage: () -> Unit,
     onCancelTranslation: () -> Unit,
     onToggleFavorite: () -> Unit,
@@ -694,7 +895,7 @@ private fun FrenchTranslationCard(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .padding(16.dp)
             ) {
                 when {

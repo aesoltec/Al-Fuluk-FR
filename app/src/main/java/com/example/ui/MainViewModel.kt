@@ -7,14 +7,19 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.ai.TranslationRepository
+import com.example.data.audio.ArabicTtsController
+import com.example.data.audio.ArabicTtsEngineState
 import com.example.data.export.FrenchPdfExporter
 import com.example.data.export.PdfExportOptions
 import com.example.data.export.PdfExportResult
 import com.example.data.local.AppDatabase
+import com.example.data.local.BookmarkEntity
 import com.example.data.local.TranslatedPageEntity
 import com.example.data.local.TranslationHistoryEntryEntity
 import com.example.data.local.TranslationHistoryRepository
+import com.example.data.local.VerifiedTreatiseLoader
 import com.example.data.model.ActiveDocument
+import com.example.data.model.BookSection
 import com.example.data.model.ExportScope
 import com.example.data.model.MainTab
 import com.example.data.model.TreatiseCatalog
@@ -24,6 +29,7 @@ import com.example.data.preferences.ReaderPreferences
 import com.example.data.preferences.ReaderPreferencesRepository
 import java.io.File
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,9 +38,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 sealed interface PageBitmapState {
     data object Loading : PageBitmapState
@@ -75,7 +83,35 @@ data class MainUiState(
     val batchProgress: BatchTranslationProgress? = null,
     val batchError: String? = null,
     val autoTranslateEnabled: Boolean = true,
-    val exportState: ExportUiState = ExportUiState.Idle
+    val exportState: ExportUiState = ExportUiState.Idle,
+    val searchQuery: String = "",
+    val selectedChapterFilterId: String? = null
+)
+
+sealed interface ArabicAudioStatus {
+    data object Idle : ArabicAudioStatus
+    data class PreparingArabic(val pageNumber: Int) : ArabicAudioStatus
+    data class Speaking(
+        val pageNumber: Int,
+        val chunkIndex: Int,
+        val totalChunks: Int
+    ) : ArabicAudioStatus
+    data class Paused(
+        val pageNumber: Int,
+        val chunkIndex: Int,
+        val totalChunks: Int
+    ) : ArabicAudioStatus
+    data class Error(
+        val message: String,
+        val isMissingArabicVoice: Boolean = false
+    ) : ArabicAudioStatus
+}
+
+data class ArabicAudioUiState(
+    val status: ArabicAudioStatus = ArabicAudioStatus.Idle,
+    val activePageNumber: Int? = null,
+    val speechRate: Float = 1.0f,
+    val hasCachedArabicForCurrentPage: Boolean = false
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -84,10 +120,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val historyRepository = AppDatabase.getInstance(application).let { db ->
         TranslationHistoryRepository(
             pageDao = db.translatedPageDao(),
-            historyDao = db.translationHistoryDao()
+            historyDao = db.translationHistoryDao(),
+            bookmarkDao = db.bookmarkDao(),
+            arabicPageTextDao = db.arabicPageTextDao()
         )
     }
     private val translationRepo = TranslationRepository()
+    private val arabicTtsController = ArabicTtsController(application)
     private val pdfExporter = FrenchPdfExporter(application)
     private val preferencesRepo = ReaderPreferencesRepository(application)
 
@@ -118,6 +157,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             initialValue = emptyList()
         )
 
+    val bookmarks: StateFlow<List<BookmarkEntity>> =
+        (historyRepository.allBookmarks ?: MutableStateFlow(emptyList())).stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList()
+        )
+
     val currentPageTranslation: StateFlow<TranslatedPageEntity?> = combine(
         _uiState,
         _translatedPages
@@ -129,12 +175,70 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         initialValue = null
     )
 
+    private val _extractingArabicPage = MutableStateFlow<Int?>(null)
+    private val _arabicAudioError = MutableStateFlow<Pair<String, Boolean>?>(null)
+    private val _cachedArabicPages = MutableStateFlow<Set<Int>>(emptySet())
+
+    val arabicAudioState: StateFlow<ArabicAudioUiState> = combine(
+        arabicTtsController.state,
+        _uiState,
+        _extractingArabicPage,
+        _arabicAudioError,
+        _cachedArabicPages
+    ) { ttsState: ArabicTtsEngineState,
+        ui: MainUiState,
+        extractingPage: Int?,
+        manualError: Pair<String, Boolean>?,
+        cachedPages: Set<Int> ->
+        val status: ArabicAudioStatus = when {
+            extractingPage != null -> ArabicAudioStatus.PreparingArabic(extractingPage)
+            manualError != null -> ArabicAudioStatus.Error(manualError.first, manualError.second)
+            ttsState.errorMessage != null -> ArabicAudioStatus.Error(
+                message = ttsState.errorMessage,
+                isMissingArabicVoice = ttsState.isMissingVoiceData
+            )
+            ttsState.isSpeaking && ttsState.activePageNumber != null -> ArabicAudioStatus.Speaking(
+                pageNumber = ttsState.activePageNumber,
+                chunkIndex = ttsState.currentChunkIndex,
+                totalChunks = ttsState.totalChunks
+            )
+            ttsState.isPaused && ttsState.activePageNumber != null -> ArabicAudioStatus.Paused(
+                pageNumber = ttsState.activePageNumber,
+                chunkIndex = ttsState.currentChunkIndex,
+                totalChunks = ttsState.totalChunks
+            )
+            else -> ArabicAudioStatus.Idle
+        }
+        ArabicAudioUiState(
+            status = status,
+            activePageNumber = extractingPage ?: ttsState.activePageNumber,
+            speechRate = ttsState.speechRate,
+            hasCachedArabicForCurrentPage = ui.currentPage in cachedPages
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = ArabicAudioUiState()
+    )
+
     private var documentObserverJob: Job? = null
+    private var arabicObserverJob: Job? = null
+    private var arabicExtractionJob: Job? = null
     private var renderJob: Job? = null
     private var singleTranslationJob: Job? = null
+    private var autoTranslateCheckJob: Job? = null
     private var batchTranslationJob: Job? = null
+    private var seedBundledJob: Job? = null
 
     init {
+        viewModelScope.launch {
+            preferencesRepo.preferences.collectLatest { prefs ->
+                _uiState.update { it.copy(autoTranslateEnabled = prefs.autoTranslateEnabled) }
+                if (kotlin.math.abs(arabicTtsController.state.value.speechRate - prefs.arabicSpeechRate) > 0.01f) {
+                    arabicTtsController.setSpeechRate(prefs.arabicSpeechRate)
+                }
+            }
+        }
         openBundledTreatise()
     }
 
@@ -178,12 +282,26 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun activateDocument(doc: ActiveDocument, initialPage: Int) {
         singleTranslationJob?.cancel()
+        autoTranslateCheckJob?.cancel()
         batchTranslationJob?.cancel()
+        seedBundledJob?.cancel()
+        arabicExtractionJob?.cancel()
+        _extractingArabicPage.value = null
+        _arabicAudioError.value = null
+        arabicTtsController.stop()
 
         documentObserverJob?.cancel()
         documentObserverJob = viewModelScope.launch {
             historyRepository.observePagesForDocument(doc.id).collectLatest { pages ->
                 _translatedPages.value = pages
+            }
+        }
+
+        arabicObserverJob?.cancel()
+        _cachedArabicPages.value = emptySet()
+        arabicObserverJob = viewModelScope.launch {
+            historyRepository.observeArabicTextsForDocument(doc.id)?.collectLatest { items ->
+                _cachedArabicPages.value = items.map { it.pageNumber }.toSet()
             }
         }
 
@@ -196,15 +314,49 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 currentPage = clampedPage,
                 translationState = PageTranslationState.Idle,
                 batchProgress = null,
-                batchError = null
+                batchError = null,
+                selectedChapterFilterId = if (doc.isBundledTreatise) it.selectedChapterFilterId else null
             )
         }
         loadPageBitmap(doc, clampedPage)
-        maybeAutoTranslate(doc, clampedPage)
+
+        if (doc.isBundledTreatise) {
+            seedBundledJob = viewModelScope.launch {
+                try {
+                    val prefs = preferencesRepo.preferences.first()
+                    val firstCached = historyRepository.getCachedPage(doc.id, 1)
+                    if (prefs.verifiedSeedVersion < ReaderPreferences.CURRENT_VERIFIED_SEED_VERSION || firstCached == null) {
+                        val verifiedPages = withContext(Dispatchers.IO) {
+                            VerifiedTreatiseLoader.loadBundledPages(getApplication<Application>().assets)
+                        }
+                        historyRepository.seedVerifiedBundledPages(doc, verifiedPages)
+                        preferencesRepo.setVerifiedSeedVersion(ReaderPreferences.CURRENT_VERIFIED_SEED_VERSION)
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.e("AlFulukSeed", "Failed to seed verified treatise pages", e)
+                }
+                val active = _uiState.value.activeDocument
+                if (active?.id == doc.id) {
+                    maybeAutoTranslate(active, _uiState.value.currentPage)
+                }
+            }
+        } else {
+            maybeAutoTranslate(doc, clampedPage)
+        }
     }
 
     fun selectTab(tab: MainTab) {
         _uiState.update { it.copy(currentTab = tab) }
+    }
+
+    fun updateSearchQuery(query: String) {
+        _uiState.update { it.copy(searchQuery = query) }
+    }
+
+    fun selectChapterFilter(chapterId: String?) {
+        _uiState.update { it.copy(selectedChapterFilterId = chapterId) }
     }
 
     fun setViewMode(mode: ViewMode) {
@@ -232,6 +384,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleAutoTranslate() {
         val next = !_uiState.value.autoTranslateEnabled
         _uiState.update { it.copy(autoTranslateEnabled = next) }
+        viewModelScope.launch {
+            preferencesRepo.setAutoTranslateEnabled(next)
+        }
         val doc = _uiState.value.activeDocument
         if (next && doc != null) {
             maybeAutoTranslate(doc, _uiState.value.currentPage)
@@ -243,32 +398,45 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val clamped = pageNumber.coerceIn(1, doc.pageCount.coerceAtLeast(1))
         if (clamped == _uiState.value.currentPage && !switchToReader) return
 
-        if (clamped != _uiState.value.currentPage) {
+        val pageChanged = clamped != _uiState.value.currentPage
+        if (pageChanged) {
             singleTranslationJob?.cancel()
+            autoTranslateCheckJob?.cancel()
+            arabicExtractionJob?.cancel()
+            _extractingArabicPage.value = null
+            _arabicAudioError.value = null
+            arabicTtsController.stop()
         }
         _uiState.update {
             it.copy(
                 currentPage = clamped,
                 currentTab = if (switchToReader) MainTab.READER else it.currentTab,
-                translationState = if (clamped != it.currentPage) {
+                translationState = if (pageChanged) {
                     PageTranslationState.Idle
                 } else {
                     it.translationState
                 }
             )
         }
-        loadPageBitmap(doc, clamped)
-        maybeAutoTranslate(doc, clamped)
+        if (pageChanged) {
+            loadPageBitmap(doc, clamped)
+            maybeAutoTranslate(doc, clamped)
+        }
     }
 
     private fun maybeAutoTranslate(doc: ActiveDocument, pageNumber: Int) {
         if (!_uiState.value.autoTranslateEnabled) return
         if (_uiState.value.batchProgress != null) return
-        viewModelScope.launch {
+        autoTranslateCheckJob?.cancel()
+        autoTranslateCheckJob = viewModelScope.launch {
+            if (doc.isBundledTreatise) {
+                seedBundledJob?.join()
+            }
             val cached = historyRepository.getCachedPage(doc.id, pageNumber)
             if (cached == null &&
                 _uiState.value.activeDocument?.id == doc.id &&
                 _uiState.value.currentPage == pageNumber &&
+                _uiState.value.autoTranslateEnabled &&
                 _uiState.value.translationState !is PageTranslationState.Translating
             ) {
                 translateCurrentPage()
@@ -371,7 +539,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
 
                 _uiState.update {
-                    it.copy(translationState = PageTranslationState.Idle)
+                    if (it.currentPage == targetPage) {
+                        it.copy(translationState = PageTranslationState.Idle)
+                    } else {
+                        it
+                    }
                 }
             } catch (e: TimeoutCancellationException) {
                 Log.e("AlFulukTranslate", "Page $targetPage translation timed out", e)
@@ -522,6 +694,74 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun addPassageBookmark(
+        pageNumber: Int,
+        title: String,
+        excerpt: String,
+        note: String
+    ) {
+        val doc = _uiState.value.activeDocument ?: return
+        viewModelScope.launch {
+            historyRepository.addPassageBookmark(
+                document = doc,
+                pageNumber = pageNumber,
+                title = title,
+                excerpt = excerpt,
+                note = note
+            )
+        }
+    }
+
+    fun addChapterBookmark(section: BookSection, note: String = "") {
+        val doc = _uiState.value.activeDocument ?: return
+        viewModelScope.launch {
+            historyRepository.addChapterBookmark(doc, section, note)
+        }
+    }
+
+    fun toggleChapterBookmark(section: BookSection) {
+        val doc = _uiState.value.activeDocument ?: return
+        viewModelScope.launch {
+            historyRepository.toggleChapterBookmark(doc, section)
+        }
+    }
+
+    fun deleteBookmark(bookmark: BookmarkEntity) {
+        viewModelScope.launch {
+            historyRepository.deleteBookmark(bookmark)
+        }
+    }
+
+    fun openBookmark(bookmark: BookmarkEntity) {
+        val currentDoc = _uiState.value.activeDocument
+        if (currentDoc != null && currentDoc.id == bookmark.documentId) {
+            goToPage(bookmark.pageNumber, switchToReader = true)
+            return
+        }
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoadingDocument = true, documentError = null) }
+            try {
+                val doc = pdfManager.openSavedLocalPdf(
+                    documentId = bookmark.documentId,
+                    title = bookmark.documentTitle,
+                    localFilePath = bookmark.documentFilePath,
+                    isBundledTreatise = bookmark.isBundledTreatise
+                )
+                activateDocument(doc, initialPage = bookmark.pageNumber)
+                _uiState.update { it.copy(currentTab = MainTab.READER) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        isLoadingDocument = false,
+                        documentError = e.localizedMessage ?: "Impossible d’ouvrir ce signet."
+                    )
+                }
+            }
+        }
+    }
+
     fun saveHistoryEntryAsFavorite(entry: TranslationHistoryEntryEntity) {
         viewModelScope.launch {
             historyRepository.saveHistoryEntryAsFavorite(entry)
@@ -601,7 +841,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         scope: ExportScope,
         customStart: Int,
         customEnd: Int,
-        selectedSectionId: String?
+        selectedSectionIds: Set<String>
     ): List<TranslatedPageEntity> {
         val all = _translatedPages.value.sortedBy { it.pageNumber }
         val activePage = _uiState.value.currentPage
@@ -613,14 +853,90 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 all.filter { it.pageNumber in from..to }
             }
             ExportScope.SELECTED_CHAPTER -> {
-                val section = TreatiseCatalog.sections.firstOrNull { it.id == selectedSectionId }
-                if (section != null) {
-                    all.filter { it.pageNumber in section.startPdfPage..section.endPdfPage }
-                } else {
-                    emptyList()
-                }
+                val pageSet = TreatiseCatalog.resolvePageNumbersForSections(selectedSectionIds)
+                all.filter { it.pageNumber in pageSet }
             }
             ExportScope.ALL_TRANSLATED -> all
+        }
+    }
+
+    fun translateMissingPagesForSections(selectedSectionIds: Set<String>) {
+        val sections = TreatiseCatalog.findSectionsByIds(selectedSectionIds)
+        if (sections.isEmpty()) return
+        val minPage = sections.minOf { it.startPdfPage }
+        val maxPage = sections.maxOf { it.endPdfPage }
+        val allowedPages = TreatiseCatalog.resolvePageNumbersForSections(selectedSectionIds)
+        val doc = _uiState.value.activeDocument ?: return
+
+        batchTranslationJob?.cancel()
+        batchTranslationJob = viewModelScope.launch {
+            val missingPages = allowedPages
+                .filter { p -> p in 1..doc.pageCount && historyRepository.getCachedPage(doc.id, p) == null }
+                .sorted()
+            if (missingPages.isEmpty()) return@launch
+            var completed = 0
+            _uiState.update {
+                it.copy(
+                    batchError = null,
+                    batchProgress = BatchTranslationProgress(
+                        startPage = minPage,
+                        endPage = maxPage,
+                        currentPage = missingPages.first(),
+                        completedInBatch = 0,
+                        totalInBatch = missingPages.size
+                    )
+                )
+            }
+            try {
+                for (pageNum in missingPages) {
+                    _uiState.update {
+                        it.copy(
+                            batchProgress = it.batchProgress?.copy(
+                                currentPage = pageNum,
+                                completedInBatch = completed
+                            )
+                        )
+                    }
+                    val bitmap = pdfManager.renderPageForTranslation(doc.localFilePath, pageNum)
+                    val sectionHint = TreatiseCatalog.findSectionForPage(pageNum)?.let {
+                        "${it.titleFr} (${it.arabicTitle})"
+                    }
+                    val translated = translationRepo.translatePageOnce(
+                        pageBitmap = bitmap,
+                        pageNumber = pageNum,
+                        totalPages = doc.pageCount,
+                        documentTitle = doc.title,
+                        sectionHint = sectionHint
+                    )
+                    historyRepository.saveTranslation(
+                        document = doc,
+                        pageNumber = pageNum,
+                        frenchTitle = TranslationRepository.extractTitle(translated, pageNum),
+                        frenchMarkdown = translated,
+                        summaryFr = TranslationRepository.extractSummary(translated),
+                        isBatchTranslation = true
+                    )
+                    completed++
+                }
+                _uiState.update { it.copy(batchProgress = null, batchError = null) }
+            } catch (e: TimeoutCancellationException) {
+                _uiState.update {
+                    it.copy(
+                        batchProgress = null,
+                        batchError = "Délai dépassé lors de la traduction des chapitres. Les pages terminées ont été sauvegardées."
+                    )
+                }
+            } catch (e: CancellationException) {
+                _uiState.update { it.copy(batchProgress = null) }
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        batchProgress = null,
+                        batchError = "Traduction interrompue : ${e.localizedMessage ?: "erreur réseau ou API"}"
+                    )
+                }
+            }
         }
     }
 
@@ -689,5 +1005,96 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearBatchError() {
         _uiState.update { it.copy(batchError = null) }
+    }
+
+    fun toggleArabicAudio() {
+        val doc = _uiState.value.activeDocument ?: return
+        val targetPage = _uiState.value.currentPage
+        val ttsState = arabicTtsController.state.value
+
+        if (ttsState.isSpeaking && ttsState.activePageNumber == targetPage) {
+            arabicTtsController.pause()
+            return
+        }
+        if (ttsState.isPaused && ttsState.activePageNumber == targetPage) {
+            arabicTtsController.resume()
+            return
+        }
+
+        if (ttsState.isArabicSupported == false) {
+            _arabicAudioError.value = (
+                ttsState.errorMessage ?: "Aucune voix arabe n’est disponible sur cet appareil."
+                ) to ttsState.isMissingVoiceData
+            return
+        }
+
+        arabicExtractionJob?.cancel()
+        _arabicAudioError.value = null
+        arabicExtractionJob = viewModelScope.launch {
+            try {
+                val cached = historyRepository.getCachedArabicText(doc.id, targetPage)
+                val arabicText = if (!cached.isNullOrBlank()) {
+                    cached
+                } else {
+                    _extractingArabicPage.value = targetPage
+                    val bitmap = pdfManager.renderPageForTranslation(doc.localFilePath, targetPage)
+                    val sectionHint = if (doc.isBundledTreatise) {
+                        TreatiseCatalog.findSectionForPage(targetPage)?.let {
+                            "${it.titleFr} (${it.arabicTitle})"
+                        }
+                    } else null
+                    val extracted = translationRepo.extractArabicText(
+                        pageBitmap = bitmap,
+                        pageNumber = targetPage,
+                        totalPages = doc.pageCount,
+                        documentTitle = doc.title,
+                        sectionHint = sectionHint
+                    )
+                    historyRepository.saveArabicText(doc.id, targetPage, extracted)
+                    extracted
+                }
+                _extractingArabicPage.value = null
+                val latestState = _uiState.value
+                if (latestState.activeDocument?.id == doc.id && latestState.currentPage == targetPage) {
+                    arabicTtsController.speak(targetPage, arabicText)
+                }
+            } catch (e: TimeoutCancellationException) {
+                _extractingArabicPage.value = null
+                _arabicAudioError.value = "Délai dépassé lors de la lecture du texte arabe de la page $targetPage." to false
+            } catch (e: CancellationException) {
+                _extractingArabicPage.value = null
+                throw e
+            } catch (e: Exception) {
+                Log.e("AlFulukAudio", "Failed to prepare Arabic audio for page $targetPage", e)
+                _extractingArabicPage.value = null
+                _arabicAudioError.value = (
+                    e.localizedMessage ?: "Impossible d’extraire le texte arabe pour la lecture audio."
+                    ) to false
+            }
+        }
+    }
+
+    fun stopArabicAudio() {
+        arabicExtractionJob?.cancel()
+        _extractingArabicPage.value = null
+        _arabicAudioError.value = null
+        arabicTtsController.stop()
+    }
+
+    fun setArabicSpeechRate(rate: Float) {
+        arabicTtsController.setSpeechRate(rate)
+        viewModelScope.launch {
+            preferencesRepo.setArabicSpeechRate(rate)
+        }
+    }
+
+    fun dismissArabicAudioError() {
+        _arabicAudioError.value = null
+        arabicTtsController.clearError()
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        arabicTtsController.release()
     }
 }

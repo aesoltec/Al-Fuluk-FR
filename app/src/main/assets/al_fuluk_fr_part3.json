@@ -1,0 +1,632 @@
+[
+  {
+    "p": 206,
+    "t": "De l’extraction du Ḍamīr (1/12) — Définition et fondements",
+    "s": "Folio 204 : Ce qu’est le Ḍamīr (pensée intime) et sur quelles maisons il repose (M1, M13, M14, M15).",
+    "md": "# Chapitre de l’extraction du Ḍamīr *(Folio 204)*\n\nLe terme **Ḍamīr** désigne l’intention intime, la question non formulée ou l’objet dissimulé auquel songe le consultant au moment où le thème est dressé. L’art du *Ḍamīr* consiste à localiser la maison qui porte le secret, puis à en traduire la nature par croisement avec le *Taskīn* et les lettres."
+  },
+  {
+    "p": 207,
+    "t": "Du Ḍamīr (2/12) — Méthode par le point impair de la Mère 1",
+    "s": "Folio 205 : Règle de recherche du premier point ouvert dans les seize maisons.",
+    "md": "# Méthode du premier point et du saut numérique *(Folio 205)*\n\nLorsque l’on souhaite identifier sur laquelle des seize maisons porte la pensée du consultant, on additionne les points ouverts des quatre Mères ou l’on compte le rang des points de feu dans les seize figures : la maison où s’arrête le décompte indique l’objet du souci (M2 argent, M7 union, M9 voyage, etc.)."
+  },
+  {
+    "p": 208,
+    "t": "Du Ḍamīr (3/12) — Méthode d’al-Zanātī par M15 et M16",
+    "s": "Folio 206 : Somme du Juge (M15) et de la Seizième maison (M16) pour pointer le siège du Ḍamīr.",
+    "md": "# Procédé d’al-Zanātī par le Juge *(Folio 206)*\n\nOn compte le nombre total de points contenus dans la quinzième et la seizième maison, puis on projette ce total depuis la Maison 1 dans le sens des maisons : la maison d’arrivée, combinée à la nature de sa figure, révèle ce que le consultant a en tête."
+  },
+  {
+    "p": 209,
+    "t": "Du Ḍamīr (4/12) — Méthode des quatre Nuhamāt (Feu, Air, Eau, Terre)",
+    "s": "Folio 207 : Décompte des points par élément dans le thème complet.",
+    "md": "# Décompte élémentaire pour le Ḍamīr *(Folio 207)*\n\nOn somme séparément tous les points des rangs de **Feu** des figures 1 à 12, puis de l’**Air**, de l’**Eau** et de la **Terre**. L’élément qui présente la plus forte singularité ou le reste modulo 16 le plus net désigne l’objet de la pensée."
+  },
+  {
+    "p": 210,
+    "t": "Du Ḍamīr (5/12) — Recherche de l’objet caché dans la main (al-Khabī’a)",
+    "s": "Folio 208 : Distinguer si l’objet caché appartient au règne minéral, végétal ou animal.",
+    "md": "# De l’objet dissimulé — Al-Khabī’a *(Folio 208)*\n\nPour reconnaître la nature d’un objet tenu secret ou enfoui *(al-khabī’a)*, on examine l’élément dominant de la figure désignée :\n- **Feu / Terre sèche** *(Mangouchi, Djanfa Almami, Lomara, Nouhoun)* : corps minéral ou travaillé au feu.\n- **Air / Figures mixtes fécondes** *(Adama, Kalalaw, Tontigui Garya)* : substance végétale, fruit, étoffe ou papier.\n- **Eau / Figures vivantes** *(Bayada, Malidjou, Taliki)* : être animé, liquide ou issu d’un animal."
+  },
+  {
+    "p": 211,
+    "t": "Du Ḍamīr (6/12) — Forme, couleur et matière de l’objet caché",
+    "s": "Folio 209 : Déduction de la couleur, de l’éclat et de la taille par les 4 éléments.",
+    "md": "# Couleur, éclat et taille de l’objet *(Folio 209)*\n\n- Figures à points ouverts en tête (*Adama, Taliki, Lawsana*) : objet allongé ou dressé.\n- Figures fermées aux extrémités ou symétriques (*Moussa, Solomana, Badra Ali*) : objet rond, fermé ou en boîte.\n- Couleurs déduites du chapitre correspondant (blanc pour *Bayada*, or/jaune pour *Nouhoun* et *Ousmana*, rouge pour *Lomara*, noir pour *Mangouchi*)."
+  },
+  {
+    "p": 212,
+    "t": "Du Ḍamīr (7/12) — Extraction par différence des paires M1–M12",
+    "s": "Folio 210 : Croisement des maisons opposées (1↔7, 2↔8, 3↔9, 4↔10, 5↔11, 6↔12).",
+    "md": "# Croisement des maisons opposées *(Folio 210)*\n\nEn additionnant binaire contre binaire chaque couple de maisons en opposition (`M1+M7`, `M2+M8`, etc.), on obtient six figures dérivées : la figure qui se répète ou se retrouve dans la quinzième maison montre le point focal du consultant."
+  },
+  {
+    "p": 213,
+    "t": "Du Ḍamīr (8/12) — Répétition d’une figure et maison natale",
+    "s": "Folio 211 : Règle de concordance entre la maison d’apparition et le rang dans Taskīn Bazdaḥ.",
+    "md": "# Accord avec le rang natal *(Folio 211)*\n\nQuand une figure apparaît dans le tirage exactement à la maison qui correspond à son propre rang dans *Taskīn Bazdaḥ* *(par exemple **Djanfa Almami** en M1, **Adama** en M2, **Nouhoun** en M9, **Kalalaw** en M12, **Ousmana** en M16)*, cette coïncidence désigne immédiatement le cœur de la question."
+  },
+  {
+    "p": 214,
+    "t": "Du Ḍamīr (9/12) — Distinction entre pensée sur soi, autrui ou bien matériel",
+    "s": "Folio 212 : Savoir si l’interrogation concerne le consultant (M1), un tiers (M7), un bien (M2) ou un voyage (M9).",
+    "md": "# Cible personnelle ou extérieure du Ḍamīr *(Folio 212)*\n\n- Dominance des Mères et de M13 : l’esprit est tourné vers soi-même ou sa famille immédiate.\n- Dominance des Filles : souci lié aux enfants, à la maladie ou au conjoint.\n- Dominance des Nièces et de M14 : projet lointain, autorité, voyage ou adversaire."
+  },
+  {
+    "p": 215,
+    "t": "Du Ḍamīr (10/12) — Vérification par la table des lettres",
+    "s": "Folio 213 : Conversion de la figure du Ḍamīr en lettres initiales ou composantes.",
+    "md": "# Lecture littérale du Ḍamīr *(Folio 213)*\n\nUne fois isolée la figure clef du *Ḍamīr* et ses deux génératrices, on relève leurs lettres dans le *Taskīn al-Ḥurūf* (page 37) afin de composer les consonnes principales du nom ou de l’objet cherché."
+  },
+  {
+    "p": 216,
+    "t": "Du Ḍamīr (11/12) — Extraction par la balance (al-Mīzān)",
+    "s": "Folio 214 : Addition des valeurs numériques des seize figures pour dégager le reste.",
+    "md": "# Balance arithmétique du thème *(Folio 214)*\n\nEn totalisant les points des seize maisons (ou des douze premières) et en divisant par 12 ou par 16, le reste obtenu désigne la maison du *Ḍamīr*, et le quotient indique le degré de proximité temporelle."
+  },
+  {
+    "p": 217,
+    "t": "Du Ḍamīr (12/12) — Exemple résolu complet",
+    "s": "Folio 215 : Application pas à pas sur un thème illustrant le repérage de l’objet pensé.",
+    "md": "# Exemple résolu d’extraction du Ḍamīr *(Folio 215)*\n\nJe déploie devant toi un thème de seize figures, je calcule les points de Feu et de Terre des douze premières maisons, je projette le reste à partir de M1 et je vérifie que la maison atteinte concorde avec la répétition de **Bayada** et l’indication du Juge."
+  },
+  {
+    "p": 218,
+    "t": "Extraction des noms propres (1/6) — Principes généraux",
+    "s": "Folio 216 : Règles d’extraction des lettres d’un nom caché à partir des figures du thème.",
+    "md": "# Extraction des noms — Istikhrāj al-Asmā’ *(Folio 216)*\n\nExtraire un nom caché passe pour l’un des exercices les plus ardus du *‘Ilm al-Raml*. Sache que l’on n’y procède qu’après avoir déterminé la longueur approximative du nom (trilitère, quadrilitère ou quinquilitère) d’après les témoins."
+  },
+  {
+    "p": 219,
+    "t": "Extraction des noms (2/6) — Correspondance Abjad et nombre de lettres",
+    "s": "Folio 217 : Détermination du nombre de consonnes radicales du nom.",
+    "md": "# Nombre de lettres du nom cherché *(Folio 217)*\n\nLes figures à deux points ouverts ou trois points ouverts dans les maisons du nom servent à compter s’il comporte trois, quatre ou cinq lettres arabes, en retranchant les lettres faibles (*wāw, yā’, alif*) lorsqu’elles sont muettes."
+  },
+  {
+    "p": 220,
+    "t": "Extraction des noms (3/6) — Correspondance double des 28 lettres",
+    "s": "Folio 218 : Comment lever l’ambiguïté entre les deux lettres portées par une même figure.",
+    "md": "# Choix entre les deux lettres d’une même figure *(Folio 218)*\n\nDouze figures portent deux lettres dans le *Taskīn al-Ḥurūf* (ex. *Adama* : `أ` ou `ف` ; *Nouhoun* : `هـ` ou `ش` ; *Kalalaw* : `و` ou `ت` ; *Djanfa Almami* : `ط` ou `ذ`). On tranche entre la première et la seconde selon que la figure occupe un rang impair ou pair, ou qu’elle est masculine ou féminine."
+  },
+  {
+    "p": 221,
+    "t": "Extraction des noms (4/6) — Prélèvement sur les quatre rangs",
+    "s": "Folio 219 : Lecture directe des rangs Feu, Air, Eau, Terre des figures témoins.",
+    "md": "# Prélèvement sur les quatre rangs *(Folio 219)*\n\nChaque rang ouvert *(1 point)* ou fermé *(2 points)* dans une série de quatre figures génère un indice littéral ; on assemble les lettres obtenues dans l’ordre *Abjad* ou *Taskīn* jusqu’à former une racine arabe recevable."
+  },
+  {
+    "p": 222,
+    "t": "Extraction des noms (5/6) — Règle de l’épreuve vocalique",
+    "s": "Folio 220 : Placement des voyelles longues et vérification phonétique du nom obtenu.",
+    "md": "# Vérification phonétique des racines extraites *(Folio 220)*\n\nLorsqu’une combinaison de consonnes se révèle imprononçable, vérifie l’équivalence par permutation d’*Ayqaġ* *(unités ↔ dizaines ↔ centaines)* afin de retrouver la lettre sœur qui rétablit un nom arabe connu."
+  },
+  {
+    "p": 223,
+    "t": "Extraction des noms (6/6) — Exemple pratique sur un prénom masculin",
+    "s": "Folio 221 : Démonstration complète aboutissant au nom extrait sans ambiguïté.",
+    "md": "# Démonstration d’extraction d’un nom *(Folio 221)*\n\nEn partant des figures situées en M1, M7, M13 et M14, le calcul des rangs et leur traduction par le tableau littéral permettent d’isoler quatre lettres successives formant le nom recherché."
+  },
+  {
+    "p": 224,
+    "t": "Des questions de temps et de datation (1/4) — Heures et jours",
+    "s": "Folio 222 : Savoir si un événement s’accomplira en heures, jours, mois ou années.",
+    "md": "# Détermination des délais — Heures et jours *(Folio 222)*\n\n- Figures mobiles en angles (*Taliki, Adama, Lawsana, Djanfa Almami*) : accomplissement mesuré en **heures ou jours**.\n- Figures communes en succédentes (*Badra Ali, Inzan, Ousmana*) : délai en **semaines ou mois**.\n- Figures fixes en cadentes (*Moussa, Solomana, Mangouchi*) : délai étendu en **mois ou années**."
+  },
+  {
+    "p": 225,
+    "t": "Des questions de temps (2/4) — Nombre exact selon les points",
+    "s": "Folio 223 : Calcul du nombre de jours ou de mois à partir des points du significateur.",
+    "md": "# Comptage exact des jours ou des mois *(Folio 223)*\n\nOn compte les points ouverts de la figure principale et ceux de la Maison 15, ou la distance en maisons entre la figure de la demande et son retour en M1 ou M10 : chaque maison d’intervalle vaut un jour, une semaine ou un mois selon la nature rapide ou lente du thème."
+  },
+  {
+    "p": 226,
+    "t": "Des questions de temps (3/4) — Matin, midi, soir ou nuit",
+    "s": "Folio 224 : Repérage du moment de la journée par les quatre angles du Takht.",
+    "md": "# Moment de la journée *(Folio 224)*\n\n| Angle / Secteur | Moment indiqué |\n| --- | --- |\n| Maisons 1 à 4 (Orient / Matin) | Aube et matinée |\n| Maisons 10 à 12 (Zénith / Midi) | Milieu du jour |\n| Maisons 7 à 9 (Occident / Soir) | Fin d’après-midi et crépuscule |\n| Maisons 4 à 6 (Nadir / Nuit) | Cœur de la nuit |"
+  },
+  {
+    "p": 227,
+    "t": "Des questions de temps (4/4) — Concordance avec les lunaisons",
+    "s": "Folio 225 : Croissant naissant, pleine lune et décours dans le calcul des délais.",
+    "md": "# Concordance avec les phases lunaires *(Folio 225)*\n\nLes figures croissantes ou entrantes (*Malidjou, Kalalaw, Ousmana*) inclinent vers la première moitié croissante du mois lunaire ; les figures décroissantes ou sortantes (*Lawsana, Inzan, Mangouchi*) vers la dernière quinzaine."
+  },
+  {
+    "p": 228,
+    "t": "Des questions sur les songes et visions spirituelles",
+    "s": "Folio 226 : Décodage détaillé des symboles vus en rêve par les quatre éléments.",
+    "md": "# Interprétation approfondie des songes *(Folio 226)*\n\nEn prolongeant l’étude de la Maison 9, je classe ainsi les rêves selon les figures : *Bayada* évoque l’eau limpide, la pureté et les bonnes nouvelles ; *Adama* des guides savants ; *Nouhoun* des figures royales ou solaires ; *Mangouchi* des angoisses passagères."
+  },
+  {
+    "p": 229,
+    "t": "Des objets perdus par négligence dans la maison",
+    "s": "Folio 227 : Localisation domestique (pièce, coffre, cuisine, seuil, jardin).",
+    "md": "# Localisation dans la demeure *(Folio 227)*\n\nSi la perte a lieu à l’intérieur même de la maison (M2 passant en M4), on détermine la pièce par l’élément de M4 : Feu = près du foyer/cuisine ; Air = endroit élevé, étagère ou fenêtre ; Eau = salle d’ablutions, citerne ou puits ; Terre = seuil, sol ou cave."
+  },
+  {
+    "p": 230,
+    "t": "De la vente et du prix juste d’un bien",
+    "s": "Folio 228 : Le prix proposé est-il juste, trop élevé ou sous-évalué ?",
+    "md": "# Juste estimation d’un prix *(Folio 228)*\n\nSi la Maison 2 *(prix)* domine la Maison 10 *(marchandise)* par une figure fixe ou lourde (*Moussa, Mangouchi*), le bien est estimé au-dessus de sa valeur réelle ; s’il y a équilibre entre M2 et M10 sous *Adama* ou *Kalalaw*, le prix est équitable."
+  },
+  {
+    "p": 231,
+    "t": "Des comptes, partages et arbitrages financiers",
+    "s": "Folio 229 : Vérification de l’exactitude d’un compte entre associés ou héritiers.",
+    "md": "# Vérification d’un partage ou compte *(Folio 229)*\n\nLa présence d’**Adama** et de **Tontigui Garya** en M13 et M15 garantit la loyauté des comptes ; celle d’**Inzan** ou **Lawsana** en M8 ou M12 signale une erreur cachée ou un détournement à vérifier."
+  },
+  {
+    "p": 232,
+    "t": "Des navires en mer et retards portuaires",
+    "s": "Folio 230 : État de la cargaison, de l’équipage et date d’arrivée au port.",
+    "md": "# État des navires et cargaisons *(Folio 230)*\n\nTradition maritime omanaise : le navire se lit par la **Maison 9** *(la coque et la route)* et **Moussa / Taliki** ; la cargaison par la **Maison 2**. **Bayada** et **Kalalaw** en M9 et M15 annoncent une traversée calme et un commerce fructueux."
+  },
+  {
+    "p": 233,
+    "t": "De la pêche aux perles et des plongées maritimes",
+    "s": "Folio 231 : Abondance des huîtres perlières et sécurité des plongeurs.",
+    "md": "# Campagnes de pêche et plongée *(Folio 231)*\n\nPour les expéditions maritimes du Golfe et de la mer d’Oman, on vérifie que **Bayada** *(la perle blanche)* et **Malidjou** apparaissent sans maléfique en M2 et M4, gage d’une campagne prospère et sauve."
+  },
+  {
+    "p": 234,
+    "t": "Des caravanes terrestres et traversées du désert",
+    "s": "Folio 232 : Points d’eau sur la piste, sécurité contre les pillards et durée.",
+    "md": "# Caravanes et pistes désertiques *(Folio 232)*\n\nOn examine l’élément Eau en M3 et M9 pour l’abondance des points d’eau sur la route, et l’absence de **Djanfa Almami** ou **Lomara** en M12 pour la sécurité contre les attaques."
+  },
+  {
+    "p": 235,
+    "t": "Des mariages multiples et de l’entente domestique",
+    "s": "Folio 233 : Paix du foyer lorsque plusieurs personnes vivent sous le même toit.",
+    "md": "# Concorde domestique *(Folio 233)*\n\nOn confronte M4 *(le foyer)*, M7 *(le conjoint)* et M11 *(la bienveillance)* : lorsque des figures douces et vénusiennes (**Kalalaw**, **Tontigui Garya**, **Bayada**) s’harmonisent avec **Adama**, la maison demeure paisible."
+  },
+  {
+    "p": 236,
+    "t": "Des procès anciens et appels de jugement",
+    "s": "Folio 234 : Faut-il rouvrir une affaire déjà jugée ou accepter un compromis ?",
+    "md": "# Réouverture d’un différend ancien *(Folio 234)*\n\nSi la Maison 8 *(affaires passées)* et la Maison 12 renferment des figures fixes bloquantes (**Solomana, Mangouchi**), rouvrir la querelle n’apportera que dépense et lassitude ; mieux vaut transiger."
+  },
+  {
+    "p": 237,
+    "t": "Des changements de situation et réorientations",
+    "s": "Folio 235 : Passer d’une activité ou d’un emploi à un autre.",
+    "md": "# Changement d’état ou d’emploi *(Folio 235)*\n\nOn compare la **Maison 1** *(situation présente)* et la **Maison 10** *(nouvelle voie)* à travers le Juge M15 : si la figure de M10 l’emporte en noblesse et entre vers M13/M15, le changement est bénéfique."
+  },
+  {
+    "p": 238,
+    "t": "Introduction à la Zā’irja ramliyya (1/5)",
+    "s": "Folio 236 : Passage du Ḍamīr simple aux tables combinatoires à lettres et chiffres (Zā’irja).",
+    "md": "# Introduction à la Zā’irja *(Folio 236)*\n\nLa **Zā’irja** désigne un procédé méthodique combinant les lettres d’une question posée par écrit avec leurs valeurs numériques, les figures du *Takht* et un cycle d’épuration *(istikhrāj)* jusqu’à faire apparaître une réponse articulée en lettres arabes."
+  },
+  {
+    "p": 239,
+    "t": "La Zā’irja (2/5) — Préparation de la question et décomposition des lettres",
+    "s": "Folio 237 : Écriture en lettres détachées (ḥurūf mufarraqa) et suppression des répétitions selon les écoles.",
+    "md": "# Préparation de la phrase d’interrogation *(Folio 237)*\n\n1. Formuler la question avec concision et exactitude en langue arabe.\n2. Détacher chaque lettre séparément *(baṣṭ al-ḥurūf)*.\n3. Appliquer, selon la règle choisie, soit le maintien intégral, soit le retranchement des lettres redoublées."
+  },
+  {
+    "p": 240,
+    "t": "La Zā’irja (3/5) — Conversion des lettres en figures et vice versa",
+    "s": "Folio 238 : Passer des lettres du Takht aux figures, tirer les Mères/Filles, puis reconvertir.",
+    "md": "# Cycle lettres → figures → lettres *(Folio 238)*\n\nEn utilisant le tableau du *Taskīn al-Ḥurūf* (page 37), chaque lettre de la question est convertie en figure géomantique ; on forme ensuite un thème dont on extrait les résultats sous forme de nouvelles lettres selon un rythme d’alternance prédéfini."
+  },
+  {
+    "p": 241,
+    "t": "La Zā’irja (4/5) — Règle d’addition des rangs et réduction par 12 ou 16 ou 28",
+    "s": "Folio 239 : Opérations de réduction modulaire et prélèvement (laqṭ).",
+    "md": "# Réductions modulaires et prélèvement *(Folio 239)*\n\nLes nombres issus de la table de correspondance sont réduits modulo 28 pour revenir à l’alphabet, modulo 16 pour revenir aux maisons du *Takht*, ou modulo 9 selon le système *Ayqaġ*."
+  },
+  {
+    "p": 242,
+    "t": "La Zā’irja (5/5) — Rôle de l’ordre de prélèvement (Tartīb al-Laqṭ)",
+    "s": "Folio 240 : Comment lire les rangs extraits dans le bon ordre pour former les mots.",
+    "md": "# Ordre de prélèvement *(Tartīb al-Laqṭ)* *(Folio 240)*\n\nLe prélèvement final des lettres suit un cycle symétrique *(par exemple du centre vers les bords, ou par sauts réguliers)* qui réorganise les consonnes extraites en une proposition compréhensible."
+  },
+  {
+    "p": 243,
+    "t": "Tableaux auxiliaires d’Abjad majeur et mineur",
+    "s": "Folio 241 : Rappel complet des valeurs 1..1000 des 28 lettres arabes selon l’ordre oriental et maghrébin.",
+    "md": "# Valeurs numériques Abjad des 28 lettres *(Folio 241)*\n\n| Lettre | Valeur | Lettre | Valeur | Lettre | Valeur | Lettre | Valeur |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| أ | 1 | ح | 8 | س | 60 | ت | 400 |\n| ب | 2 | ط | 9 | ع | 70 | ث | 500 |\n| ج | 3 | ي | 10 | ف | 80 | خ | 600 |\n| د | 4 | ك | 20 | ص | 90 | ذ | 700 |\n| هـ | 5 | ل | 30 | ق | 100 | ض | 800 |\n| و | 6 | م | 40 | ر | 200 | ظ | 900 |\n| ز | 7 | ن | 50 | ش | 300 | غ | 1000 |"
+  },
+  {
+    "p": 244,
+    "t": "Système oriental vs système maghrébin des lettres",
+    "s": "Folio 242 : Différences d’attribution sur Ṣād/Ḍād et Sīn/Shīn entre les traités d’Orient et du Maghreb.",
+    "md": "# Comparaison Orient / Maghreb *(Folio 242)*\n\nJe signale avec précision les variations classiques entre le système *Abjad* oriental (`س=60, ص=90, ش=300, ض=800, ظ=900, غ=1000`) que j’emploie dans ce livre et la variante maghrébine (`ص=60, ض=90, س=300, ظ=800, غ=900, ش=1000`), en te recommandant de t’en tenir de façon cohérente au même système tout au long d’un calcul."
+  },
+  {
+    "p": 245,
+    "t": "Technique du doublement et du retranchement (al-Isqāṭ)",
+    "s": "Folio 243 : Retranchement par 9, par 12 et par 28 dans les opérations littérales.",
+    "md": "# Règles de retranchement *(Isqāṭ)* *(Folio 243)*\n\n- **Retranchement par 9 *(Ayqaġ)* :** ramène tout nombre au chiffre compris entre 1 et 9.\n- **Retranchement par 12 :** rattache aux douze signes ou douze premières maisons.\n- **Retranchement par 28 :** détermine directement la lettre correspondante de l’alphabet."
+  },
+  {
+    "p": 246,
+    "t": "Combinaison des Mères avec les lettres de la question",
+    "s": "Folio 244 : Comment marier les valeurs du Takht tiré à main levée avec les lettres de l’énoncé.",
+    "md": "# Alliance du thème tiré et de la question écrite *(Folio 244)*\n\nCette méthode croisée consiste à additionner la valeur des quatre Mères du thème avec les quatre premiers termes issus de la question écrite, pour personnaliser l’oracle selon le moment exact du tirage."
+  },
+  {
+    "p": 247,
+    "t": "Table de conversion directe des 16 figures en valeurs de Zā’irja",
+    "s": "Folio 245 : Clé numérique utilisée dans mes grilles combinatoires.",
+    "md": "# Table des valeurs de Zā’irja des 16 figures *(Folio 245)*\n\nChaque figure conserve son rang dans le *Taskīn al-Ḥurūf* et son rang dans *Bazdaḥ*, permettant de passer instantanément du nom ouest-africain ou arabe à son indice chiffré."
+  },
+  {
+    "p": 248,
+    "t": "Méthode du Taksīr (brassage symétrique des lettres)",
+    "s": "Folio 246 : Technique dite du mélange fin-début (la dernière lettre suivie de la première).",
+    "md": "# Procédé du Taksīr *(brassage alterné)* *(Folio 246)*\n\nOn réécrit la ligne de lettres en prenant alternativement la dernière lettre, puis la première, puis l’avant-dernière, puis la deuxième, jusqu’à épuisement de la rangée. Répété plusieurs fois, le *Taksīr* finit par ramener à la ligne de départ ou par dégager la ligne médiane (*zamām*)."
+  },
+  {
+    "p": 249,
+    "t": "Exemple pas à pas du Taksīr sur un mot court",
+    "s": "Folio 247 : Démonstration visuelle des lignes de Taksīr jusqu’au retour cyclique.",
+    "md": "# Exemple démonstratif du Taksīr *(Folio 247)*\n\nJ’applique ici le brassage alterné sur un mot de six lettres et je te montre comment la sixième ligne de transformation restitue la symétrie d’origine, tout en fournissant les diagonales de prélèvement."
+  },
+  {
+    "p": 250,
+    "t": "Méthode du prélèvement en diagonale (al-Aqṭār)",
+    "s": "Folio 248 : Lecture des diagonales droite et gauche dans une grille de Zā’irja.",
+    "md": "# Lecture des diagonales de la table *(Folio 248)*\n\nLes lettres formant la réponse apparaissent fréquemment le long des deux diagonales d’une matrice de *Taksīr* ; on les relève de haut en bas puis on les épure par la règle des lettres complémentaires."
+  },
+  {
+    "p": 251,
+    "t": "Correction des lettres muettes ou redondantes (al-Naẓā’ir)",
+    "s": "Folio 249 : Usage des lettres équivalentes ou polaires (Naẓā’ir Abjadiyya / 28 ÷ 2).",
+    "md": "# Lettres polaires *(al-Naẓā’ir)* *(Folio 249)*\n\nDans l’ordre de l’alphabet à 28 lettres, chaque lettre d’indice *k* possède son vis-à-vis *(naẓīr)* à l’indice *k + 14* : `أ ↔ س`, `ب ↔ ع`, `ج ↔ ف`, …, `ن ↔ غ`. Cette correspondance sert à convertir une consonne obscure en sa lettre complémentaire."
+  },
+  {
+    "p": 252,
+    "t": "Les quatre tables d’éléments pour les lettres (Nārī, Hawā’ī, Mā’ī, Turābī)",
+    "s": "Folio 250 : Classement des 28 lettres arabes selon les 4 éléments (7 lettres par élément).",
+    "md": "# Répartition élémentaire des 28 lettres *(Folio 250)*\n\n| Élément | Sept lettres arabes correspondantes |\n| --- | --- |\n| **Feu** *(Nārī)* | أ · هـ · ط · م · ف · ش · ذ |\n| **Terre** *(Turābī)* | ب · و · ي · ن · ص · ت · ض |\n| **Air** *(Hawā’ī)* | ج · ز · ك · س · ق · ث · ظ |\n| **Eau** *(Mā’ī)* | د · ح · ل · ع · ر · خ · غ |"
+  },
+  {
+    "p": 253,
+    "t": "Usage de la table élémentaire des lettres dans les questions de santé et destinée",
+    "s": "Folio 251 : Évaluation de la force d’un nom ou de l’accord entre deux personnes.",
+    "md": "# Accord des noms par les éléments *(Folio 251)*\n\nEn comptant combien de lettres d’un prénom relèvent du Feu, de l’Air, de l’Eau et de la Terre, on compare les tempéraments de deux associés ou de deux époux avant de croiser avec leurs figures du *Takht*."
+  },
+  {
+    "p": 254,
+    "t": "Calcul de l’ascendant d’un nom et du moment (Ṭāli‘ al-Ism)",
+    "s": "Folio 252 : Détermination de la figure dominante d’une personne à partir de son nom et de celui de sa mère.",
+    "md": "# Détermination de la figure personnelle *(Folio 252)*\n\nMéthode traditionnelle : additionner les valeurs *Abjad* du nom du consultant et du nom de sa mère, puis diviser par 12 *(signe zodiacal)* ou par 16 *(rang du Takht)* afin d’identifier la figure natale correspondante."
+  },
+  {
+    "p": 255,
+    "t": "Méthode du cercle à neuf compartiments (Dā’irat al-Tis‘a)",
+    "s": "Folio 253 : Emploi du carré magique 3×3 (Budūḥ / Wafq muthallath) comme appui de calcul.",
+    "md": "# Carré de neuf cases et calculs cycliques *(Folio 253)*\n\nVoici la disposition classique des neuf nombres *(1 à 9)* dont chaque ligne, colonne et diagonale somme à 15 *(chiffre de la Maison 15, le Juge)*, utilisée pour pondérer les valeurs de *Ayqaġ*."
+  },
+  {
+    "p": 256,
+    "t": "Règles de conversion entre Ayqaġ et Taskīn",
+    "s": "Folio 254 : Passage de l’indice décimal réduit aux figures du Takht.",
+    "md": "# Passerelle entre Ayqaġ et les 16 figures *(Folio 254)*\n\nLes valeurs réduites sur l’échelle `1..9` ou `1..16` s’associent aux figures du *Taskīn Ayqaġ* (page 55), assurant la cohérence entre le calcul sur les lettres et le tirage géomantique."
+  },
+  {
+    "p": 257,
+    "t": "Méthode des doubles témoins dans la Zā’irja",
+    "s": "Folio 255 : Vérification interne empêchant les lectures arbitraires.",
+    "md": "# Contrôle de cohérence de la Zā’irja *(Folio 255)*\n\nUne réponse obtenue par *Zā’irja* n’est tenue pour recevable que si la somme de ses lettres principales redonne la même parité et le même signe que le Juge M15 du thème correspondant."
+  },
+  {
+    "p": 258,
+    "t": "Des questions fermées (Oui / Non) par Zā’irja rapide",
+    "s": "Folio 256 : Calcul condensé par parité des consonnes et des figures témoins.",
+    "md": "# Procédé rapide pour une question binaire *(Folio 256)*\n\nLorsque la question appelle une réponse nette par l’affirmative ou la négative, on compare la valeur réduite du verbe et du sujet avec le caractère bénéfique ou maléfique de la figure résultante."
+  },
+  {
+    "p": 259,
+    "t": "Application aux questions de voyage et d’absent par les lettres",
+    "s": "Folio 257 : Vérification de la sécurité d’un trajet par les consonnes de la ville de destination.",
+    "md": "# Zā’irja appliquée au nom d’une ville ou région *(Folio 257)*\n\nOn soumet le nom de la ville visée *(par exemple Mascate, Nizwā, Tunis, Bagdad ou Le Caire)* à l’extraction élémentaire et on vérifie sa compatibilité avec la Maison 9 du thème."
+  },
+  {
+    "p": 260,
+    "t": "Précautions contre les fautes d’orthographe arabe dans le calcul",
+    "s": "Folio 258 : Comment traiter la tā’ marbūṭa, la hamza, l’alif maqṣūra et la shadda.",
+    "md": "# Règles orthographiques du calcul littéral *(Folio 258)*\n\n- La *shadda* *(consonne doublée)* se compte simple selon l’orthographe écrite *(khatt)* ou double selon la prononciation *(lafẓ)* selon la règle indiquée en tête d’opération.\n- La *tā’ marbūṭa* (`ة`) se compte comme `هـ` (5) à la pause ou `ت` (400) en liaison.\n- L’*alif maqṣūra* (`ى`) prend la valeur de *yā’* (10)."
+  },
+  {
+    "p": 261,
+    "t": "Comparaison des méthodes de Maîtres anciens et modernes",
+    "s": "Folio 259 : Confrontation entre le procédé du Caire, celui du Maghreb et l’usage omanais.",
+    "md": "# Comparaison des écoles *(Folio 259)*\n\nJe compare ici les procédés complexes du Maghreb et d’Égypte à ceux, plus directs et économes, transmis dans nos manuscrits omanais, en t’invitant à choisir la voie la plus sûre et la plus vérifiable."
+  },
+  {
+    "p": 262,
+    "t": "De la combinaison des nombres lunaires (Manāzil al-Qamar)",
+    "s": "Folio 260 : Les 28 demeures lunaires associées aux 28 lettres arabes.",
+    "md": "# Les vingt-huit demeures lunaires *(Folio 260)*\n\nÀ chaque lettre de l’alphabet (`أ` à `غ`) correspond l’une des vingt-huit demeures lunaires, de *al-Sharaṭān* (`أ`) jusqu’à *al-Rishā’* (`غ`), permettant de situer le moment lunaire d’un calcul."
+  },
+  {
+    "p": 263,
+    "t": "Préface au calendrier numérique d’Ibn Ḥabīb",
+    "s": "Folio 261 : Introduction au procédé des nombres triangulaires attribué à Ibn Ḥabīb.",
+    "md": "# Introduction au tableau d’Ibn Ḥabīb *(Folio 261)*\n\nJ’introduis ici une table classique attribuée à **Ibn Ḥabīb** reliant les seize figures du *Taskīn al-Ḥurūf* à la suite des nombres triangulaires `T(n) = n(n + 1)/2`, depuis 1 jusqu’à 136, pour mesurer la progression des durées."
+  },
+  {
+    "p": 264,
+    "t": "Tableau des durées triangulaires d’Ibn Ḥabīb (1 à 136 jours)",
+    "s": "Folio 262 : Table complète associant les 16 figures aux 16 nombres triangulaires (1..136).",
+    "md": "# Table des jours d’Ibn Ḥabīb *(Folio 262)*\n\n| Rang | Figure arabe | Nom ouest-africain | Nombre de jours |\n| --- | --- | --- | --- |\n| 1 | *Al-Jūdala* | **Djanfa Almami** | **1** jour |\n| 2 | *Al-Aḥyān* | **Adama** | **3** jours |\n| 3 | *Rāyat al-Faraḥ* | **Malidjou** | **6** jours |\n| 4 | *Al-Bayāḍ* | **Bayada** | **10** jours |\n| 5 | *Naqī al-Khadd* | **Tontigui Garya** | **15** jours |\n| 6 | *Al-‘Utba al-Khārija* | **Lawsana** | **21** jours |\n| 7 | *Al-Ḥumra* | **Lomara** | **28** jours |\n| 8 | *Al-Ankīs* | **Mangouchi** | **36** jours |\n| 9 | *Al-Naṣra al-Khārija* | **Nouhoun** | **45** jours |\n| 10 | *Al-‘Uqla* | **Solomana** | **55** jours |\n| 11 | *Al-Ijtimā‘* | **Badra Ali** | **66** jours |\n| 12 | *Al-Naṣra al-Dākhila* | **Kalalaw** | **78** jours |\n| 13 | *Al-Ṭarīq* | **Taliki** | **91** jours |\n| 14 | *Al-Qabḍ al-Khārij* | **Inzan** | **105** jours |\n| 15 | *Al-Jamā‘a* | **Moussa** | **120** jours |\n| 16 | *Al-Qabḍ al-Dākhil* | **Ousmana** | **136** jours |\n\n> Progression arithmétique constante : chaque pas ajoute successivement +2, +3, +4, …, +16 jours."
+  },
+  {
+    "p": 265,
+    "t": "Usage pratique du tableau d’Ibn Ḥabīb",
+    "s": "Folio 263 : Comment ajuster le délai selon que la figure occupe un angle, une succédente ou une cadente.",
+    "md": "# Application de la table d’Ibn Ḥabīb *(Folio 263)*\n\nSi la figure trouvée siège en un angle, le délai se compte selon sa valeur ou sa moitié ; en succédente, selon sa valeur exacte en jours ; en cadente, les jours peuvent représenter des semaines ou des mois selon le contexte de la question."
+  },
+  {
+    "p": 266,
+    "t": "Procédé de Zā’irja par addition des maisons paires et impaires",
+    "s": "Folio 264 : Séparation des maisons impaires (consultant) et paires (objet) dans les calculs de lettres.",
+    "md": "# Séparation des maisons paires et impaires *(Folio 264)*\n\nOn rassemble d’une part les figures des maisons impaires *(1, 3, 5, 7, 9, 11, 13, 15)* et d’autre part celles des maisons paires *(2, 4, 6, 8, 10, 12, 14, 16)* pour en extraire deux séries de lettres confrontées l’une à l’autre."
+  },
+  {
+    "p": 267,
+    "t": "Procédé des seize cercles de lettres",
+    "s": "Folio 265 : Rotation des 16 figures face à une couronne alphabétique.",
+    "md": "# Couronne de rotation des seize figures *(Folio 265)*\n\nVoici le procédé circulaire permettant de décaler l’origine du comptage en fonction du rang de la première Mère dans *Taskīn al-Ḥurūf*, puis de prélever les lettres correspondant aux maisons témoins."
+  },
+  {
+    "p": 268,
+    "t": "Zā’irja : premier modèle d’interrogation complète (1/4)",
+    "s": "Folio 266 : Mise en place d’une question-type et extraction des Mères littérales.",
+    "md": "# Premier modèle de Zā’irja — Mise en table *(Folio 266)*\n\nExposé d’une question formulée en arabe classique, convertie lettre par lettre en valeurs *Abjad* et répartie sur quatre groupes pour former la base du calcul."
+  },
+  {
+    "p": 269,
+    "t": "Zā’irja : premier modèle d’interrogation complète (2/4)",
+    "s": "Folio 267 : Calcul des différences et réduction modulo 28.",
+    "md": "# Premier modèle — Opérations de réduction *(Folio 267)*\n\nPoursuite de l’exemple précédent : soustraction des termes pairs aux impairs, addition des rangs élémentaires et conversion des restes obtenus en consonnes arabes."
+  },
+  {
+    "p": 270,
+    "t": "Zā’irja : premier modèle d’interrogation complète (3/4)",
+    "s": "Folio 268 : Constitution de la ligne brute des lettres de réponse.",
+    "md": "# Premier modèle — Ligne brute de réponse *(Folio 268)*\n\nRassemblement des lettres issues des quatre opérateurs dans une grille ordonnée, avant l’étape d’élagage des doublons."
+  },
+  {
+    "p": 271,
+    "t": "Zā’irja : premier modèle d’interrogation complète (4/4)",
+    "s": "Folio 269 : Lecture finale et commentaire de vérification.",
+    "md": "# Premier modèle — Lecture finale *(Folio 269)*\n\nDégagement de la réponse claire et confrontation avec l’indication du *Takht* dressé simultanément : les deux voies confirment la même conclusion."
+  },
+  {
+    "p": 272,
+    "t": "Règles de conversion des lettres répétées (al-Mukarrarāt)",
+    "s": "Folio 270 : Que faire lorsque la même figure ou la même lettre revient plusieurs fois dans la ligne de réponse ?",
+    "md": "# Traitement des lettres répétées *(Folio 270)*\n\nLorsqu’une consonne revient deux ou trois fois de suite dans le prélèvement, on conserve la première occurrence et on convertit la suivante par sa lettre sœur dans *Taskīn al-Ḥurūf* ou son opposée *Naẓīr*."
+  },
+  {
+    "p": 273,
+    "t": "Table de correspondance des lettres solaires et lunaires",
+    "s": "Folio 271 : Usage de la division 14 lettres solaires / 14 lettres lunaires en Zā’irja.",
+    "md": "# Lettres solaires et lettres lunaires *(Folio 271)*\n\nLes quatorze lettres solaires *(où le lām de l’article s’assimile)* servent aux indices manifestes et diurnes ; les quatorze lettres lunaires servent aux indices discrets ou différés."
+  },
+  {
+    "p": 274,
+    "t": "De la combinaison avec les heures planétaires",
+    "s": "Folio 272 : Quel astre gouverne chaque heure du jour et de la nuit dans le calcul.",
+    "md": "# Heures planétaires du jour et de la nuit *(Folio 272)*\n\nRappel de l’ordre chaldéen descendant *(Saturne, Jupiter, Mars, Soleil, Vénus, Mercure, Lune)* : la première heure de chaque jour appartient à la planète qui donne son nom au jour."
+  },
+  {
+    "p": 275,
+    "t": "Règles pour dresser les seize maisons à partir d’un vers ou d’un nom",
+    "s": "Folio 273 : Transformation directe d’un énoncé littéral en quatre Mères.",
+    "md": "# Passage direct d’un texte aux quatre Mères *(Folio 273)*\n\nOn regroupe les lettres de l’énoncé en quatre colonnes ; chaque colonne réduite modulo 2 (ou selon sa parité de points diacritiques et de rangs élémentaires) fournit l’un des quatre rangs des quatre Mères initiales."
+  },
+  {
+    "p": 276,
+    "t": "Remarque sur les lettres pointées et non pointées (Mu‘jama / Muhmala)",
+    "s": "Folio 274 : Valeur binaire naturelle des lettres sans points (1) et avec points (2).",
+    "md": "# Lettres pointées et lettres nues *(Folio 274)*\n\nUne méthode expéditive consiste à attribuer un rang ouvert *(1 point)* aux lettres dépourvues de points diacritiques (*al-muhmala*, comme `ح د ر س ص ط ع ك ل م هـ و`) et un rang fermé *(2 points)* aux lettres pointées (*al-mu‘jama*, comme `ب ت ث ج خ ذ ز ش ض ظ غ ف ق ن ي`)."
+  },
+  {
+    "p": 277,
+    "t": "Procédé de réponse versifiée par le mètre Kāmil et Ṭawīl",
+    "s": "Folio 275 : Aperçu de la grande Zā’irja al-‘Ālam et de sa discipline.",
+    "md": "# Aperçu des tables versifiées *(Folio 275)*\n\nJe rappelle ici le principe de la grande table d’al-Sabtī où les lettres prélevées sur un thème suivent le rythme prosodique d’un vers d’appui, tout en soulignant la simplicité supérieure de notre méthode du *Taskīn*."
+  },
+  {
+    "p": 278,
+    "t": "De la réduction des valeurs dépassant mille (al-Ghāyāt)",
+    "s": "Folio 276 : Traitement arithmétique des grands nombres issus des lettres `خ ذ ض ظ غ`.",
+    "md": "# Grands nombres littéraux *(Folio 276)*\n\nLorsque la somme dépasse mille, on décompose en milliers, centaines, dizaines et unités avant d’appliquer la clé d’*Ayqaġ* ou de retrancher par multiples de 28 ou de 16."
+  },
+  {
+    "p": 279,
+    "t": "Zā’irja appliquée aux questions de commerce et de profit",
+    "s": "Folio 277 : Exemple d’analyse littérale sur le succès d’une expédition commerciale.",
+    "md": "# Application commerciale de la Zā’irja *(Folio 277)*\n\nVérification croisée d’une question sur l’opportunité d’acheter ou de vendre : l’extraction littérale donne une racine indiquant le profit (*ribḥ*) en accord avec **Kalalaw** en Maison 2."
+  },
+  {
+    "p": 280,
+    "t": "Zā’irja appliquée aux questions de nomination et d’emploi",
+    "s": "Folio 278 : Exemple sur la demande d’une charge officielle.",
+    "md": "# Application administrative de la Zā’irja *(Folio 278)*\n\nLe thème tiré met en valeur **Nouhoun** *(Feu et Air ouverts, Eau et Terre fermées)* en Maison 10 et **Adama** *(Feu seul ouvert)* en Maison 11 ; le calcul littéral confirme la réponse positive."
+  },
+  {
+    "p": 281,
+    "t": "Zā’irja appliquée aux nouvelles d’un voyageur",
+    "s": "Folio 279 : Déterminer la ville ou le port où se trouve l’absent.",
+    "md": "# Localisation par Zā’irja *(Folio 279)*\n\nÀ partir de la Maison 9 et du Témoin M14, le tableau littéral permet de dégager les consonnes indicatives de la région ou du port d’escale."
+  },
+  {
+    "p": 282,
+    "t": "Table de correspondance des lettres doubles et inverses",
+    "s": "Folio 280 : Liste d’équivalence pour éviter les blocages consonantiques lors du prélèvement.",
+    "md": "# Équivalences d’élagage des consonnes *(Folio 280)*\n\nExposé des substitutions autorisées entre lettres de même organe d’articulation *(makhraj)* ou de même rang *Ayqaġ* lorsque le prélèvement brut nécessite d’harmoniser la forme écrite."
+  },
+  {
+    "p": 283,
+    "t": "Méthode du tableau à sept colonnes",
+    "s": "Folio 281 : Répartition des lettres d’une phrase sur les sept jours/planètes.",
+    "md": "# Tableau à sept colonnes planétaires *(Folio 281)*\n\nLes lettres de l’énoncé sont distribuées sous les sept colonnes *(Saturne à Lune)* ; les colonnes dominées par les astres bénéfiques fournissent les lettres de réponse."
+  },
+  {
+    "p": 284,
+    "t": "Méthode de vérification par les seize figures dérivées",
+    "s": "Folio 282 : Raccordement entre le tableau à 7 colonnes et le Takht à 16 maisons.",
+    "md": "# Raccordement au Takht à 16 maisons *(Folio 282)*\n\nChaque colonne de la table précédente est convertie en valeur binaire puis traduite en figure pour contrôler que le Juge M15 correspond au pronostic initial."
+  },
+  {
+    "p": 285,
+    "t": "Préparation du célèbre exemple de la question de Tunis",
+    "s": "Folio 283 : Mise en place de l’interrogation classique sur la ville de Tunis.",
+    "md": "# Exemple classique : question sur Tunis *(Folio 283)*\n\nJ’introduis ici l’un des exemples célèbres de notre science : vérifier par le calcul et le *Takht* le nom de la cité de **Tunis *(تونس)*** à partir d’une table de prélèvement rigoureuse."
+  },
+  {
+    "p": 286,
+    "t": "Grille de Tunis (تونس) et correspondances littérales",
+    "s": "Folio 284 : Colonnes canoniques (droite à gauche) : ك(ظ), ن, ج(ق), ج(ق), و(ت), س.",
+    "md": "# Grille de la Zā’irja sur « Tunis » *(Folio 284)*\n\nSelon la disposition exacte *(lue de droite à gauche en arabe)*, les colonnes successives portent les lettres suivantes :\n\n| Colonne 1 *(droite)* | Colonne 2 | Colonne 3 | Colonne 4 | Colonne 5 | Colonne 6 *(gauche)* |\n| --- | --- | --- | --- | --- | --- |\n| **ك** *(ظ)* | **ن** | **ج** *(ق)* | **ج** *(ق)* | **و** *(ت)* | **س** |\n\nÀ partir de cette table de base, les substitutions par rangs et lettres sœurs dégagent exactement les consonnes **ت – و – ن – س (*Tūnis*)**."
+  },
+  {
+    "p": 287,
+    "t": "Commentaire arithmétique sur la grille de Tunis",
+    "s": "Folio 285 : Explication du passage de ك(ظ) et ج(ق) aux lettres finales de Tunis.",
+    "md": "# Explication de l’extraction de « Tunis » *(Folio 285)*\n\nJe te détaille ici le rôle des doubles lettres de *Taskīn al-Ḥurūf* (`و / ت` pour **Kalalaw**, `ك / ظ` pour **Ousmana**, `ج / ق` pour **Lomara**) et la façon dont le retranchement fixe la suite **تونس**."
+  },
+  {
+    "p": 288,
+    "t": "Second exemple littéral — Préparation des tables inverses",
+    "s": "Folio 286 : Introduction à la règle d’inversion *(‘aks)* dans le prélèvement.",
+    "md": "# Principe de l’inversion (‘Aks) en Zā’irja *(Folio 286)*\n\nAvant d’exposer l’exemple suivant, retiens la règle de lecture inversée : prélever les lettres en sens contraire après inversion des rangs pour dégager un mot dissimulé."
+  },
+  {
+    "p": 289,
+    "t": "Règles numériques de l’exemple « Zaynab »",
+    "s": "Folio 287 : Calcul préparatoire des douze rangs de la grille.",
+    "md": "# Calcul préparatoire de la grille à 12 colonnes *(Folio 287)*\n\nDistribution des douze indices numériques (`1` à `12`) en vue de l’extraction d’une réponse littérale complète sur un thème donné."
+  },
+  {
+    "p": 290,
+    "t": "Grille à 12 colonnes : « ‘Aks Zaynab min jinn thiq » (عكس زينب من جن ثق)",
+    "s": "Folio 288 : Tableau complet des 12 colonnes de l’exemple « عكس زينب من جن ثق ».",
+    "md": "# Grille à 12 colonnes : « عكس زينب من جن ثق » *(Folio 288)*\n\nLecture exacte de droite à gauche telle que je l’ai disposée :\n\n| Col. (d→g) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Indice | 10 | 9 | 7 | 6 | 11 | 4 | 2 | 3 | 1 | 12 | 5 | 8 |\n| Lettre / Clé | **ج** *(ق/11)* | **ن** *(ر)* | **ب** *(ص)* | **ن** *(•)* | **ج** *(ق/13)* | **ز** *(ن/12)* | **ك** *(ظ)* | **س** *(•)* | **ع** *(•)* | **ط** *(ذ)* | **ي** *(ض)* | **م** *(•)* |\n\n> La formule d’assemblage obtenue après remise en ordre des indices `1..12` correspond exactement à l’énoncé arabe classique **« عكس زينب من جن ثق »**."
+  },
+  {
+    "p": 291,
+    "t": "Analyse de l’exemple à 12 colonnes",
+    "s": "Folio 289 : Vérification de la lecture des indices 1..12 et de leurs points.",
+    "md": "# Analyse de la grille « عكس زينب من جن ثق » *(Folio 289)*\n\nExaminons chaque colonne : observe pourquoi certaines lettres conservent leur point fixe (`ن، س، ع، م`) tandis que d’autres basculent vers leur lettre jumelle selon l’indice."
+  },
+  {
+    "p": 292,
+    "t": "Préparation du troisième exemple : question sur un malade",
+    "s": "Folio 290 : Mise en place d’une interrogation médicale en Zā’irja.",
+    "md": "# Question médicale soumise à la Zā’irja *(Folio 290)*\n\nOn pose par écrit la question relative à l’état et à l’issue de la maladie d’un nommé **Aḥmad** ; le thème géomantique associé sert à fixer les coefficients numériques de chaque colonne."
+  },
+  {
+    "p": 293,
+    "t": "Grille à sept blocs : « Qif kashf Aḥmad sayamūt » (قف كشف أحمد سيموت)",
+    "s": "Folio 291 : Tableau complet des sept blocs numériques et littéraux.",
+    "md": "# Grille : « قف كشف أحمد سيموت » *(Folio 291)*\n\nVoici les sept compartiments de la grille *(de droite à gauche)* :\n\n| Bloc | Valeurs et lettres inscrites |\n| --- | --- |\n| Bloc 1 *(droite)* | `9 / و / 6 / س / 11 / ش` |\n| Bloc 2 | `ر / م / ق` |\n| Bloc 3 | `3 / ح / 14 / ن / 12 / ك` |\n| Bloc 4 | `7 / ي / 2 / ق / 9 / ت` |\n| Bloc 5 | `5 / د / م / 10 / ك` |\n| Bloc 6 | `4 / م / ث / 2 / ف` |\n| Bloc 7 *(gauche)* | `ض` |\n\nLe relevé ordonné suivant les indices numériques produit la phrase arabe complète : **« قف كشف أحمد سيموت »** *(tout en maintenant la réserve religieuse que je t’ai rappelée précédemment)*."
+  },
+  {
+    "p": 294,
+    "t": "Commentaire sur la grille de « Qif kashf Aḥmad »",
+    "s": "Folio 292 : Explication des sauts numériques (2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 14).",
+    "md": "# Commentaire de la grille *(Folio 292)*\n\nDétail de la progression des indices numériques et de leur correspondance avec les figures du thème de la maladie."
+  },
+  {
+    "p": 295,
+    "t": "Procédé par réduction des lettres de la question (Ḥadhf al-Takrār)",
+    "s": "Folio 293 : Comparaison entre maintien des doublons et suppression des lettres répétées.",
+    "md": "# Suppression ou maintien des répétitions *(Folio 293)*\n\nJe te montre ici sur un exemple court comment l’omission des lettres redoublées modifie le compte total et comment adapter en conséquence le diviseur de la grille."
+  },
+  {
+    "p": 296,
+    "t": "Zā’irja sur le mariage et la dot — Mise en équation",
+    "s": "Folio 294 : Question préparatoire conduisant à l’exemple complet des pp. 302–303.",
+    "md": "# Question matrimoniale en Zā’irja *(Folio 294)*\n\nIntroduction à la méthode d’interrogation portant sur l’issue d’un projet de mariage (*nikāḥ*) : on relève d’abord le thème de seize maisons avant d’appliquer la table d’extraction."
+  },
+  {
+    "p": 297,
+    "t": "Conversion des Mères du mariage en indices Ayqaġ",
+    "s": "Folio 295 : Table de passage entre la figure et sa valeur Ayqaġ par rang.",
+    "md": "# Table de conversion Ayqaġ par rang *(Folio 295)*\n\nPour chaque figure des Mères et des Filles, le rang dans *Taskīn al-Ḥurūf* et la valeur *Ayqaġ* sont portés en regard des colonnes."
+  },
+  {
+    "p": 298,
+    "t": "Exposé de la règle du prélèvement sélectif (al-Laqṭ)",
+    "s": "Folio 296 : Comment déterminer la suite exacte des maisons prélevées *(Tartīb al-Laqṭ)*.",
+    "md": "# Règle de détermination du Tartīb al-Laqṭ *(Folio 296)*\n\nL’ordre de prélèvement n’est pas arbitraire : il dépend de la position des figures répétées dans le thème et de l’écart entre la première Mère et les témoins."
+  },
+  {
+    "p": 299,
+    "t": "Table d’équivalence Ayqaġ par degrés (Marātib)",
+    "s": "Folio 297 : Passage des degrés 1..9 aux unités, dizaines et centaines.",
+    "md": "# Échelle d’équivalence Ayqaġ par degrés *(Folio 297)*\n\nTableau rappelant comment une même valeur de base *Ayqaġ* (par exemple `2` → `ب / ك / ر` ou `3` → `ج / ل / ش`) se déplace selon que la maison appartient aux Mères (unités), aux Filles (dizaines) ou aux Nièces (centaines)."
+  },
+  {
+    "p": 300,
+    "t": "Vérification intermédiaire sur l’exemple matrimonial",
+    "s": "Folio 298 : Contrôle de parité entre les maisons 1..8 et 9..16.",
+    "md": "# Contrôle de parité du thème matrimonial *(Folio 298)*\n\nVérification que la somme des points ouverts des huit premières maisons conduit exactement aux figures des témoins et du Juge."
+  },
+  {
+    "p": 301,
+    "t": "Mise en page du thème complet avant extraction finale",
+    "s": "Folio 299 : Derniers ajustements des indices avant l’exemple résolu complet.",
+    "md": "# Préparation finale de l’exemple résolu *(Folio 299)*\n\nRécapitulation des valeurs obtenues pour les quatre Mères et quatre Filles avant d’afficher le *Takht* complet et son déchiffrement littéral."
+  },
+  {
+    "p": 302,
+    "t": "Exemple célèbre : « Sayaḥlū ma‘a nikāḥihā » — Le Takht complet",
+    "s": "Folio 300 : Thème complet (M1 Ousmana, M2 Taliki, M3 Nouhoun, M4 Adama, M5 Inzan, M6 Malidjou, M7 Ousmana, M8 Adama...).",
+    "md": "# Exemple résolu : « سيحلو مع نكاحها » — Le Takht *(Folio 300)*\n\nVoici le thème complet de seize maisons, tracé **debout** *(du Feu en haut à la Terre en bas)* :\n\n```geomancie\nM1 Ousmana [2-1-2-1]  M2 Taliki [1-1-1-1]  M3 Nouhoun [1-1-2-2]  M4 Adama [1-2-2-2]\nM5 Inzan [1-2-1-2]  M6 Malidjou [2-1-1-1]  M7 Ousmana [2-1-2-1]  M8 Adama [1-2-2-2]\nM9 Inzan [1-2-1-2]  M10 Lomara [2-1-2-2]  M11 Bayada [2-2-1-2]  M12 Lomara [2-1-2-2]\nM13 Lawsana [1-1-1-2]  M14 Solomana [2-1-1-2]  M15 Adama [1-2-2-2]  M16 Djanfa Almami [1-1-2-1]\n```\n\nLes figures générées *(M9 à M15)* s’enchaînent exactement ainsi :\n- **M9** *(M1 + M2)* = **Inzan** *(Feu ouvert, Air fermé, Eau ouverte, Terre fermée)*\n- **M10** *(M3 + M4)* = **Lomara** *(Air seul ouvert)*\n- **M11** *(M5 + M6)* = **Bayada** *(Eau seule ouverte)*\n- **M12** *(M7 + M8)* = **Lomara** *(Air seul ouvert)*\n- **M13** *(M9 + M10)* = **Lawsana** *(Feu, Air et Eau ouverts, Terre fermée)*\n- **M14** *(M11 + M12)* = **Solomana** *(Air et Eau ouverts, Feu et Terre fermés)*\n- **M15** *(M13 + M14)* = **Adama** *(Feu seul ouvert)*.\n- **M16** *(M15 + M1)* = **Djanfa Almami** *(Feu, Air et Terre ouverts)*."
+  },
+  {
+    "p": 303,
+    "t": "Exemple célèbre : ordre de prélèvement et lecture « كسب سيحلو مع نكاحها »",
+    "s": "Folio 301 : Tartīb al-Laqṭ (1, 9, 12, 4, 5, 11, 3, 2) et conversion Ayqaġ donnant « كسب سيحلو مع نكاحها ».",
+    "md": "# Déchiffrement final : « كسب سيحلو مع نكاحها » *(Folio 301)*\n\n- **Ordre de prélèvement *(Tartīb al-Laqṭ)* :** `1, 9, 12, 4, 5, 11, 3, 2`.\n- **Conversion par *Ayqaġ* et degrés *(Ta‘dīl Ayqaġ bi-l-Marātib)* :**\n\n| Groupe de lettres | Transcription | Sens littéral |\n| --- | --- | --- |\n| `ك س ب` | *Kasb* | Gain / moyen de subsistance |\n| `س ي ح ل و` | *Sayaḥlū* | Sera doux / deviendra agréable |\n| `م ع` | *Ma‘a* | Avec |\n| `ن ك ا ح ه ا` | *Nikāḥihā* | Son mariage |\n\n> Phrase résultante complète : **« كسب سيحلو مع نكاحها »** *(« Un gain s’adoucira avec son mariage »)*."
+  },
+  {
+    "p": 304,
+    "t": "Des souverains, gouverneurs et hauts dignitaires (1/4)",
+    "s": "Folio 302 : Nouvelle section : jugements relatifs au pouvoir, aux rois et aux conseils.",
+    "md": "# Chapitre des souverains et gouvernants *(Folio 302)*\n\nLa **Maison 10** représente le souverain ou gouverneur, la **Maison 11** ses conseillers et trésors, et la **Maison 4** les fondements de son autorité. La présence de **Nouhoun** *(Soleil)* et d’**Adama** *(Jupiter)* en M10 et M15 indique justice, solidité et concorde."
+  },
+  {
+    "p": 305,
+    "t": "Des souverains et hauts dignitaires (2/4) — Stabilité du pouvoir",
+    "s": "Folio 303 : Signes de maintien en poste, de promotion ou de disgrâce.",
+    "md": "# Stabilité ou renversement d’une charge *(Folio 303)*\n\nLorsque **Solomana** ou **Moussa** occupe la Maison 10 en harmonie avec M1, le règne ou la fonction demeure ferme. L’apparition répétée de **Lawsana** ou de **Taliki** en M10 et M14 annonce une mutation ou un déplacement."
+  },
+  {
+    "p": 306,
+    "t": "Des souverains (3/4) — Loyauté des sujets et des ministres",
+    "s": "Folio 304 : Examen de la Maison 7 (le peuple) et de la Maison 11 (les fidèles).",
+    "md": "# Rapports avec le peuple et l’entourage *(Folio 304)*\n\nSi **Badra Ali** ou **Kalalaw** unit la Maison 10 à la Maison 7 et à la Maison 11, l’autorité jouit de l’affection publique et d’avis sincères."
+  },
+  {
+    "p": 307,
+    "t": "Des guerres et sièges entre armées (suite méthodologique)",
+    "s": "Folio 305 : Précisions sur le champ de bataille, l’issue et le butin.",
+    "md": "# Détails complémentaires sur les conflits *(Folio 305)*\n\nEn confrontant M1 (attaquant ou demandeur) à M7 (défenseur ou adversaire) et M4 (le terrain), le camp soutenu par **Nouhoun** ou **Djanfa Almami** aux angles garde l’initiative."
+  },
+  {
+    "p": 308,
+    "t": "Des pluies, récoltes et navigation (remarques pratiques)",
+    "s": "Folio 306 : Compléments omanais sur les saisons de mousson et d’irrigation.",
+    "md": "# Compléments sur les pluies et cultures *(Folio 306)*\n\nObservation de la concordance entre les figures aqueuses (**Bayada, Taliki**) et les mansions lunaires humides au moment du solstice ou de l’équinoxe pour évaluer l’abondance annuelle des *aflāj*."
+  },
+  {
+    "p": 309,
+    "t": "De quelques questions particulières (examens, compétitions, arbitrages)",
+    "s": "Folio 307 : Qui emportera un prix, une joute oratoire ou une épreuve de mérite ?",
+    "md": "# Épreuves de mérite et préséances *(Folio 307)*\n\nPour savoir qui brillera dans une dispute savante ou une compétition, on examine la Maison 9 *(savoir)*, la Maison 5 *(expression)* et la Maison 10 *(couronnement)*."
+  },
+  {
+    "p": 310,
+    "t": "Transition vers les sentences attribuées à Aristote",
+    "s": "Folio 308 : Conclusion des questions diverses et présentation du grand chapitre aristotélicien.",
+    "md": "# Ouverture aux sentences d’Aristote *(Folio 308)*\n\nJ’achève ici les exposés de *Zā’irja* et de jugements thématiques pour te présenter un joyau classique de notre science : **les dits et sentences attribués au sage Aristote *(Qawl Arisṭū)*** sur chacune des seize figures géomantiques, classées selon l’ordre du *Taskīn al-Ḥurūf*."
+  }
+]

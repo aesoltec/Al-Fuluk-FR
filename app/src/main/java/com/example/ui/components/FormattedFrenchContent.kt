@@ -24,6 +24,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.AnnotatedString
@@ -35,7 +36,9 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.format.FormattedBlock
+import com.example.data.format.GeomanticGlyphs
 import com.example.data.format.MarkdownDocumentParser
+import com.example.data.format.ParsedGeomanticDiagram
 import com.example.ui.theme.DisplaySerifFamily
 import com.example.ui.theme.ManuscriptSerifFamily
 import com.example.ui.theme.MonoGlyphFamily
@@ -167,26 +170,34 @@ private fun QuoteView(block: FormattedBlock.Quote, scale: Float) {
 
 @Composable
 private fun DiagramView(block: FormattedBlock.Diagram, scale: Float) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = RoundedCornerShape(10.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    ) {
-        Column(
-            modifier = Modifier
-                .horizontalScroll(rememberScrollState())
-                .padding(14.dp)
-        ) {
-            Text(
-                text = block.lines.joinToString("\n"),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontFamily = MonoGlyphFamily,
-                    fontSize = (14f * scale).sp,
-                    lineHeight = (20f * scale).sp
-                ),
-                color = MaterialTheme.colorScheme.primary
-            )
+    val parsed = remember(block.lines) { GeomanticGlyphs.parseDiagram(block.lines) }
+    when (parsed) {
+        is ParsedGeomanticDiagram.Takht -> TakhtPyramidView(takht = parsed, scale = scale)
+        is ParsedGeomanticDiagram.FigureGrid -> GeomanticFigureGridView(grid = parsed, scale = scale)
+        is ParsedGeomanticDiagram.SingleFigure -> SingleGeomanticFigureCardView(diagram = parsed, scale = scale)
+        is ParsedGeomanticDiagram.Raw -> {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                shape = RoundedCornerShape(10.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .horizontalScroll(rememberScrollState())
+                        .padding(14.dp)
+                ) {
+                    Text(
+                        text = parsed.lines.joinToString("\n"),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontFamily = MonoGlyphFamily,
+                            fontSize = (14f * scale).sp,
+                            lineHeight = (20f * scale).sp
+                        ),
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
         }
     }
 }
@@ -223,7 +234,8 @@ private fun ListItemView(block: FormattedBlock.ListItem, scale: Float) {
 @Composable
 private fun TableView(block: FormattedBlock.Table, scale: Float) {
     val colCount = block.headers.size.coerceAtLeast(1)
-    val colWidth = if (colCount <= 3) 145.dp else 125.dp
+    val baseWidth = if (colCount <= 3) 145f else 125f
+    val colWidth = (baseWidth * scale.coerceAtLeast(1f)).dp
 
     Column(
         modifier = Modifier
@@ -279,21 +291,35 @@ private fun TableView(block: FormattedBlock.Table, scale: Float) {
                     .height(IntrinsicSize.Min)
             ) {
                 row.forEachIndexed { idx, cell ->
+                    val geomanticShape = GeomanticGlyphs.parseCellToken(cell)
                     Box(
                         modifier = Modifier
                             .width(colWidth)
                             .fillMaxHeight()
-                            .padding(10.dp)
+                            .padding(10.dp),
+                        contentAlignment = if (geomanticShape != null) {
+                            Alignment.Center
+                        } else {
+                            Alignment.CenterStart
+                        }
                     ) {
-                        Text(
-                            text = rememberInlineAnnotatedString(cell),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                fontFamily = ManuscriptSerifFamily,
-                                fontSize = (14f * scale).sp,
-                                lineHeight = (20f * scale).sp
-                            ),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
+                        if (geomanticShape != null) {
+                            GeomanticFigureDotGlyph(
+                                shape = geomanticShape,
+                                width = (32f * scale).dp,
+                                height = (48f * scale).dp
+                            )
+                        } else {
+                            Text(
+                                text = rememberInlineAnnotatedString(cell),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontFamily = ManuscriptSerifFamily,
+                                    fontSize = (14f * scale).sp,
+                                    lineHeight = (20f * scale).sp
+                                ),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
                     }
                     if (idx < row.lastIndex) {
                         Box(
@@ -311,15 +337,29 @@ private fun TableView(block: FormattedBlock.Table, scale: Float) {
 
 @Composable
 private fun rememberInlineAnnotatedString(text: String): AnnotatedString {
-    return remember(text) {
+    val codeBg = MaterialTheme.colorScheme.surfaceContainerHigh
+    return remember(text, codeBg) {
         val segments = MarkdownDocumentParser.parseInlineSegments(text)
         buildAnnotatedString {
             segments.forEach { seg ->
                 when {
+                    seg.isBold && seg.isItalic -> withStyle(
+                        SpanStyle(fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic)
+                    ) {
+                        append(seg.text)
+                    }
                     seg.isBold -> withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
                         append(seg.text)
                     }
                     seg.isItalic -> withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
+                        append(seg.text)
+                    }
+                    seg.isCode -> withStyle(
+                        SpanStyle(
+                            fontFamily = MonoGlyphFamily,
+                            background = codeBg
+                        )
+                    ) {
                         append(seg.text)
                     }
                     else -> append(seg.text)

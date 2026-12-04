@@ -1,0 +1,632 @@
+[
+  {
+    "p": 101,
+    "t": "De l’achat et de la vente (1/2)",
+    "s": "Folio 99 : Règles commerciales reliant Maison 1 (acheteur), Maison 7 (vendeur) et Maison 2 (prix).",
+    "md": "# Chapitre de l’achat et de la vente *(Folio 99)*\n\nDans toute transaction commerciale, la **Maison 1** désigne le demandeur, la **Maison 7** son partenaire ou vendeur, et la **Maison 10** la marchandise ou la valeur obtenue.\n- Si **Kalalaw** ou **Malidjou** occupe M2 ou M7 en accord avec M1, l’affaire procure un bénéfice légitime.\n- Si **Djanfa Almami** ou **Lomara** oppose M1 et M7, il faut redouter une discussion âpre sur le prix."
+  },
+  {
+    "p": 102,
+    "t": "De l’achat et de la vente (2/2)",
+    "s": "Folio 100 : Marchandises périssables, bétail, étoffes et opportunité de revendre.",
+    "md": "# Opportunité de revendre ou de conserver *(Folio 100)*\n\nSi la figure de la Maison 2 est fixe (**Moussa**, **Solomana**, **Nouhoun**), il est avantageux de conserver la marchandise en attendant la hausse ; si elle est mobile (**Taliki**, **Adama**, **Inzan**), il convient de vendre promptement sans différer."
+  },
+  {
+    "p": 103,
+    "t": "Des associations et partenariats (al-Shirka)",
+    "s": "Folio 101 : Fidélité entre associés et partage équitable des bénéfices.",
+    "md": "# Des associations commerciales *(Folio 101)*\n\nOn examine l’entente entre la **Maison 1** et la **Maison 7**, ainsi que la somme des deux *(M1 + M7)* :\n- Si le résultat produit **Badra Ali**, **Moussa** ou **Kalalaw**, la société est loyale et prospère.\n- Si la somme engendre **Lawsana** ou **Mangouchi**, l’un des associés manquera de franchise ou la société se dissoudra prématurément."
+  },
+  {
+    "p": 104,
+    "t": "Des dettes et créances (1/3)",
+    "s": "Folio 102 : Recouvrement d’une dette auprès d’un débiteur et examen de M2 et M8.",
+    "md": "# Chapitre des dettes et créances *(Folio 102)*\n\nLa créance réclamée est jugée par la **Maison 2** *(avoir du créancier)* et la **Maison 8** *(avoir du débiteur, soit la 2e de la 7e)*.\n- Présence de **Malidjou** ou **Ousmana** en M2 et M14 : le remboursement rentre dans les mains du demandeur.\n- Présence de **Inzan** ou **Lawsana** en M8 : le débiteur dissimule ses fonds ou s’éloigne."
+  },
+  {
+    "p": 105,
+    "t": "Des dettes et créances (2/3)",
+    "s": "Folio 103 : Délais de remboursement et rôle des médiateurs.",
+    "md": "# Délais de paiement et médiation *(Folio 103)*\n\nSi **Badra Ali** ou **Tontigui Garya** relie la Maison 3 ou la Maison 11 aux Maisons 2 et 7, un accord amiable ou un intermédiaire bienveillant permettra de régler la créance sans procès."
+  },
+  {
+    "p": 106,
+    "t": "Des dettes et créances (3/3)",
+    "s": "Folio 104 : Cas d’emprunt sollicité par le consultant.",
+    "md": "# Demande de prêt *(Folio 104)*\n\nLorsque le consultant demande s’il obtiendra un prêt, on observe la **Maison 8** et la **Maison 11** : si **Adama**, **Nouhoun** ou **Kalalaw** s’y trouve et passe en M2, le prêt est accordé facilement."
+  },
+  {
+    "p": 107,
+    "t": "Des donations, faveurs et sollicitations auprès des puissants",
+    "s": "Folio 105 : Comment juger une requête adressée à un prince, un gouverneur ou un notable.",
+    "md": "# Sollicitations auprès des puissants *(Folio 105)*\n\nLa **Maison 10** représente le haut responsable et la **Maison 11** ses libéralités. L’apparition de **Nouhoun** *(Soleil)* ou d’**Adama** *(Jupiter)* en M10 et M11 garantit accueil favorable et obtention de la grâce demandée."
+  },
+  {
+    "p": 108,
+    "t": "Des fonctions publiques, charges et nominations",
+    "s": "Folio 106 : Accès à un poste d’autorité, durée du mandat et destitution éventuelle.",
+    "md": "# Charges officielles et élévation *(Folio 106)*\n\n| Figure en Maison 10 | Pronostic de fonction |\n| --- | --- |\n| **Nouhoun** / **Adama** | Élévation solide et durable |\n| **Malidjou** / **Kalalaw** | Nomination heureuse et appuis fidèles |\n| **Lawsana** / **Taliki** | Changement rapide de poste ou mutation |\n| **Mangouchi** / **Solomana** | Obstacles administratifs ou retard |"
+  },
+  {
+    "p": 109,
+    "t": "Des biens immobiliers, maisons et terrains (1/2)",
+    "s": "Folio 107 : Acquisition d’une terre, d’un verger ou d’une demeure selon la Maison 4.",
+    "md": "# Acquisition de terres et demeures *(Folio 107)*\n\nLa **Maison 4** gouverne la terre, les bâtiments et le patrimoine ancestral. Des figures terrestres ou entrantes (**Kalalaw**, **Moussa**, **Ousmana**, **Bayada**) en M4 promettent un bien sain, fertile et durable dans la famille."
+  },
+  {
+    "p": 110,
+    "t": "Des biens immobiliers, maisons et terrains (2/2)",
+    "s": "Folio 108 : Qualité de l’eau d’un domaine, voisinage (M3) et solidité des fondations.",
+    "md": "# Eau, voisinage et solidité du lieu *(Folio 108)*\n\n- **Maison 3** : indique les voisins ; si **Tontigui Garya** ou **Adama** s’y trouve, le voisinage est paisible.\n- **Maison 4** avec **Bayada** ou **Malidjou** : puits abondant et terre bénie.\n- **Lomara** ou **Lawsana** en M4 : fissures, litiges de bornage ou nécessité de réparations."
+  },
+  {
+    "p": 111,
+    "t": "De la construction d’un édifice et du creusement des puits",
+    "s": "Folio 109 : Succès des chantiers, fouilles hydrauliques et source souterraine.",
+    "md": "# Construction et creusement de puits *(Folio 109)*\n\nPour creuser un puits ou un *falaj* *(canal d’irrigation omanais)*, il est très favorable que des figures aqueuses (**Bayada**, **Taliki**, **Moussa**) ou fécondes (**Kalalaw**, **Malidjou**) occupent la Maison 4 et se reflètent en M15."
+  },
+  {
+    "p": 112,
+    "t": "Des héritages et biens des défunts (Mīrāth)",
+    "s": "Folio 110 : Part revenant au consultant depuis la Maison 8 et la Maison 4.",
+    "md": "# Chapitre des successions *(Folio 110)*\n\nL’héritage se lit en **Maison 8** *(biens du défunt)* et en **Maison 2** *(part reçue)*. Si la même figure joint M8 et M2 sans entrave de M12, la part successorale parvient intacte sans contestation."
+  },
+  {
+    "p": 113,
+    "t": "Des dépôts confiés à autrui (al-Wadī‘a)",
+    "s": "Folio 111 : Sécurité d’un bien confié en garde et restitution fidèle.",
+    "md": "# Des dépôts et objets confiés *(Folio 111)*\n\nLe dépositaire est représenté par la **Maison 7** et le bien confié par la **Maison 8**. Une figure fixe et droite (**Ousmana**, **Moussa**, **Bayada**) garantit probité et restitution intégrale."
+  },
+  {
+    "p": 114,
+    "t": "Des procès, querelles et litiges (1/3)",
+    "s": "Folio 112 : Qui l’emportera devant le cadi : examen de M1, M7, M10 (le Juge) et M15.",
+    "md": "# Procès et différends en justice *(Folio 112)*\n\n- **Maison 1** : le demandeur *(ou consultant)*.\n- **Maison 7** : l’adversaire.\n- **Maison 10** : le magistrat / cadi.\nL’avantage revient au parti dont la figure l’emporte en dignité élémentaire, occupe un angle ou s’accorde directement avec la Maison 10 et la Maison 15."
+  },
+  {
+    "p": 115,
+    "t": "Des procès, querelles et litiges (2/3)",
+    "s": "Folio 113 : Réconciliation hors tribunal et rôle des témoins.",
+    "md": "# Issue pacifique ou poursuite du litige *(Folio 113)*\n\nLorsque **Badra Ali**, **Kalalaw** ou **Tontigui Garya** relie M1 et M7 par passage en M13 ou M14, les parties finissent par s’entendre à l’amiable."
+  },
+  {
+    "p": 116,
+    "t": "Des procès, querelles et litiges (3/3)",
+    "s": "Folio 114 : Fausseté des accusations et preuves décisives.",
+    "md": "# Examen des preuves et témoignages *(Folio 114)*\n\nSi la Maison 3 *(lettres, actes, témoins de proximité)* et la Maison 9 *(serments, preuves religieuses)* contiennent **Bayada** ou **Adama**, la vérité éclate en faveur de l’innocent."
+  },
+  {
+    "p": 117,
+    "t": "Des souhaits, espoirs et projets personnels",
+    "s": "Folio 115 : Lecture de la Maison 11 et des alliances avec M1 et M15.",
+    "md": "# Des vœux et espérances *(Folio 115)*\n\nLa **Maison 11** est le siège des vœux et des amis secourables. Si **Malidjou**, **Adama**, **Nouhoun** ou **Kalalaw** l’occupe et entre en trigone avec M1 ou se retrouve en M15, le vœu se réalise avec facilité."
+  },
+  {
+    "p": 118,
+    "t": "Des amitiés, alliances et réputations",
+    "s": "Folio 116 : Sincérité d’un ami, fidélité d’un protecteur et médisance.",
+    "md": "# Amitiés et fidélité *(Folio 116)*\n\nUn ami véritable se reconnaît en M11 par une figure concordante et stable ; une figure sortante ou martienne en M12 (**Djanfa Almami**, **Lomara**, **Lawsana**) signale un envieux ou un calomniateur dissimulé."
+  },
+  {
+    "p": 119,
+    "t": "Des rêves, songes et présages nocturnes",
+    "s": "Folio 117 : Interprétation de la véracité d’un songe selon M3, M9 et la Lune.",
+    "md": "# Des songes et visions nocturnes *(Folio 117)*\n\nLes songes relèvent principalement de la **Maison 9** *(visions hautes)* et de la **Maison 3** *(songes courants)*. Si **Bayada**, **Adama** ou **Taliki** s’y trouve avec un bon Juge, le rêve porte un avertissement ou une annonce véritable."
+  },
+  {
+    "p": 120,
+    "t": "Des lettres, nouvelles et rumeurs publiques",
+    "s": "Folio 118 : Savoir si une rumeur est vraie ou forgée selon M3, M5 et M13.",
+    "md": "# Vérité ou fausseté d’une nouvelle *(Folio 118)*\n\nOn examine la **Maison 3** et la **Maison 5** *(les messagers)* : une figure fixe (**Moussa, Nouhoun, Bayada**) confirme la véracité de la nouvelle ; une figure erratique ou double (**Inzan, Lawsana, Taliki**) indique une rumeur exagérée ou changeante."
+  },
+  {
+    "p": 121,
+    "t": "De la science, des études et de la maîtrise d’un art",
+    "s": "Folio 119 : Succès dans les études religieuses, les lettres ou la transmission savante.",
+    "md": "# Des études et du savoir *(Folio 119)*\n\nLa recherche du savoir s’examine en **Maison 9** *(haute science)* et en **Maison 5** *(intelligence et disciples)*. **Adama**, **Badra Ali** et **Bayada** annoncent vivacité d’esprit, mémoire claire et progression rapide sous un maître compétent."
+  },
+  {
+    "p": 122,
+    "t": "De l’art de la géomancie et de l’apprentissage du disciple",
+    "s": "Folio 120 : Signes d’aptitude pour celui qui entreprend l’étude du ‘Ilm al-Raml.",
+    "md": "# Aptitude à l’étude du Raml *(Folio 120)*\n\nSi la Maison 1 et la Maison 9 réunissent **Badra Ali**, **Adama** ou **Tontigui Garya** sans opposition de **Mangouchi**, le disciple acquerra une compréhension pénétrante des correspondances."
+  },
+  {
+    "p": 123,
+    "t": "Des ennemis cachés et personnes envieuses",
+    "s": "Folio 121 : Démasquer l’origine d’une hostilité secrète en Maison 12.",
+    "md": "# Ennemis secrets et embûches *(Folio 121)*\n\nLa **Maison 12** révèle les adversaires cachés. Si la figure de M12 se retrouve également en M3, l’hostilité vient d’un proche ou d’un voisin ; en M6, d’un subordonné ; en M7, d’un proche allié ou conjoint."
+  },
+  {
+    "p": 124,
+    "t": "De la crainte, de l’emprisonnement et de la délivrance",
+    "s": "Folio 122 : Durée d’une détention et signes de libération prochaine.",
+    "md": "# Détention et libération *(Folio 122)*\n\nUn captif retenu sous **Solomana** *(l’Entrave)* ou **Mangouchi** en M12 subit une attente prolongée. Dès qu’une figure mobile et sortante (**Taliki**, **Lawsana**, **Adama**) ou **Malidjou** frappe M1, M4 ou M15, la libération approche."
+  },
+  {
+    "p": 125,
+    "t": "Protection contre les ruses et dénouement des épreuves",
+    "s": "Folio 123 : Fin des hostilités et victoire morale sur les oppositions.",
+    "md": "# Dénouement des épreuves *(Folio 123)*\n\nLorsque le Témoin du consultant (M13) domine en force élémentaire celui de l’opposant et que la Maison 15 donne **Nouhoun** ou **Adama**, les intrigues adverses se dissipent d’elles-mêmes."
+  },
+  {
+    "p": 126,
+    "t": "Chapitre du mariage et de l’union (1/6) — Demandes et consentement",
+    "s": "Folio 124 : Règles fondamentales unissant M1, M7, M5 et Vénus (Tontigui Garya / Kalalaw).",
+    "md": "# Chapitre du mariage — Al-Nikāḥ *(Folio 124)*\n\nPour toute demande en mariage, on observe la **Maison 1** *(le prétendant)*, la **Maison 7** *(la future épouse)*, la **Maison 10** *(le tuteur et l’acte)* et les figures de Vénus (**Tontigui Garya** et **Kalalaw**).\n- Si **Kalalaw** ou **Malidjou** unit M1 et M7 ou s’établit en M15, l’union se conclut dans la joie et l’affection."
+  },
+  {
+    "p": 127,
+    "t": "Chapitre du mariage (2/6) — Accord des familles et dot",
+    "s": "Folio 125 : Rôle de la Maison 2 (dot), Maison 4 (parents) et Maison 10.",
+    "md": "# Accord des familles et conditions matérielles *(Folio 125)*\n\nL’agrément du père ou du tuteur se lit en **Maison 4** et **Maison 10**. Des figures bienveillantes en M2 et M8 indiquent une entente aisée sur le douaire *(mahr)* et l’installation du foyer."
+  },
+  {
+    "p": 128,
+    "t": "Chapitre du mariage (3/6) — Vertu, caractère et beauté de l’épouse",
+    "s": "Folio 126 : Portraits moraux et physiques déduits de la figure en Maison 7.",
+    "md": "# Qualités et caractère en Maison 7 *(Folio 126)*\n\n| Figure en M7 | Caractère indiqué |\n| --- | --- |\n| **Bayada** / **Tontigui Garya** | Douceur, droiture, pudeur et concorde |\n| **Kalalaw** / **Malidjou** | Joie du foyer, aisance et fécondité |\n| **Adama** | Noblesse d’âme et bonne réputation |\n| **Lomara** / **Djanfa Almami** | Tempérament vif, impulsivité |\n| **Mangouchi** / **Solomana** | Réserve, froideur ou lenteur à s’ouvrir |"
+  },
+  {
+    "p": 129,
+    "t": "Chapitre du mariage (4/6) — Durée de l’union ou séparation",
+    "s": "Folio 127 : Stabilité du lien conjugal, crainte de discorde ou de divorce.",
+    "md": "# Concorde ou discorde conjugale *(Folio 127)*\n\nSi la figure de M1 et celle de M7 se transmettent en M13 et M14 et engendrent en M15 une figure d’union (**Badra Ali**, **Moussa**, **Kalalaw**), le mariage est durable. Si M15 produit **Lawsana** ou **Djanfa Almami** avec opposition de M12, des tensions menacent l’entente."
+  },
+  {
+    "p": 130,
+    "t": "Chapitre du mariage (5/6) — Fidélité et jalousie dans le couple",
+    "s": "Folio 128 : Réponse aux soupçons conjugaux et apaisement des cœurs.",
+    "md": "# Soupçons et fidélité conjugale *(Folio 128)*\n\nJe te conseille la plus grande prudence avant d’accuser quiconque. Seule la présence répétée de **Bayada** en M7 et M14 confirme l’innocence et la pureté ; en présence d’indices ambigus, évite toute conclusion hâtive qui briserait un foyer."
+  },
+  {
+    "p": 131,
+    "t": "Chapitre du mariage (6/6) — Remariage et union tardive",
+    "s": "Folio 129 : Cas d’un second mariage et présence d’enfants d’une première union.",
+    "md": "# Second mariage et liens antérieurs *(Folio 129)*\n\nLes figures doubles ou communes (**Badra Ali**, **Inzan**, **Ousmana**) entre M7 et M11 annoncent souvent un remariage ou une union impliquant des liens familiaux préexistants."
+  },
+  {
+    "p": 132,
+    "t": "De la grossesse et de la fécondité (1/5)",
+    "s": "Folio 130 : Savoir s’il y a grossesse avérée selon la Maison 5 et les figures fécondes.",
+    "md": "# Chapitre de la grossesse *(Folio 130)*\n\nLa grossesse s’examine par la **Maison 5** *(les enfants)*, la **Maison 1** et la **Maison 7**. Si une figure aqueuse ou féconde (**Bayada**, **Kalalaw**, **Malidjou**, **Tontigui Garya**) occupe M5 et s’unit à une figure entrante en M13/M14, la grossesse est confirmée."
+  },
+  {
+    "p": 133,
+    "t": "De la grossesse (2/5) — Sexe de l’enfant à naître",
+    "s": "Folio 131 : Application exacte des figures masculines (incl. Djanfa Almami) vs féminines (incl. Nouhoun et Kalalaw).",
+    "md": "# Garçon ou fille : détermination du sexe *(Folio 131)*\n\nOn examine la figure occupant la **Maison 5**, son aspect vers M15 et la nature masculine ou féminine établie au chapitre des polarités :\n- **Signes de garçon *(masculins)* :** **Djanfa Almami**, **Adama**, **Tontigui Garya**, **Malidjou**, **Lomara**, **Taliki**.\n- **Signes de fille *(féminines)* :** **Kalalaw**, **Nouhoun**, **Badra Ali**, **Moussa**, **Bayada**, **Ousmana**, **Inzan**, **Solomana**.\n- En cas de figure double (**Badra Ali**, **Moussa**) répétée aux angles, possibilité de jumeaux."
+  },
+  {
+    "p": 134,
+    "t": "De la grossesse (3/5) — Santé de la mère et déroulement",
+    "s": "Folio 132 : Évaluation des risques en Maison 6 et Maison 8 pendant la gestation.",
+    "md": "# Santé de la mère pendant la grossesse *(Folio 132)*\n\nSi la Maison 6 et la Maison 8 sont libres de **Lomara** et de **Mangouchi** et que **Bayada** ou **Adama** veille en M5 ou M11, la gestation suit un cours paisible et sain."
+  },
+  {
+    "p": 135,
+    "t": "De la grossesse (4/5) — Moment et facilité de l’accouchement",
+    "s": "Folio 133 : Signes d’accouchement prompt et heureux en Maisons 5, 1 et 15.",
+    "md": "# Accouchement et délivrance *(Folio 133)*\n\nLes figures sortantes et bienveillantes (**Malidjou**, **Adama**, **Taliki**) en M5 et M15 annoncent un accouchement rapide et aisé ; **Solomana** ou **Mangouchi** en M5 annonce une délivrance lente nécessitant assistance."
+  },
+  {
+    "p": 136,
+    "t": "De la grossesse (5/5) — Avenir et nature de l’enfant",
+    "s": "Folio 134 : Qualités morales et fortune de l’enfant selon les Maisons 5, 9 et 10.",
+    "md": "# Destinée et éducation de l’enfant *(Folio 134)*\n\nLorsque la figure de la Maison 5 passe en **Maison 9** *(piété, science)* ou en **Maison 10** *(élévation)* sous les traits d’**Adama**, **Nouhoun** ou **Kalalaw**, l’enfant grandira honoré et source de joie pour ses parents."
+  },
+  {
+    "p": 137,
+    "t": "Des enfants, de l’éducation et des nouvelles de la famille",
+    "s": "Folio 135 : Entente entre parents et enfants, obéissance et éloignement éventuel.",
+    "md": "# Relations entre parents et enfants *(Folio 135)*\n\nL’accord élémentaire entre M4 *(les parents)* et M5 *(les enfants)* mesure la piété filiale et l’harmonie domestique. Une opposition directe avertit d’un besoin de dialogue et de douceur."
+  },
+  {
+    "p": 138,
+    "t": "Des frères, sœurs, voisins et proches (Maison 3)",
+    "s": "Folio 136 : Soutien fraternel, querelles de voisinage et courts trajets.",
+    "md": "# Fratrie et voisinage *(Folio 136)*\n\nLa **Maison 3** indique l’état des frères et sœurs ainsi que du voisinage immédiat. Si **Nouhoun** ou **Malidjou** y réside et se lie à M1, un frère ou un proche apportera un appui précieux."
+  },
+  {
+    "p": 139,
+    "t": "Des parents, ancêtres et réputation familiale (Maison 4)",
+    "s": "Folio 137 : Longévité du père, concorde avec la mère (M10) et héritage moral.",
+    "md": "# Des parents et du foyer familial *(Folio 137)*\n\nLe père est signifié par la **Maison 4** et la mère par la **Maison 10**. La présence de figures bénéfiques et stables dans ces deux angles assure santé, harmonie du foyer et pérennité de l’héritage."
+  },
+  {
+    "p": 140,
+    "t": "Des serviteurs, employés et aides domestiques",
+    "s": "Folio 138 : Fidélité et utilité d’un employé ou compagnon selon la Maison 6.",
+    "md": "# Employés, aides et collaborateurs *(Folio 138)*\n\nPour juger un serviteur ou un employé, on lit la **Maison 6** : **Ousmana**, **Kalalaw** et **Adama** témoignent de loyauté et d’utilité ; **Inzan** ou **Lawsana** laisse craindre négligence ou départ soudain."
+  },
+  {
+    "p": 141,
+    "t": "Des animaux domestiques, montures et troupeaux (1/2)",
+    "s": "Folio 139 : Achat de bétail, dromadaires, chevaux et état du cheptel (M6 et M12).",
+    "md": "# Cheptel et montures *(Folio 139)*\n\nLes petits animaux domestiques se lisent en **Maison 6**, les grandes montures *(chameaux, chevaux)* en **Maison 12**. Des figures saines et fécondes (**Kalalaw**, **Bayada**, **Malidjou**) assurent prospérité du troupeau."
+  },
+  {
+    "p": 142,
+    "t": "Des animaux domestiques et bétail perdu (2/2)",
+    "s": "Folio 140 : Recherche d’une bête égarée et direction de sa fuite.",
+    "md": "# Bête égarée ou échappée *(Folio 140)*\n\nSi la figure de M12 revient en M4 ou M7 sous une forme entrante (**Ousmana**, **Malidjou**), l’animal sera retrouvé ou reviendra vers l’étable ; dans le sens indiqué par l’élément dominant de la figure de M12."
+  },
+  {
+    "p": 143,
+    "t": "De l’agriculture, des semailles et des palmeraies (1/2)",
+    "s": "Folio 141 : Rendement des récoltes, dattes et céréales selon la Maison 4 et Jupiter.",
+    "md": "# Agriculture et fécondité des terres *(Folio 141)*\n\nPour les semailles et la récolte des palmeraies, on inspecte la **Maison 4** *(le sol)*, la **Maison 2** *(le produit)* et **Adama / Kalalaw / Bayada** qui annoncent abondance et qualité des fruits."
+  },
+  {
+    "p": 144,
+    "t": "De l’agriculture, de la pluie et des saisons (2/2)",
+    "s": "Folio 142 : Présages d’irrigation suffisante ou de sécheresse.",
+    "md": "# Irrigation et abondance des récoltes *(Folio 142)*\n\nLa présence des figures d’Eau (**Bayada**, **Taliki**, **Moussa**) en M4 et M10 annonce pluies bienfaisantes et plein débit des sources ; celle de **Lomara** et **Djanfa Almami** sans tempérament humide laisse craindre la sécheresse."
+  },
+  {
+    "p": 145,
+    "t": "Des métiers artisanaux, du commerce maritime et des caravanes",
+    "s": "Folio 143 : Comparaison entre plusieurs voies professionnelles pour le consultant.",
+    "md": "# Choix d’un métier ou négoce *(Folio 143)*\n\n- Figures ignées ou martiennes en M10 : travail des métaux, défense, commandement.\n- Figures aqueuses en M9/M10 : négoce maritime, pêche, transport.\n- Figures vénusiennes ou joviennes en M10 : étoffes, parfums, enseignement, magistrature."
+  },
+  {
+    "p": 146,
+    "t": "Des guerres, sièges et affrontements armés (1/3)",
+    "s": "Folio 144 : Force comparée des deux camps (M1 vs M7) et issues probables.",
+    "md": "# Issues des conflits armés *(Folio 144)*\n\nDans les questions militaires ou rivalités ouvertes, **M1** et **M13** figurent le camp du demandeur ; **M7** et **M14** celui de l’adversaire. La présence de **Nouhoun** ou **Djanfa Almami** en angle droit fortifie le camp concerné."
+  },
+  {
+    "p": 147,
+    "t": "Des guerres, sièges et trêves (2/3)",
+    "s": "Folio 145 : Résistance d’une forteresse (M4) et perspective de paix.",
+    "md": "# Siège d’une place forte et trêve *(Folio 145)*\n\nSi la **Maison 4** contient **Solomana** ou **Moussa** sans brèche vers M7, la place résiste solidement. Une figure d’accord (**Badra Ali**, **Tontigui Garya**, **Kalalaw**) en M15 incline les deux partis vers une trêve."
+  },
+  {
+    "p": 148,
+    "t": "Des guerres et affrontements (3/3) — Calcul par lettres des chefs",
+    "s": "Folio 146 : Méthode complémentaire par valeur numérique des noms des belligérants.",
+    "md": "# Comparaison par noms *(Ghālib wa Maghlūb)* *(Folio 146)*\n\nRetiens également la règle complémentaire combinant la valeur *Abjad* des noms des chefs avec le reste modulo 9 ou avec le maître planétaire du jour afin de corroborer les indications du *Takht*."
+  },
+  {
+    "p": 149,
+    "t": "De la longévité et des âges de la vie",
+    "s": "Folio 147 : Règles traditionnelles de prudence face aux questions sur la durée de vie.",
+    "md": "# Prudence sur la question de la vie et de la mort *(Folio 147)*\n\nJe t’avertis avec solennité que le terme de la vie (*al-ajal*) appartient au mystère exclusif de Dieu. Nos anciens maîtres évaluaient simplement la vigueur du tempérament par la Maison 1 et son lien avec la Maison 8, sans jamais prononcer d’arrêt présomptueux."
+  },
+  {
+    "p": 150,
+    "t": "Des périls évités et de la sauvegarde",
+    "s": "Folio 148 : Protection du voyageur ou du malade lorsque M11 ou Jupiter intervient.",
+    "md": "# Signes de sauvegarde et de secours *(Folio 148)*\n\nMême devant un thème chargé de menaces en M8 ou M12, la présence d’**Adama**, **Malidjou** ou **Nouhoun** en M1, M11 ou M15 signale une issue salvatrice et la dissipation du danger."
+  },
+  {
+    "p": 151,
+    "t": "Des changements de demeure et d’expatriation",
+    "s": "Folio 149 : Opportunité de déménager ou de rester en son lieu (M4 vs M9).",
+    "md": "# Demeurer ou changer de résidence *(Folio 149)*\n\nOn compare la **Maison 4** *(demeure actuelle)* et la **Maison 7** ou **Maison 9** *(nouveau séjour)*. Si la nouvelle maison porte une figure plus noble et plus stable que M4, le déplacement est avantageux."
+  },
+  {
+    "p": 152,
+    "t": "Des alliances politiques et faveurs des gouvernants",
+    "s": "Folio 150 : Bienveillance du souverain ou changement de faveur en Maison 10.",
+    "md": "# Relations avec l’autorité *(Folio 150)*\n\n**Nouhoun**, figure du Soleil et du Sultan, en M10 en aspect amical avec M1, annonce la considération du souverain et le maintien des prérogatives ; **Lawsana** ou **Inzan** invite à la réserve face aux revirements de cour."
+  },
+  {
+    "p": 153,
+    "t": "Des cadeaux, présents et dons attendus",
+    "s": "Folio 151 : Valeur et provenance d’un présent selon M5, M2 et M11.",
+    "md": "# Des dons et présents *(Folio 151)*\n\nLa nature du don se lit en **Maison 5** et **Maison 2** : *Nouhoun/Ousmana* évoque l’or ou un objet précieux ; *Bayada/Taliki* l’argent ou les perles ; *Kalalaw/Tontigui Garya* des étoffes ou parfums."
+  },
+  {
+    "p": 154,
+    "t": "Des associations intellectuelles et confréries",
+    "s": "Folio 152 : Entente dans une assemblée savante ou un projet collectif.",
+    "md": "# Projets collectifs et assemblées *(Folio 152)*\n\nLa figure **Moussa** *(l’Assemblée)* et **Badra Ali** *(la Réunion)* en M11 ou M15 indiquent un rassemblement harmonieux où les volontés convergent vers un même dessein."
+  },
+  {
+    "p": 155,
+    "t": "Récapitulation des jugements de la première partie",
+    "s": "Folio 153 : Synthèse méthodologique reliant les maisons 1, 2, 4, 5, 7, 10, 11 et 15.",
+    "md": "# Synthèse des jugements généraux *(Folio 153)*\n\nAvant d’aborder les grands chapitres spécialisés sur l’absent, la maladie, le voyage, le vol et le trésor, je récapitule devant toi la hiérarchie de lecture : croise toujours la maison propre de la question avec son contraire (7e maison à partir d’elle) et vérifie l’arrêt du Juge en M15."
+  },
+  {
+    "p": 156,
+    "t": "Chapitre de l’absent et du disparu (1/6) — État général",
+    "s": "Folio 154 : Comment localiser l’état d’un absent (vivant, en bonne santé, retenu ou en chemin).",
+    "md": "# Chapitre de l’absent *(al-Ghā’ib)* *(Folio 154)*\n\nPour s’enquérir d’une personne absente, la **Maison 7** représente l’absent lui-même *(ou la maison de son lien de parenté : M3 pour un frère, M4 pour le père, M5 pour l’enfant)*, et la **Maison 9** son trajet et ses nouvelles.\n- Si la figure de l’absent est vivace et entre en M1 ou M4 : bonne santé et retour prochain."
+  },
+  {
+    "p": 157,
+    "t": "Chapitre de l’absent (2/6) — Est-il vivant ou décédé ?",
+    "s": "Folio 155 : Signes de vie certaine (figures entrantes, solaires et jupitériennes) vs signes graves.",
+    "md": "# Vie ou mort de l’absent *(Folio 155)*\n\n- **Signes de vie :** présence d’**Adama**, **Nouhoun**, **Kalalaw**, **Malidjou** ou **Bayada** dans la maison de l’absent et dans ses témoins.\n- **Signes d’inquiétude :** si le significateur de l’absent passe sans soutien dans sa 8e maison dérivée *(la Maison 2 pour M7)* sous les traits de **Mangouchi** ou **Lomara**, il convient d’examiner s’il ne traverse pas une épreuve de santé ou une longue séparation."
+  },
+  {
+    "p": 158,
+    "t": "Chapitre de l’absent (3/6) — S’il revient bientôt ou tarde",
+    "s": "Folio 156 : Indicateurs d’arrivée imminente : figures entrantes en M1, M4 ou M7.",
+    "md": "# Proximité du retour *(Folio 156)*\n\n| Configuration | Signification |\n| --- | --- |\n| Figure mobile ou entrante en M7 → M1 | Retour très proche |\n| **Badra Ali** / **Taliki** en M3 et M9 | Arrivée imminente de lettres ou messagers |\n| **Solomana** / **Moussa** en M9 | Séjour prolongé sur place avant le départ |\n| **Lawsana** en M9 | Déplacement vers un lieu encore plus lointain |"
+  },
+  {
+    "p": 159,
+    "t": "Chapitre de l’absent (4/6) — Lieu et direction où il se trouve",
+    "s": "Folio 157 : Usage des points cardinaux et des environnements (mer, ville, campagne).",
+    "md": "# Localisation géographique de l’absent *(Folio 157)*\n\nOn déduit la direction et le cadre où séjourne l’absent d’après la figure de sa maison et de la Maison 9 : *Bayada / Taliki* indique une ville côtière ou un voyage sur mer ; *Nouhoun / Adama* une capitale ou lieu élevé ; *Mangouchi / Solomana* une région montagneuse ou isolée."
+  },
+  {
+    "p": 160,
+    "t": "Chapitre de l’absent (5/6) — Ce qu’il rapporte de son voyage",
+    "s": "Folio 158 : Gains matériels ou pertes durant son absence selon la 2e de sa maison.",
+    "md": "# Bilan matériel du voyage de l’absent *(Folio 158)*\n\nEn prenant la maison suivante celle de l’absent *(M8 pour l’absent en M7)*, on juge ses ressources : **Kalalaw**, **Malidjou** ou **Ousmana** indique qu’il revient prospère et chargé de biens."
+  },
+  {
+    "p": 161,
+    "t": "Chapitre de l’absent (6/6) — Nouvelles du fugitif ou serviteur en fuite",
+    "s": "Folio 159 : Cas particulier d’une personne ou monture qui a fui.",
+    "md": "# Du fugitif *(al-Ābiq)* *(Folio 159)*\n\nSi la figure du fugitif en M6 ou M12 se retrouve en M1, M4 ou M10, il revient de son plein gré ou est retrouvé rapidement ; si elle passe en M9 sous **Taliki** ou **Lawsana**, il a gagné une contrée éloignée."
+  },
+  {
+    "p": 162,
+    "t": "Chapitre des maladies (1/7) — Diagnostic général et siège du mal",
+    "s": "Folio 160 : Rôle de la Maison 1 (le malade), la Maison 6 (la maladie) et la Maison 8 (issue critique).",
+    "md": "# Chapitre des maladies *(al-Amrāḍ)* *(Folio 160)*\n\nDans toute consultation médicale traditionnelle :\n- **Maison 1** : vitalité du malade.\n- **Maison 6** : nature, cause humorale et siège de l’affection.\n- **Maison 10** : le médecin et l’efficacité du traitement.\n- **Maison 4** : fin de la maladie."
+  },
+  {
+    "p": 163,
+    "t": "Chapitre des maladies (2/7) — Cause humorale de l’affection",
+    "s": "Folio 161 : Chaud, froid, sec ou humide selon l’élément dominant de M6.",
+    "md": "# Nature humorale de la maladie *(Folio 161)*\n\n- **Feu dominant (*Lomara, Djanfa Almami, Adama*) :** fièvre chaude, inflammation, excès de bile.\n- **Air dominant (*Tontigui Garya, Kalalaw*) :** troubles respiratoires, sang ou palpitations.\n- **Eau dominante (*Bayada, Taliki*) :** flegme, frissons, humidité excessive.\n- **Terre dominante (*Mangouchi, Solomana*) :** langueur froide, sécheresse, mélancolie."
+  },
+  {
+    "p": 164,
+    "t": "Chapitre des maladies (3/7) — Localisation anatomique",
+    "s": "Folio 162 : Correspondance entre le rang ouvert ou répété et la région du corps affectée.",
+    "md": "# Localisation corporelle *(Folio 162)*\n\nSelon la maison où se répète la figure de la Maison 6 : en M1 la tête ; en M2 la gorge ; en M3/M5 la poitrine et le cœur ; en M4/M6 le ventre et les viscères ; en M9/M12 les membres inférieurs."
+  },
+  {
+    "p": 165,
+    "t": "Chapitre des maladies (4/7) — Signes de guérison prompte",
+    "s": "Folio 163 : Appui des figures bénéfiques et transition vers des figures saines.",
+    "md": "# Pronostic de guérison *(Folio 163)*\n\nLa présence d’**Adama**, **Bayada**, **Malidjou**, **Tontigui Garya**, **Nouhoun** ou **Kalalaw** en M1, M4, M10 et M15 annonce le rétablissement complet et le recul de la fièvre."
+  },
+  {
+    "p": 166,
+    "t": "Chapitre des maladies (5/7) — Maladies longues ou chroniques",
+    "s": "Folio 164 : Rôle des figures fixes (Moussa, Solomana, Mangouchi) en M6 et M1.",
+    "md": "# Durée et évolution de l’affection *(Folio 164)*\n\n- Figures mobiles en M6 (**Taliki, Djanfa Almami, Adama**) : crise brève suivie d’une issue rapide.\n- Figures fixes (**Moussa, Solomana, Mangouchi**) en M1 et M6 : affection lente demandant patience et régularité dans les soins."
+  },
+  {
+    "p": 167,
+    "t": "Chapitre des maladies (6/7) — Efficacité du médecin et des remèdes",
+    "s": "Folio 165 : Lecture de la Maison 10 et opposition humorale du remède.",
+    "md": "# Choix du médecin et du remède *(Folio 165)*\n\nSi la **Maison 10** porte une figure amie et que son élément tempère l’excès de la Maison 6 (par exemple une figure froide et humide pour calmer une fièvre bilieuse), le traitement choisi produit un prompt soulagement."
+  },
+  {
+    "p": 168,
+    "t": "Chapitre des maladies (7/7) — Signes de gravité et rappel de retenue",
+    "s": "Folio 166 : Prudence devant la répétition en M8 et confiance en la miséricorde divine.",
+    "md": "# Gravité et réserve déontologique *(Folio 166)*\n\nSi la figure de M1 passe directement en M8 sous **Mangouchi**, **Lomara** ou **Lawsana** sans appui d’**Adama** ni de **Kalalaw**, la situation est délicate et réclame une vigilance accrue des proches et des médecins, sans jamais désespérer de la guérison divine."
+  },
+  {
+    "p": 169,
+    "t": "Chapitre des voyages (1/6) — Opportunité du départ",
+    "s": "Folio 167 : Examen de M1, M9 (le voyage) et M10 (résultat lointain).",
+    "md": "# Chapitre des voyages — Al-Safar *(Folio 167)*\n\nPour juger un projet de voyage, on observe la **Maison 1** *(le voyageur)*, la **Maison 9** *(la route)* et la **Maison 7** *(la destination)*. Des figures mobiles et favorables (**Adama**, **Taliki**, **Malidjou**, **Nouhoun**) en M9 promettent un trajet sûr et fructueux."
+  },
+  {
+    "p": 170,
+    "t": "Chapitre des voyages (2/6) — Sécurité de la route et obstacles",
+    "s": "Folio 168 : Prévision des embûches, brigands ou retards en M3, M9 et M12.",
+    "md": "# Sécurité du trajet *(Folio 168)*\n\n- **Djanfa Almami** ou **Lomara** en M9 avec **Lawsana** en M12 : risque de querelle, chaleur excessive ou embûche sur la route — mieux vaut différer le départ.\n- **Solomana** ou **Mangouchi** en M9 : routes ralenties ou obstacles administratifs aux étapes."
+  },
+  {
+    "p": 171,
+    "t": "Chapitre des voyages (3/6) — Voyages par mer et navigation",
+    "s": "Folio 169 : État des vents, de la houle et du navire (figures aqueuses et aériennes).",
+    "md": "# Voyages maritimes et navigation *(Folio 169)*\n\nTrès développé dans la tradition omanaise, ce passage étudie les traversées maritimes :\n- **Bayada**, **Taliki** et **Kalalaw** en M9 et M15 : mer calme, vents favorables et arrivée saine au port.\n- **Lomara** ou **Djanfa Almami** opposé à **Moussa** en M4/M9 : grains, mer agitée ou relâche forcée."
+  },
+  {
+    "p": 172,
+    "t": "Chapitre des voyages (4/6) — Compagnons de route et montures",
+    "s": "Folio 170 : Accord avec les compagnons de caravane ou d’équipage (M3, M7, M11).",
+    "md": "# Compagnons de voyage *(Folio 170)*\n\nLa concorde avec les compagnons de route se vérifie entre M1 et M3/M11 : la présence de **Badra Ali** ou **Tontigui Garya** assure entraide et bonne compagnie."
+  },
+  {
+    "p": 173,
+    "t": "Chapitre des voyages (5/6) — Profits et honneurs recueillis au loin",
+    "s": "Folio 171 : Résultat financier et social d’une expédition ou expatriation.",
+    "md": "# Succès du voyage lointain *(Folio 171)*\n\nLorsque **Nouhoun** ou **Kalalaw** unit la Maison 9 et la Maison 10 avec retour vers M2, le voyage rapporte gain, renommée et agrément."
+  },
+  {
+    "p": 174,
+    "t": "Chapitre des voyages (6/6) — Durée de l’absence et retour au foyer",
+    "s": "Folio 172 : Passage de la figure de M9 vers M4 ou M1.",
+    "md": "# Durée du séjour et retour *(Folio 172)*\n\nSi la figure de M9 se retrouve en M4 sous aspect entrant (**Malidjou**, **Ousmana**), le voyageur reviendra sain et sauf en sa demeure ; si elle reste fixée en M9 ou M10, son séjour à l’étranger se prolongera."
+  },
+  {
+    "p": 175,
+    "t": "Des objets perdus, volés et des voleurs (1/8)",
+    "s": "Folio 173 : Distinction entre perte accidentelle et vol intentionnel.",
+    "md": "# Chapitre des vols et objets perdus *(Folio 173)*\n\nL’objet perdu ou dérobé s’examine en **Maison 2** *(le bien)* et **Maison 7** *(le voleur ou détenteur)*.\n- Si la figure de M2 est immobile en M4 ou M1 : l’objet est simplement égaré dans la maison et n’a pas été volé.\n- Si elle passe en M7 ou M12 sous figure mobile ou étrangère : il a été pris par autrui."
+  },
+  {
+    "p": 176,
+    "t": "Des vols (2/8) — L’objet sera-t-il retrouvé ?",
+    "s": "Folio 174 : Signes de récupération selon les figures entrantes et le lien M2–M1.",
+    "md": "# Récupération de l’objet volé *(Folio 174)*\n\n| Configuration | Pronostic |\n| --- | --- |\n| Figure de M2 passant en M1, M4 ou M13 | Objet retrouvé intact |\n| Figure entrante (**Malidjou**, **Ousmana**, **Kalalaw**) en M2 et M15 | Restitution rapide |\n| **Lawsana**, **Inzan** ou **Taliki** en M2 → M9 | Dispersion ou sortie hors du lieu |\n| **Solomana** en M2 et M4 | Objet caché non loin du lieu d’origine |"
+  },
+  {
+    "p": 177,
+    "t": "Des vols (3/8) — Le voleur est-il de la maison ou étranger ?",
+    "s": "Folio 175 : Indices de proximité domestique ou d’intrusion extérieure.",
+    "md": "# Proximité du voleur *(Folio 175)*\n\n- Si la figure de la Maison 7 *(le voleur)* apparaît déjà parmi les **quatre Mères (M1–M4)** : celui qui a commis le vol fait partie de l’entourage proche ou du foyer.\n- Si elle n’apparaît que parmi les **Filles ou Nièces**, ou relève de M9/M12 : il s’agit d’un étranger venu du dehors."
+  },
+  {
+    "p": 178,
+    "t": "Des vols (4/8) — Sexe, âge et aspect du voleur",
+    "s": "Folio 176 : Portrait indicatif à partir de la figure en Maison 7.",
+    "md": "# Signalement du voleur *(Folio 176)*\n\nOn examine le genre et le tempérament de la figure en M7 : *Lomara* ou *Djanfa Almami* évoque un homme jeune, vif et brun/rougeâtre ; *Mangouchi* ou *Solomana* une personne plus âgée ou de teint sombre ; *Tontigui Garya* ou *Kalalaw* une femme ou un jeune homme soigné."
+  },
+  {
+    "p": 179,
+    "t": "Des vols (5/8) — Direction prise par le voleur et lieu du recel",
+    "s": "Folio 177 : Orientations et cachettes révélées par l’élément de M7 et M4.",
+    "md": "# Direction et cachette du bien *(Folio 177)*\n\nOn lit la direction cardinale de la figure en M7 et la nature du lieu de la Maison 4 : terre meuble (*Mangouchi, Solomana*), près d’un point d’eau (*Bayada*), sur une route passante (*Taliki*) ou dans un coffre fermé (*Ousmana*)."
+  },
+  {
+    "p": 180,
+    "t": "Des vols (6/8) — Lettre initiale du nom du voleur",
+    "s": "Folio 178 : Extraction de la lettre par correspondance du Taskīn al-Ḥurūf sur M7.",
+    "md": "# Indice littéral sur le nom *(Folio 178)*\n\nEn se reportant au *Taskīn al-Ḥurūf* (page 37) et au rang de la figure en Maison 7 ou Maison 14, les maîtres cherchent les lettres correspondantes (par exemple `أ / ف` pour *Adama*, `ط / ذ` pour *Djanfa Almami*, `ح / خ` pour *Lawsana*, `هـ / ش` pour *Nouhoun*, `و / ت` pour *Kalalaw*)."
+  },
+  {
+    "p": 181,
+    "t": "Des vols (7/8) — Le voleur sera-t-il arrêté ?",
+    "s": "Folio 179 : Intervention de la justice (M10) et entrave du coupable (Solomana).",
+    "md": "# Arrestation et aveu *(Folio 179)*\n\nSi **Solomana** ou **Nouhoun** lie la Maison 7 à la Maison 10 *(l’autorité)* ou à la Maison 12 *(la prison)*, le responsable est appréhendé et contraint à restituer le bien."
+  },
+  {
+    "p": 182,
+    "t": "Des vols (8/8) — Rappel d’éthique contre les soupçons injustes",
+    "s": "Folio 180 : Mise en garde solennelle contre la diffamation fondée sur un seul indice.",
+    "md": "# Mise en garde éthique *(Folio 180)*\n\n> Je te rappelle avec force qu’il est strictement illicite d’accuser nommément un innocent sur la foi d’une simple conjecture géomantique : le thème aide à orienter les recherches vers le bien égaré, jamais à condamner sans preuve légale."
+  },
+  {
+    "p": 183,
+    "t": "Des trésors enfouis et objets souterrains (1/6)",
+    "s": "Folio 181 : Y a-t-il réellement un dépôt ou trésor sous ce terrain (al-Dafīn) ?",
+    "md": "# Chapitre des trésors enfouis — Al-Dafīn *(Folio 181)*\n\nLa recherche d’un dépôt enfoui repose sur la **Maison 4** *(le sous-sol)*, la **Maison 2** *(le trésor)* et les figures fixes terrestres (**Moussa, Mangouchi, Solomana, Kalalaw**).\n- Si la figure de M4 se répète en M2 et M15 sous un aspect solide, le lieu renferme effectivement un objet enfoui."
+  },
+  {
+    "p": 184,
+    "t": "Des trésors enfouis (2/6) — Nature du métal ou de l’objet enfoui",
+    "s": "Folio 182 : Or, argent, cuivre, jarres, ossements ou pierres sans valeur.",
+    "md": "# Nature du dépôt enfoui *(Folio 182)*\n\n- **Nouhoun / Ousmana** : or monnayé ou objets dorés.\n- **Bayada / Taliki / Moussa** : argent ou monnaies blanches.\n- **Kalalaw / Tontigui Garya** : cuivre, parures.\n- **Mangouchi / Solomana** : plomb, fer ancien, poterie brisée ou simples pierres."
+  },
+  {
+    "p": 185,
+    "t": "Des trésors enfouis (3/6) — Profondeur et état du dépôt",
+    "s": "Folio 183 : Proche de la surface (Feu/Air) ou profondément enfoui (Eau/Terre).",
+    "md": "# Profondeur de l’enfouissement *(Folio 183)*\n\nLes figures dont le point ouvert est en haut (*Adama, Djanfa Almami, Lawsana*) indiquent une faible profondeur ; celles fermées en haut et ouvertes en bas (*Mangouchi, Bayada, Kalalaw*) indiquent une plus grande profondeur."
+  },
+  {
+    "p": 186,
+    "t": "Des trésors enfouis (4/6) — Place exacte sur le terrain",
+    "s": "Folio 184 : Quadrillage du lieu selon les quatre angles du Takht (Est, Nord, Ouest, Sud).",
+    "md": "# Repérage sur le terrain *(Folio 184)*\n\nLes anciens partagent la parcelle selon les quatre maisons angulaires (M1 Est, M4 Nord, M7 Ouest, M10 Sud) : la maison où siège la figure du trésor désigne le secteur à sonder."
+  },
+  {
+    "p": 187,
+    "t": "Des trésors enfouis (5/6) — Le consultant en profitera-t-il ?",
+    "s": "Folio 185 : Liaison entre M4, M2 et M15 sans opposition de M12.",
+    "md": "# Extraction effective du bien *(Folio 185)*\n\nPour que l’entreprise porte fruit, il faut que la figure de M4 ou M2 passe en M1 ou M13 et reçoive l’accord de M15. Sans ce lien, la fouille reste stérile ou accaparée par un tiers."
+  },
+  {
+    "p": 188,
+    "t": "Des trésors enfouis (6/6) — Mes conseils et mises en garde sur l’al-Dafīn",
+    "s": "Folio 186 : Mise en garde contre l’illusion et l’avidité dans la recherche de trésors.",
+    "md": "# Mes mises en garde sur la recherche de trésors *(Folio 186)*\n\nJe te conseille de ne point gaspiller tes biens ni tes forces dans des fouilles chimériques, et je te rappelle la règle des anciens maîtres : la majorité des questions sur *al-Dafīn* naissent d’illusions si trois témoins convergents ne les attestent pas."
+  },
+  {
+    "p": 189,
+    "t": "Des objets perdus en mer, puits ou cours d’eau",
+    "s": "Folio 187 : Cas particulier des pertes aquatiques selon Bayada et Taliki.",
+    "md": "# Objets tombés dans l’eau *(Folio 187)*\n\nLorsque M4 ou M8 contient **Bayada** ou **Taliki**, l’objet perdu repose près ou au fond de l’eau ; s’il s’unit à **Malidjou** en M13, on parvient à le repêcher."
+  },
+  {
+    "p": 190,
+    "t": "De la chasse, de la pêche et du gibier",
+    "s": "Folio 188 : Issue d’une sortie en mer pour la pêche ou d’une chasse terrestre.",
+    "md": "# Chasse et pêche *(Folio 188)*\n\nLa **Maison 6** et la **Maison 7** indiquent le gibier ou le poisson. **Bayada**, **Kalalaw** et **Malidjou** en M2 et M7 promettent une prise abondante ; **Lawsana** et **Lomara** annoncent retour bredouille."
+  },
+  {
+    "p": 191,
+    "t": "Des secrets et de ce que dissimule une personne",
+    "s": "Folio 189 : Première approche de l’intention cachée avant le grand chapitre du Ḍamīr.",
+    "md": "# Des secrets et intentions cachées *(Folio 189)*\n\nSi la figure de M1 se retrouve en M12 ou M8 sous forme fermée (**Moussa, Solomana**), l’interlocuteur garde un secret ; si elle passe en M3 ou M10 sous **Badra Ali** ou **Nouhoun**, l’affaire devient publique."
+  },
+  {
+    "p": 192,
+    "t": "Des échanges de lettres, messagers et ambassades",
+    "s": "Folio 190 : Réponse favorable ou refus à une lettre envoyée au loin.",
+    "md": "# Correspondances et messagers *(Folio 190)*\n\nLa lettre envoyée est en **Maison 3**, la réponse attendue en **Maison 9** et le contenu en **Maison 5**. Une concordance entre M3, M9 et M15 sous **Adama** ou **Tontigui Garya** annonce une réponse satisfaisante."
+  },
+  {
+    "p": 193,
+    "t": "Des réconciliations après rupture",
+    "s": "Folio 191 : Retour de l’affection entre époux, frères ou associés séparés.",
+    "md": "# Réconciliation après conflit *(Folio 191)*\n\nLorsque **Badra Ali**, **Kalalaw** ou **Moussa** apparaît en M13, M14 ou M15 en reliant M1 et M7, les cœurs s’apaisent et l’entente se renoue."
+  },
+  {
+    "p": 194,
+    "t": "Des serments, promesses et engagements",
+    "s": "Folio 192 : La parole donnée sera-t-elle tenue ?",
+    "md": "# Fiabilité d’une promesse *(Folio 192)*\n\nLes figures fixes et véridiques (**Nouhoun, Bayada, Moussa, Adama**) en M7 et M14 garantissent une parole loyale ; les figures mobiles ou sortantes (**Inzan, Lawsana, Taliki**) incitent à exiger des garanties écrites."
+  },
+  {
+    "p": 195,
+    "t": "De la pluie, des orages et des récoltes annuelles (1/2)",
+    "s": "Folio 193 : Prévisions saisonnières d’après les thèmes dressés à l’entrée des saisons.",
+    "md": "# Météorologie et pluies saisonnières *(Folio 193)*\n\nDans les thèmes collectifs dressés pour l’année ou le mois :\n- Abondance de figures d’Eau (**Bayada, Taliki**) et d’Air (**Kalalaw, Tontigui Garya**) : pluies généreuses et vents doux.\n- Prédominance du Feu (**Djanfa Almami, Lomara**) : chaleur sèche et manque de pluie."
+  },
+  {
+    "p": 196,
+    "t": "Des vents, crues des oueds et calamités agricoles (2/2)",
+    "s": "Folio 194 : Signes de crues torrentielles, vents violents ou préservation des vergers.",
+    "md": "# Vents et crues des oueds *(Folio 194)*\n\nL’association de **Taliki** et **Lomara** en M4 et M9 met en garde contre des rafales brusques ou une crue soudaine ; **Adama** et **Moussa** en M4 promettent des pluies calmes pénétrant utilement le sol."
+  },
+  {
+    "p": 197,
+    "t": "Des changements de prix et denrées alimentaires",
+    "s": "Folio 195 : Cherté ou abondance des vivres selon la maison 2 collective et la maison 4.",
+    "md": "# Abondance ou cherté des vivres *(Folio 195)*\n\nLes figures bénéfiques et entrantes (**Kalalaw, Malidjou, Adama, Bayada**) en M2 et M4 annoncent abondance et baisse des prix des grains ; **Mangouchi** et **Lomara** en M2 annoncent rareté ou hausse des cours."
+  },
+  {
+    "p": 198,
+    "t": "Des épreuves collectives et pestilences",
+    "s": "Folio 196 : Signes d’apaisement d’une épidémie ou crise publique.",
+    "md": "# Salubrité publique et apaisement *(Folio 196)*\n\nOn examine si la Maison 6 et la Maison 8 collectives cèdent la place à **Bayada**, **Adama** et **Nouhoun** dans les maisons M13–M15, ce qui marque le recul du mal et le retour à la santé publique."
+  },
+  {
+    "p": 199,
+    "t": "Des témoignages concordants entre maisons dérivées",
+    "s": "Folio 197 : Technique avancée de croisement des 16 maisons par sauts et aspects.",
+    "md": "# Règles avancées de croisement des maisons *(Folio 197)*\n\nApprends à vérifier une question en comptant les maisons à partir de son siège propre comme si elle devenait une nouvelle Maison 1 (*règle des maisons dérivées* : par exemple la 2e de la 7e = M8 pour les biens de l’associé, la 10e de la 4e = M1 pour l’honneur du père)."
+  },
+  {
+    "p": 200,
+    "t": "Table de dérivation des maisons (système des douze aspects)",
+    "s": "Folio 198 : Application méthodique des dérivations maison par maison.",
+    "md": "# Système complet des maisons dérivées *(Folio 198)*\n\n| Sujet dérivé | Maison de base | Maison dérivée dans le Takht |\n| --- | --- | --- |\n| Biens du conjoint / adversaire | M7 | M8 *(2e de M7)* |\n| Voyages d’un frère | M3 | M11 *(9e de M3)* |\n| Ennemis des enfants | M5 | M4 *(12e de M5)* |\n| Maladie du père | M4 | M9 *(6e de M4)* |\n| Amis du souverain | M10 | M8 *(11e de M10)* |"
+  },
+  {
+    "p": 201,
+    "t": "De la combinaison de deux thèmes pour deux personnes",
+    "s": "Folio 199 : Comparaison de deux thèmes distincts dans une affaire commune.",
+    "md": "# Confrontation de deux thèmes *(Folio 199)*\n\nLorsque deux personnes dressent chacune leur thème sur une même entreprise, on compare leurs Maisons 15 respectives et on les additionne modulo 2 pour obtenir un Juge commun qui départage ou unit leurs sorts."
+  },
+  {
+    "p": 202,
+    "t": "Du tirage sans figure répétée et du thème à dominante unique",
+    "s": "Folio 200 : Interprétation des thèmes exceptionnels où une figure domine plus de quatre maisons.",
+    "md": "# Thèmes à forte concentration d’une même figure *(Folio 200)*\n\nQuand une même figure occupe cinq maisons ou davantage *(par exemple **Moussa** partout, ou alternance binaire)*, le thème acquiert une intensité extrême : la figure dominante absorbe presque toute l’interprétation."
+  },
+  {
+    "p": 203,
+    "t": "Cas des figures identiques aux quatre Mères",
+    "s": "Folio 201 : Propriétés mathématiques d’un Takht engendré par répétitions symétriques.",
+    "md": "# Symétries particulières du Takht *(Folio 201)*\n\nSi les quatre Mères sont identiques, toutes les Nièces M9–M12 et les Témoins M13–M14 deviennent **Moussa** *(quatre rangs fermés à deux points)*, de même que le Juge M15 : cela figure une situation figée où seule la Maison 16 *(M15 + M1)* indique une sortie possible."
+  },
+  {
+    "p": 204,
+    "t": "Transition vers la science du Ḍamīr et de la Zā’irja",
+    "s": "Folio 202 : Fin des chapitres de jugements thématiques ordinaires et annonce du livre du Ḍamīr.",
+    "md": "# Transition vers le livre du Ḍamīr *(Folio 202)*\n\nJ’achève ici les chapitres détaillés sur les jugements particuliers pour t’ouvrir l’une des branches les plus célèbres et les plus subtiles de cet art : **l’extraction de la pensée cachée *(Ikhrāj al-Ḍamīr)***."
+  },
+  {
+    "p": 205,
+    "t": "Avertissement préliminaire sur l’extraction du Ḍamīr",
+    "s": "Folio 203 : Rigueur du calcul, nécessité de la véracité et refus de toute supercherie.",
+    "md": "# Introduction morale au Ḍamīr *(Folio 203)*\n\nAvant d’exposer devant toi les procédés combinatoires permettant de déceler l’objet, le nom ou le sujet caché dans l’esprit du consultant, je te rappelle que cette méthode exige une parfaite maîtrise des *Taskīn*, des valeurs *Abjad* et des multiplications de figures, sans jamais te fier au hasard."
+  }
+]

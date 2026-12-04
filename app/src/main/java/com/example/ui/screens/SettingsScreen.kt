@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.RestartAlt
@@ -25,6 +26,9 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -46,6 +50,7 @@ fun SettingsScreen(
     autoTranslateEnabled: Boolean,
     onFontScaleChange: (Float) -> Unit,
     onZenSepiaModeChange: (Boolean) -> Unit,
+    onArabicSpeechRateChange: (Float) -> Unit = {},
     onToggleAutoTranslate: () -> Unit,
     onResetPreferences: () -> Unit,
     modifier: Modifier = Modifier
@@ -109,7 +114,7 @@ fun SettingsScreen(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Papier sépia doux et encre brun chaud pour limiter la fatigue visuelle lors des longs chapitres du traité.",
+                            text = "Papier sépia doux et encre brun chaud pour méditer longuement mes chapitres sans fatigue visuelle.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -226,8 +231,8 @@ fun SettingsScreen(
                 )
                 FormattedFrenchContent(
                     markdown = """
-                        ## Extrait du Préambule
-                        Voici comment s'affichent les paragraphes traduits du traité *Al-Fuluk al-Mashḥūn* avec vos réglages actuels.
+                        ## Extrait de mon Préambule
+                        Voici comment s’affichent mes enseignements de *Al-Fuluk al-Mashḥūn* selon tes réglages actuels.
 
                         > Ô chercheur de science, observe avec patience les seize maisons du sable.
                     """.trimIndent(),
@@ -269,6 +274,68 @@ fun SettingsScreen(
                     onCheckedChange = { onToggleAutoTranslate() },
                     modifier = Modifier.testTag("settings_switch_auto_translate")
                 )
+            }
+        }
+
+        // Arabic TextToSpeech playback speed card
+        Surface(
+            color = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.secondary
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Vitesse de lecture audio (arabe)",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = "Choisissez le rythme de récitation du moteur Android TextToSpeech.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                val speedOptions = listOf(
+                    0.5f to "0.5x",
+                    1.0f to "1x",
+                    1.5f to "1.5x"
+                )
+                SingleChoiceSegmentedButtonRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("settings_audio_speed_selector")
+                ) {
+                    speedOptions.forEachIndexed { index, (rate, label) ->
+                        val selected = abs(readerPreferences.arabicSpeechRate - rate) < 0.05f
+                        SegmentedButton(
+                            selected = selected,
+                            onClick = { onArabicSpeechRateChange(rate) },
+                            shape = SegmentedButtonDefaults.itemShape(
+                                index = index,
+                                count = speedOptions.size
+                            ),
+                            modifier = Modifier.testTag(
+                                "settings_audio_rate_${label.replace('.', '_')}"
+                            )
+                        ) {
+                            Text(label)
+                        }
+                    }
+                }
             }
         }
 

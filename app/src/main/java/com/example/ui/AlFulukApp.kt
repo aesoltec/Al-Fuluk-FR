@@ -1,15 +1,19 @@
 package com.example.ui
 
 import android.content.Intent
+import android.provider.Settings
+import android.speech.tts.TextToSpeech
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
@@ -48,6 +52,7 @@ import com.example.data.export.PdfExportOptions
 import com.example.data.local.TranslatedPageEntity
 import com.example.data.model.MainTab
 import com.example.data.model.PdfExportStyle
+import com.example.ui.components.TreatiseTopSearchBar
 import com.example.ui.screens.ExportScreen
 import com.example.ui.screens.LibraryScreen
 import com.example.ui.screens.ReaderScreen
@@ -66,9 +71,11 @@ fun AlFulukApp(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val translatedPages by viewModel.translatedPages.collectAsStateWithLifecycle()
     val favoritePages by viewModel.favoritePages.collectAsStateWithLifecycle()
+    val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
     val translationHistory by viewModel.translationHistory.collectAsStateWithLifecycle()
     val currentTranslation by viewModel.currentPageTranslation.collectAsStateWithLifecycle()
     val readerPreferences by viewModel.readerPreferences.collectAsStateWithLifecycle()
+    val arabicAudioState by viewModel.arabicAudioState.collectAsStateWithLifecycle()
 
     var pendingExportOptions by remember { mutableStateOf<PdfExportOptions?>(null) }
 
@@ -248,25 +255,48 @@ fun AlFulukApp(
                     }
                 }
 
-                Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                    when {
-                        uiState.isLoadingDocument -> {
-                            CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-                        }
+                Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                    if (!uiState.isLoadingDocument && uiState.documentError == null) {
+                        TreatiseTopSearchBar(
+                            query = uiState.searchQuery,
+                            selectedChapterId = uiState.selectedChapterFilterId,
+                            activeDocument = uiState.activeDocument,
+                            translatedPages = translatedPages,
+                            onQueryChange = viewModel::updateSearchQuery,
+                            onSelectChapterFilter = viewModel::selectChapterFilter,
+                            onOpenPage = { pageNum ->
+                                viewModel.goToPage(pageNum, switchToReader = true)
+                            },
+                            onOpenSection = { section ->
+                                viewModel.goToPage(section.startPdfPage, switchToReader = true)
+                            },
+                            onTranslatePageDirect = { pageNum ->
+                                viewModel.goToPage(pageNum, switchToReader = true)
+                                viewModel.translateCurrentPage()
+                            }
+                        )
+                    }
 
-                        uiState.documentError != null -> {
-                            Text(
-                                text = uiState.documentError.orEmpty(),
-                                modifier = Modifier.align(Alignment.Center).padding(24.dp)
-                            )
-                        }
+                    Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                        when {
+                            uiState.isLoadingDocument -> {
+                                CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                            }
 
-                        else -> {
-                            when (uiState.currentTab) {
+                            uiState.documentError != null -> {
+                                Text(
+                                    text = uiState.documentError.orEmpty(),
+                                    modifier = Modifier.align(Alignment.Center).padding(24.dp)
+                                )
+                            }
+
+                            else -> {
+                                when (uiState.currentTab) {
                                 MainTab.READER -> {
                                     ReaderScreen(
                                         uiState = uiState,
                                         cachedPage = currentTranslation,
+                                        bookmarks = bookmarks,
                                         onSetViewMode = viewModel::setViewMode,
                                         onPreviousPage = viewModel::previousPage,
                                         onNextPage = viewModel::nextPage,
@@ -280,6 +310,10 @@ fun AlFulukApp(
                                         onClearBatchError = viewModel::clearBatchError,
                                         onToggleAutoTranslate = viewModel::toggleAutoTranslate,
                                         onToggleFavorite = viewModel::toggleCurrentPageFavorite,
+                                        onSavePassageBookmark = viewModel::addPassageBookmark,
+                                        onSaveChapterBookmark = viewModel::addChapterBookmark,
+                                        onOpenBookmark = viewModel::openBookmark,
+                                        onDeleteBookmark = viewModel::deleteBookmark,
                                         onOpenExternalPdf = {
                                             openPdfLauncher.launch(arrayOf("application/pdf"))
                                         },
@@ -305,6 +339,24 @@ fun AlFulukApp(
                                             }
                                         },
                                         fontScale = readerPreferences.fontSizeScale,
+                                        arabicAudioState = arabicAudioState,
+                                        onToggleArabicAudio = viewModel::toggleArabicAudio,
+                                        onStopArabicAudio = viewModel::stopArabicAudio,
+                                        onSelectArabicSpeechRate = viewModel::setArabicSpeechRate,
+                                        onDismissArabicAudioError = viewModel::dismissArabicAudioError,
+                                        onOpenTtsSettings = {
+                                            val installIntent = Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)
+                                            val fallbackIntent = Intent("com.android.settings.TTS_SETTINGS")
+                                            runCatching { context.startActivity(installIntent) }
+                                                .onFailure {
+                                                    runCatching { context.startActivity(fallbackIntent) }
+                                                        .onFailure {
+                                                            runCatching {
+                                                                context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                                                            }
+                                                        }
+                                                }
+                                        },
                                         onOpenSettings = { viewModel.selectTab(MainTab.SETTINGS) }
                                     )
                                 }
@@ -314,6 +366,7 @@ fun AlFulukApp(
                                         activeDocument = uiState.activeDocument,
                                         translatedPages = translatedPages,
                                         favoritePages = favoritePages,
+                                        bookmarks = bookmarks,
                                         translationHistory = translationHistory,
                                         onOpenPage = { pageNum ->
                                             viewModel.goToPage(pageNum, switchToReader = true)
@@ -337,6 +390,9 @@ fun AlFulukApp(
                                         },
                                         onToggleFavorite = viewModel::toggleFavorite,
                                         onOpenFavorite = viewModel::openFavorite,
+                                        onToggleChapterBookmark = viewModel::toggleChapterBookmark,
+                                        onOpenBookmark = viewModel::openBookmark,
+                                        onDeleteBookmark = viewModel::deleteBookmark,
                                         onBookmarkHistoryEntry = viewModel::saveHistoryEntryAsFavorite,
                                         onOpenHistoryEntry = viewModel::openHistoryEntry,
                                         onExportHistoryEntry = { entry ->
@@ -365,7 +421,11 @@ fun AlFulukApp(
                                             openPdfLauncher.launch(arrayOf("application/pdf"))
                                         },
                                         onRestoreBundledTreatise = viewModel::openBundledTreatise,
-                                        fontScale = readerPreferences.fontSizeScale
+                                        fontScale = readerPreferences.fontSizeScale,
+                                        searchQuery = uiState.searchQuery,
+                                        selectedChapterFilterId = uiState.selectedChapterFilterId,
+                                        onSearchQueryChange = viewModel::updateSearchQuery,
+                                        onClearChapterFilter = { viewModel.selectChapterFilter(null) }
                                     )
                                 }
 
@@ -376,6 +436,7 @@ fun AlFulukApp(
                                         onTranslateRange = { from, to ->
                                             viewModel.translatePageRange(from, to)
                                         },
+                                        onTranslateSections = viewModel::translateMissingPagesForSections,
                                         onRequestSavePdf = triggerSavePdf,
                                         onRequestSharePdf = triggerSharePdf,
                                         onDismissStatus = viewModel::clearExportStatus
@@ -388,9 +449,11 @@ fun AlFulukApp(
                                         autoTranslateEnabled = uiState.autoTranslateEnabled,
                                         onFontScaleChange = viewModel::setFontSizeScale,
                                         onZenSepiaModeChange = viewModel::setZenSepiaMode,
+                                        onArabicSpeechRateChange = viewModel::setArabicSpeechRate,
                                         onToggleAutoTranslate = viewModel::toggleAutoTranslate,
                                         onResetPreferences = viewModel::resetReaderPreferences
                                     )
+                                }
                                 }
                             }
                         }

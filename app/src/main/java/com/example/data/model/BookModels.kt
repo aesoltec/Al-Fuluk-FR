@@ -68,11 +68,11 @@ object TreatiseCatalog {
         ),
         BookSection(
             id = "muqaddima",
-            titleFr = "Introduction de l’auteur",
+            titleFr = "Mon introduction (Al-Muqaddima)",
             arabicTitle = "المقدمة",
             startPdfPage = 17,
             endPdfPage = 20,
-            descriptionFr = "Exposé des motifs de l’ouvrage, sources savantes consultées et méthodologie de la science du sable."
+            descriptionFr = "Pourquoi j’ai composé ce livre, les maîtres dont j’ai recueilli l’héritage et la voie juste de la science du sable."
         ),
         BookSection(
             id = "tamhid",
@@ -160,7 +160,7 @@ object TreatiseCatalog {
             arabicTitle = "فوائد واستخراجات متفرقة",
             startPdfPage = 357,
             endPdfPage = 369,
-            descriptionFr = "Règles synthétiques complémentaires, calculs dérivés et remarques pratiques de l’auteur."
+            descriptionFr = "Règles synthétiques complémentaires, calculs dérivés et conseils pratiques à l’intention du chercheur."
         ),
         BookSection(
             id = "qura_tables",
@@ -172,14 +172,31 @@ object TreatiseCatalog {
         ),
         BookSection(
             id = "original_toc",
-            titleFr = "Table des matières originale & colophon",
+            titleFr = "Table des matières & colophon",
             arabicTitle = "فهرس الموضوعات",
             startPdfPage = 391,
             endPdfPage = 407,
-            descriptionFr = "Index complet des 130+ chapitres de l’édition originale et achevé d’imprimer."
+            descriptionFr = "Index complet des chapitres de mon livre et achevé d’imprimer."
         )
     )
 
     fun findSectionForPage(pageNumber: Int): BookSection? =
         sections.firstOrNull { pageNumber in it.startPdfPage..it.endPdfPage }
+
+    fun findSectionsByIds(sectionIds: Collection<String>): List<BookSection> {
+        val idSet = sectionIds.toSet()
+        return sections.filter { it.id in idSet }
+    }
+
+    fun resolvePageNumbersForSections(sectionIds: Collection<String>): Set<Int> {
+        val selected = findSectionsByIds(sectionIds)
+        if (selected.isEmpty()) return emptySet()
+        val result = LinkedHashSet<Int>()
+        for (sec in selected) {
+            for (p in sec.startPdfPage..sec.endPdfPage) {
+                result.add(p)
+            }
+        }
+        return result
+    }
 }

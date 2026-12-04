@@ -20,8 +20,14 @@ interface TranslatedPageDao {
     @Query("SELECT * FROM translated_pages WHERE documentId = :documentId AND pageNumber IN (:pages) ORDER BY pageNumber ASC")
     suspend fun getPagesInList(documentId: String, pages: List<Int>): List<TranslatedPageEntity>
 
+    @Query("SELECT * FROM translated_pages WHERE documentId = :documentId")
+    suspend fun getAllForDocument(documentId: String): List<TranslatedPageEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertPage(page: TranslatedPageEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertPages(pages: List<TranslatedPageEntity>)
 
     @Query(
         "UPDATE translated_pages SET isFavorite = :isFavorite, favoritedAt = :favoritedAt WHERE documentId = :documentId AND pageNumber = :pageNumber"
